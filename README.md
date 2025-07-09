@@ -1,0 +1,1 @@
+Building a guaranteed profit betting calculator — a smart system that allocates your capital between two or three opposing bets in such a way that no matter the outcome, your capital is recovered, and you earn profit.
