@@ -20,7 +20,20 @@ class BothOddsProfitController extends Controller
         $lowOdd = $betData['low_odd'];
         $highOdd = $betData['high_odd'];
 
-        // Try placing higher stake on lower odd
+        $oddsRatio = $highOdd / $lowOdd;
+        // Step 1: Extreme gap detection
+        if ($oddsRatio > 11) { // currently set to gap of 20 permitted
+            return Inertia::render('BothOddsProfit/BothOddsProfit', [
+                'results' => [
+                    'guaranteed' => false,
+                    'message' => 'Odds too far apart : dual-mode strategy is not advisable. Use capital-protection strategy instead.',
+                    'reason' => 'extreme_gap',
+                    'odds_ratio' => round($oddsRatio, 2),
+                ],
+            ]);
+        }
+
+        // Step 2: Dual profit logic. Try placing higher stake on lower odd
         $minX = $capital / $lowOdd;
         $maxX = $capital - ($capital / $highOdd);
 
@@ -34,7 +47,7 @@ class BothOddsProfitController extends Controller
 
             $profitLow = $returnLow - $capital;
             $profitHigh = $returnHigh - $capital;
-            
+
             return Inertia::render('BothOddsProfit/BothOddsProfit', [
                 'results' => [
                     'capital' => $capital,
@@ -51,9 +64,13 @@ class BothOddsProfitController extends Controller
             ]);
         }
 
-        // No possible profit across both outcomes
-        return Inertia::render('BothOddsProfit/BothOddsProfit',[
-            'results' => ['guaranteed' => false,],
+        // Step 3: Dual profit impossible
+        return Inertia::render('BothOddsProfit/BothOddsProfit', [
+            'results' => [
+                'guaranteed' => false,
+                'message' => 'Oops! Overlap. No guaranteed profit possible with this odds combo.',
+                'reason' => 'no_overlap',
+            ],
         ]);
 
     }

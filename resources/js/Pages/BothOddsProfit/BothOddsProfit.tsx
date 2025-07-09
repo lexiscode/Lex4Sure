@@ -59,7 +59,13 @@ const BothOddsProfit = ({ results }: BothOddsProfitProps) => {
                     <div className={`alert mt-4 shadow-sm ${results.guaranteed ? 'alert-success' : 'alert-danger'}`}>
                         {results.guaranteed
                             ? '🎉 Yaayy!!! This combination guarantees a profit regardless of outcome!'
-                            : '⚠️ No guaranteed profit found with current capital and odds. Try another odds.'}
+                            : '❌ Odds too far apart : kindly increase your dual-mode gap with your coins or use mono-mode strategy instead.'}
+                    </div>
+                )}
+
+                {!results?.guaranteed && results?.reason === 'no_overlap' && (
+                    <div className="alert alert-danger">
+                        <strong>Calculation Failed:</strong> {results.message}
                     </div>
                 )}
 
