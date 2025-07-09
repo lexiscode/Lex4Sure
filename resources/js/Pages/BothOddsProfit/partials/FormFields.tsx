@@ -1,0 +1,81 @@
+import React from 'react';
+
+interface FormFieldsProps {
+    data: {
+        capital: string;
+        low_odd: string;
+        high_odd: string;
+    };
+    setData: (field: string, value: string) => void;
+    errors: Partial<{
+        capital: string;
+        low_odd: string;
+        high_odd: string;
+    }>;
+    localErrors: Partial<{
+        capital: string;
+        low_odd: string;
+        high_odd: string;
+    }>;
+    validate: (field: string, value: string) => void;
+}
+
+const FormFields = ({ data, setData, errors, localErrors, validate }: FormFieldsProps) => {
+    return (
+        <div className="row g-4">
+            <div className="col-md-4">
+                <label className="form-label fw-semibold">Capital (₦)</label>
+                <input
+                    type="number"
+                    className={`form-control custom-input ${localErrors.capital || errors.capital ? 'is-invalid' : ''}`}
+                    value={data.capital}
+                    onChange={(e) => {
+                        setData('capital', e.target.value);
+                        validate('capital', e.target.value);
+                    }}
+                    max="500000"
+                    min="1"
+                />
+                {(localErrors.capital || errors.capital) && (
+                    <div className="invalid-feedback">{localErrors.capital || errors.capital}</div>
+                )}
+            </div>
+
+            <div className="col-md-4">
+                <label className="form-label fw-semibold">Low Odd</label>
+                <input
+                    type="number"
+                    step="any"
+                    className={`form-control custom-input ${localErrors.low_odd || errors.low_odd ? 'is-invalid' : ''}`}
+                    value={data.low_odd}
+                    onChange={(e) => {
+                        setData('low_odd', e.target.value);
+                        validate('low_odd', e.target.value);
+                    }}
+                />
+                {(localErrors.low_odd || errors.low_odd) && (
+                    <div className="invalid-feedback">{localErrors.low_odd || errors.low_odd}</div>
+                )}
+            </div>
+
+            <div className="col-md-4">
+                <label className="form-label fw-semibold">High Odd</label>
+                <input
+                    type="number"
+                    step="any"
+                    className={`form-control custom-input ${localErrors.high_odd || errors.high_odd ? 'is-invalid' : ''}`}
+                    value={data.high_odd}
+                    onChange={(e) => {
+                        setData('high_odd', e.target.value);
+                        validate('high_odd', e.target.value);
+                    }}
+                />
+                {(localErrors.high_odd || errors.high_odd) && (
+                    <div className="invalid-feedback">{localErrors.high_odd || errors.high_odd}</div>
+                )}
+            </div>
+        </div>
+    );
+};
+
+export default FormFields;

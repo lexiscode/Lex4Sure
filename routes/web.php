@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\TwoOddsController;
+use App\Http\Controllers\BothOddsProfitController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,5 +17,12 @@ use Inertia\Inertia;
 */
 
 Route::get('/', function () {
-    return Inertia::render('Dashboard');
+    return Inertia::render('Home');
 });
+
+Route::get('/two-odds', [TwoOddsController::class, 'index'])->name('two-odds.index');
+Route::post('/two-odds/calculate', [TwoOddsController::class, 'calculate'])->name('two-odds.calculate');
+
+Route::get('/both-odds-profit', [BothOddsProfitController::class, 'index'])->name('both-odds-profit.index');
+Route::post('/both-odds-profit/calculate', [BothOddsProfitController::class, 'calculate'])->name('both-odds-profit.calculate');
+

@@ -2,7 +2,7 @@ import React from 'react';
 import InnerLayout from '../Layouts/InnerLayout';
 import { Head} from '@inertiajs/react';
 
-const Welcome = () => {
+const Home = () => {
     return (
         <InnerLayout>
             <Head title='Dashboard' />
@@ -18,4 +18,4 @@ const Welcome = () => {
     );
 };
 
-export default Welcome;
+export default Home;
