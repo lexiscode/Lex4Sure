@@ -10,5 +10,6 @@ export interface BetResult {
     profit_high_win: number;
     message?: string;
     guaranteed?: boolean;
+    overlap?: boolean;
     reason?: string;
 }

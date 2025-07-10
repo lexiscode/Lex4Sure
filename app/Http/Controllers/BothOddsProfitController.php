@@ -22,11 +22,10 @@ class BothOddsProfitController extends Controller
 
         $oddsRatio = $highOdd / $lowOdd;
         // Step 1: Extreme gap detection
-        if ($oddsRatio > 11) { // currently set to gap of 20 permitted
+        if ($oddsRatio > 100) { // currently set to gap of 20 permitted
             return Inertia::render('BothOddsProfit/BothOddsProfit', [
                 'results' => [
                     'guaranteed' => false,
-                    'message' => 'Odds too far apart : dual-mode strategy is not advisable. Use capital-protection strategy instead.',
                     'reason' => 'extreme_gap',
                     'odds_ratio' => round($oddsRatio, 2),
                 ],
@@ -67,7 +66,7 @@ class BothOddsProfitController extends Controller
         // Step 3: Dual profit impossible
         return Inertia::render('BothOddsProfit/BothOddsProfit', [
             'results' => [
-                'guaranteed' => false,
+                'overlap' => false,
                 'message' => 'Oops! Overlap. No guaranteed profit possible with this odds combo.',
                 'reason' => 'no_overlap',
             ],

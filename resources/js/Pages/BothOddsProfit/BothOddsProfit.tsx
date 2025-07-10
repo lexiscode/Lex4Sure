@@ -63,7 +63,7 @@ const BothOddsProfit = ({ results }: BothOddsProfitProps) => {
                     </div>
                 )}
 
-                {!results?.guaranteed && results?.reason === 'no_overlap' && (
+                {!results?.overlap && results?.reason === 'no_overlap' && (
                     <div className="alert alert-danger">
                         <strong>Calculation Failed:</strong> {results.message}
                     </div>
