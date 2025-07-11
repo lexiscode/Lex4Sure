@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { BetResult } from '@/types';
 import { Tooltip } from 'bootstrap';
+import { toPng } from 'html-to-image';
 
 interface ProfitBreakdownProps {
     results: BetResult;
@@ -10,6 +11,7 @@ interface ProfitBreakdownProps {
 const ProfitBreakdown = ({ results, formatCurrency }: ProfitBreakdownProps) => {
     const lowRef = useRef<HTMLDivElement>(null);
     const highRef = useRef<HTMLDivElement>(null);
+    const shareRef = useRef<HTMLDivElement>(null);
 
     const showTooltip = (ref: React.RefObject<HTMLDivElement>, message: string) => {
         if (!ref.current) return;
@@ -31,8 +33,37 @@ const ProfitBreakdown = ({ results, formatCurrency }: ProfitBreakdownProps) => {
         });
     };
 
+    const handleShare = async () => {
+        if (!shareRef.current) return;
+        try {
+            const dataUrl = await toPng(shareRef.current);
+            const link = document.createElement('a');
+            link.download = `lex4sure-mode-${Date.now()}.png`;
+            link.href = dataUrl;
+            link.click();
+        } catch (error) {
+            console.error('Error generating image', error);
+        }
+    };
+
     return (
-        <div className="p-4 border rounded shadow-sm result-box">
+        <>
+            <div className="text-end mb-3">
+                <button className="btn btn-outline-warning btn-sm fw-semibold" onClick={handleShare}>
+                    📤 Share / Save
+                </button>
+            </div>
+
+        <div ref={shareRef} className="p-4 border rounded shadow-sm result-box">
+
+            {results.capital && results.low_odd && results.high_odd && (
+                <div className="mb-3 text-center small text-white-50">
+                    Capital: ₦{formatCurrency(results.capital)} |
+                    Low Odd: {results.low_odd} |
+                    High Odd: {results.high_odd}
+                </div>
+            )}
+
             {/* First Row - 4 Horizontal Boxes */}
             <div className="row text-center mb-4">
                 <div className="col-md-3 mb-3 mb-md-0">
@@ -89,7 +120,12 @@ const ProfitBreakdown = ({ results, formatCurrency }: ProfitBreakdownProps) => {
                     <h5 className="circle-value">₦ {formatCurrency(results.profit_high_win)}</h5>
                 </div>
             </div>
+
+            <div className="text-center mt-4 small text-white">
+                Powered by <strong>Lex4Sure</strong> • Bet Safe, Bet Smart ⚽
+            </div>
         </div>
+        </>
     );
 };
 

@@ -42,7 +42,7 @@ const TwoOdds = ({ results, subscription_expiry }: TwoOddsProps) => {
             <Head title='Safe Mode' />
             {/* Top Left Countdown */}
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
-            
+
             {/* Top right Logout Button */}
             <div className="position-absolute top-0 end-0 p-4 z-3">
                 <button
@@ -56,7 +56,7 @@ const TwoOdds = ({ results, subscription_expiry }: TwoOddsProps) => {
             </div>
 
             <div className="container py-5 bet-calculator">
-                <h1 className="gradient-header text-center mb-3">Lex4Sure Odds</h1>
+                <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lexis4Sure</span> Odds</h1>
                 <h5 className="text-center mb-5">(Safe Mode)</h5>
 
                 <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">

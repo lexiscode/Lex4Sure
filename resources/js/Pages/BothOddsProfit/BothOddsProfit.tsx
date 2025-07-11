@@ -56,7 +56,7 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
             </div>
 
             <div className="container py-5 bet-calculator">
-            <h1 className="gradient-header text-center mb-3">Lex4Sure Odds</h1>
+            <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lexis4Sure</span> Odds</h1>
             <h5 className="text-center mb-5">(Dual-Profit Mode)</h5>
 
                 {/* This component handles the form fields section*/}
