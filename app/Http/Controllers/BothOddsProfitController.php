@@ -9,7 +9,9 @@ class BothOddsProfitController extends Controller
 {
     public function index()
     {
-        return Inertia::render('BothOddsProfit/BothOddsProfit');
+        return Inertia::render('BothOddsProfit/BothOddsProfit', [
+            'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
+        ]);
     }
 
     public function calculate(BothOddsProfitRequest $request)
@@ -60,6 +62,7 @@ class BothOddsProfitController extends Controller
                     'profit_high_win' => round($profitHigh, 2),
                     'guaranteed' => true,
                 ],
+                'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
             ]);
         }
 
@@ -70,6 +73,7 @@ class BothOddsProfitController extends Controller
                 'message' => 'Oops! Overlap. No guaranteed profit possible with this odds combo.',
                 'reason' => 'no_overlap',
             ],
+            'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
         ]);
 
     }

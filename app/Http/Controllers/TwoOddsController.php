@@ -9,7 +9,9 @@ class TwoOddsController extends Controller
 {
     public function index()
     {
-        return Inertia::render('TwoOdds/TwoOdds');
+        return Inertia::render('TwoOdds/TwoOdds', [
+            'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
+        ]);
     }
 
     public function calculate(TwoOddsBetRequest $request)
@@ -43,12 +45,14 @@ class TwoOddsController extends Controller
                     'profit_high_win' => 0,
                     'guaranteed' => true,
                 ],
+                'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
             ]);
         }
 
         // No profit scenario
         return Inertia::render('TwoOdds/TwoOdds',[
-            'results' => ['guaranteed' => false,],
+            'results' => ['guaranteed' => false],
+            'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
         ]);
 
     }

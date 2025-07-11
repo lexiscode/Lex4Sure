@@ -19,7 +19,11 @@ const Home = ({ status, canResetPassword, errors }: { status?: string, canResetP
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
-        post(route('login'));
+        post(route('login'), {
+            onSuccess: () => {
+                window.location.href = route('two-odds.index');
+            },
+        });
     };
 
     return (

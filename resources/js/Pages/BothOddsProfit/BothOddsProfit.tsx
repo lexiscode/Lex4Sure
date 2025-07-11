@@ -9,13 +9,15 @@ import ProfitBreakdown from '@/Components/ProfitBreakdown';
 import { validateTwoOddsField} from '@/Helpers/formValidators';
 import { formatCurrency } from '@/Helpers/currency';
 import { LogOut } from 'lucide-react';
+import CountdownTimer from '@/Components/CountdownTimer';
 
 
 interface BothOddsProfitProps {
     results?: BetResult;
+    subscription_expiry?: string;
 }
 
-const BothOddsProfit = ({ results }: BothOddsProfitProps) => {
+const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) => {
     const [localErrors, setLocalErrors] = React.useState<Partial<typeof data>>({});
 
     const { data, setData, post, errors } = useForm({
@@ -37,7 +39,10 @@ const BothOddsProfit = ({ results }: BothOddsProfitProps) => {
 
     return (
         <InnerLayout>
-            <Head title='Dashboard' />
+            <Head title='Dual-Profit Mode' />
+            {/* Top Left Countdown */}
+            {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
+
             {/* Logout Button */}
             <div className="position-absolute top-0 end-0 p-4 z-3">
                 <button
@@ -52,7 +57,7 @@ const BothOddsProfit = ({ results }: BothOddsProfitProps) => {
 
             <div className="container py-5 bet-calculator">
             <h1 className="gradient-header text-center mb-3">Lex4Sure Odds</h1>
-            <h5 className="text-center mb-5">(Dual Mode)</h5>
+            <h5 className="text-center mb-5">(Dual-Profit Mode)</h5>
 
                 {/* This component handles the form fields section*/}
                 <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">

@@ -9,13 +9,15 @@ import ProfitBreakdown from '@/Components/ProfitBreakdown';
 import { validateTwoOddsField} from '@/Helpers/formValidators';
 import { formatCurrency } from '@/Helpers/currency';
 import { LogOut } from 'lucide-react';
+import CountdownTimer from '@/Components/CountdownTimer';
 
 
 interface TwoOddsProps {
     results?: BetResult;
+    subscription_expiry?: string;
 }
 
-const TwoOdds = ({ results }: TwoOddsProps) => {
+const TwoOdds = ({ results, subscription_expiry }: TwoOddsProps) => {
     const [localErrors, setLocalErrors] = React.useState<Partial<typeof data>>({});
 
     const { data, setData, post, errors } = useForm({
@@ -37,8 +39,11 @@ const TwoOdds = ({ results }: TwoOddsProps) => {
 
     return (
         <InnerLayout>
-            <Head title='Mono Mode' />
-            {/* Logout Button */}
+            <Head title='Safe Mode' />
+            {/* Top Left Countdown */}
+            {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
+            
+            {/* Top right Logout Button */}
             <div className="position-absolute top-0 end-0 p-4 z-3">
                 <button
                     onClick={() => post(route('logout'))}
@@ -52,7 +57,7 @@ const TwoOdds = ({ results }: TwoOddsProps) => {
 
             <div className="container py-5 bet-calculator">
                 <h1 className="gradient-header text-center mb-3">Lex4Sure Odds</h1>
-                <h5 className="text-center mb-5">(Mono Mode)</h5>
+                <h5 className="text-center mb-5">(Safe Mode)</h5>
 
                 <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">
                     <FormFields
