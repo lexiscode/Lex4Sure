@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\StopLossOddsRequest;
+use Inertia\Inertia;
+
+class StopLossOddsController extends Controller
+{
+    public function index()
+    {
+        return Inertia::render('StopLossOdds/StopLossOdds', [
+            'subscription_expiry' => now()->addDays(5)->toDateString(),
+        ]);
+    }
+
+    public function calculate(StopLossOddsRequest $request)
+    {
+        $data = $request->validated();
+
+        $capital = $data['capital'];
+        $lowOdd = $data['low_odd'];
+        $highOdd = $data['high_odd'];
+        $expected = $data['expected_to_win']; 
+        $stopLoss = $data['max_stop_loss'];
+
+        // Flip based on expectation
+        $expectedOdd = $expected === 'low' ? $lowOdd : $highOdd;
+        $unexpectedOdd = $expected === 'low' ? $highOdd : $lowOdd;
+
+        // Calculate max stake on unexpected outcome (to keep loss within stop-loss)
+        $stakeUnexpected = $stopLoss / ($unexpectedOdd - 1);
+        $stakeExpected = $capital - $stakeUnexpected;
+
+        if ($stakeUnexpected < 0 || $stakeExpected < 0) {
+            return Inertia::render('StopLossOdds/StopLossOdds', [
+                'results' => ['valid' => false, 'reason' => 'Invalid stop-loss or capital'],
+                'subscription_expiry' => now()->addDays(5)->toDateString(),
+            ]);
+        }
+
+        // Returns
+        $returnExpected = $stakeExpected * $expectedOdd;
+        $profitExpected = $returnExpected - $capital;
+
+        $returnUnexpected = $stakeUnexpected * $unexpectedOdd;
+        $netLossUnexpected = $capital - $returnUnexpected;
+
+        return Inertia::render('StopLossOdds/StopLossOdds', [
+            'results' => [
+                'valid' => true,
+                'capital' => $capital,
+                'low_odd' => $lowOdd,
+                'high_odd' => $highOdd,
+                'max_stop_loss' => $stopLoss,
+                'expected_to_win' => $expected,
+                'expected_odd' => $expectedOdd,
+                'unexpected_odd' => $unexpectedOdd,
+                'stake_expected' => round($stakeExpected, 2),
+                'stake_unexpected' => round($stakeUnexpected, 2),
+                'profit_if_expected_wins' => round($profitExpected, 2),
+                'loss_if_unexpected_wins' => round($netLossUnexpected, 2),
+            ],
+            'subscription_expiry' => now()->addDays(5)->toDateString(),
+        ]);
+    }
+}

@@ -4,6 +4,7 @@ use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\TwoOddsController;
+use App\Http\Controllers\StopLossOddsController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -48,4 +49,8 @@ Route::middleware('auth')->group(function () {
     Route::get('both-odds-profit', [BothOddsProfitController::class, 'index'])->name('both-odds-profit.index');
     Route::post('both-odds-profit/calculate', [BothOddsProfitController::class, 'calculate'])->name('both-odds-profit.calculate');
     Route::get('both-odds-profit/calculate', function () { return redirect()->route('both-odds-profit.index');});
+
+    Route::get('stop-loss-odds', [StopLossOddsController::class, 'index'])->name('stop-loss-odds.index');
+    Route::post('stop-loss-odds/calculate', [StopLossOddsController::class, 'calculate'])->name('stop-loss-odds.calculate');
+    Route::get('stop-loss-odds/calculate', function () { return redirect()->route('stop-loss-odds.index');});
 });

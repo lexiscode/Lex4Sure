@@ -8,8 +8,32 @@ export interface BetResult {
     return_high_win: number;
     profit_low_win: number;
     profit_high_win: number;
+    valid: boolean;
+    expected_to_win: string;
+    expected_odd: number;
+    unexpected_odd: number;
+    stake_expected: number;
+    stake_unexpected: number;
+    profit_if_expected_wins: number;
+    loss_if_unexpected_wins: number;
     message?: string;
     guaranteed?: boolean;
     overlap?: boolean;
+    reason?: string;
+}
+
+export interface StopLossResult {
+    valid: boolean;
+    capital: number;
+    low_odd: number;
+    high_odd: number;
+    max_stop_loss: number;
+    expected_to_win: string;
+    expected_odd: number;
+    unexpected_odd: number;
+    stake_expected: number;
+    stake_unexpected: number;
+    profit_if_expected_wins: number;
+    loss_if_unexpected_wins: number;
     reason?: string;
 }

@@ -59,6 +59,19 @@ body {
   color: white;
 }
 
+.circle-box-stoploss {
+  width: 200px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: var(--brand-yellow);
+  color: var(--brand-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
 .circle-box {
   width: 150px;
   height: 150px;

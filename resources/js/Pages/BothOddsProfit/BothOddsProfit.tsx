@@ -95,8 +95,14 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
                 )}
 
                 <div className="text-center mt-5">
-                    <Link href={route('two-odds.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
-                        🔄 Switch Mode
+                    <Link href={route('two-odds.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold mx-3">
+                        🔄 Mono Mode
+                    </Link>
+                    <Link href={route('both-odds-profit.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold mx-3">
+                        🔄 Dual-Profit Mode
+                    </Link>
+                    <Link href={route('stop-loss-odds.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                        🔄 Stop-Loss Mode
                     </Link>
                 </div>
 
