@@ -8,6 +8,7 @@ import FormFields from '@/Components/FormFields';
 import ProfitBreakdown from '@/Components/ProfitBreakdown';
 import { validateTwoOddsField} from '@/Helpers/formValidators';
 import { formatCurrency } from '@/Helpers/currency';
+import { LogOut } from 'lucide-react';
 
 
 interface TwoOddsProps {
@@ -36,7 +37,19 @@ const TwoOdds = ({ results }: TwoOddsProps) => {
 
     return (
         <InnerLayout>
-            <Head title='Dashboard' />
+            <Head title='Mono Mode' />
+            {/* Logout Button */}
+            <div className="position-absolute top-0 end-0 p-4 z-3">
+                <button
+                    onClick={() => post(route('logout'))}
+                    className="btn btn-logout-icon d-flex align-items-center gap-2"
+                    title="Logout"
+                >
+                    <LogOut size={20} strokeWidth={2.5} />
+                    <span className="d-none d-md-inline">Logout</span>
+                </button>
+            </div>
+
             <div className="container py-5 bet-calculator">
                 <h1 className="gradient-header text-center mb-3">Lex4Sure Odds</h1>
                 <h5 className="text-center mb-5">(Mono Mode)</h5>

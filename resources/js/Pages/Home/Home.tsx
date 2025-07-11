@@ -1,9 +1,27 @@
-import React from 'react';
-import InnerLayout from '../Layouts/InnerLayout';
-import { Head } from '@inertiajs/react';
-import '../../css/Home.css';
+import { useEffect, FormEventHandler } from 'react';
+import InnerLayout from '../../Layouts/InnerLayout';
+import { Head, useForm, Link } from '@inertiajs/react';
+import '../../../css/Home.css';
 
-const Home = () => {
+const Home = ({ status, canResetPassword, errors }: { status?: string, canResetPassword: boolean, errors: Record<string, string[]> }) => {
+
+    const { data, setData, post, processing, reset } = useForm({
+        email: '',
+        password: '',
+        remember: false,
+    });
+
+    useEffect(() => {
+        return () => {
+            reset('password');
+        };
+    }, [errors]);
+
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault();
+        post(route('login'));
+    };
+
     return (
         <InnerLayout>
             <Head title='Home' />
@@ -36,6 +54,21 @@ const Home = () => {
                             <div className="carousel-item">
                                 <p className="fst-italic">“Brilliant calculator! I now know when odds guarantee a win.”<br /><strong>- Sarah E.</strong></p>
                             </div>
+                            <div className="carousel-item">
+                                <p className="fst-italic">“Within days of using Lex4Sure, I turned consistent losses into strategic profits.”<br /><strong>- Daniel O.</strong></p>
+                            </div>
+                            <div className="carousel-item">
+                                <p className="fst-italic">“The interface is so clean and simple, but the math behind it is genius.”<br /><strong>- Ruth I.</strong></p>
+                            </div>
+                            <div className="carousel-item">
+                                <p className="fst-italic">“I recommend this to every bettor who’s tired of guessing and losing.”<br /><strong>- Emeka T.</strong></p>
+                            </div>
+                            <div className="carousel-item">
+                                <p className="fst-italic">“This app gave me my confidence back. I actually enjoy betting again.”<br /><strong>- Funmi A.</strong></p>
+                            </div>
+                            <div className="carousel-item">
+                                <p className="fst-italic">“I love how Lex4Sure shows you the safest path. It's not luck anymore — it's logic.”<br /><strong>- Ifeanyi K.</strong></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -50,6 +83,7 @@ const Home = () => {
                 <a href="https://twitter.com/" target="_blank" className="text-light fs-4"><i className="bi bi-twitter"></i></a>
                 <a href="https://facebook.com/" target="_blank" className="text-light fs-4"><i className="bi bi-facebook"></i></a>
                 <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-instagram"></i></a>
+                <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-whatsapp"></i></a>
                 </div>
 
             </div>
@@ -63,16 +97,46 @@ const Home = () => {
                             <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                         </div>
                         <div className="modal-body">
-                            <form>
+                            <form onSubmit={submit} className="w-full">
                                 <div className="mb-3">
                                     <label className="form-label">Email</label>
-                                    <input type="email" className="form-control" />
+                                    <input
+                                        id="email"
+                                        type="email"
+                                        name="email"
+                                        value={data.email}
+                                        placeholder="Enter email address"
+                                        className={` ${errors.email ? 'errorForm form-control' : 'form-control'}`}
+                                        autoComplete="username"
+                                        onChange={(e) => setData('email', e.target.value)}
+                                    />
+                                    {errors?.email && (<p className="text-danger small mt-1">{errors.email}</p>)}
                                 </div>
                                 <div className="mb-5">
                                     <label className="form-label">Password</label>
-                                    <input type="password" className="form-control" />
+                                    <input
+                                        id="password"
+                                        type="password"
+                                        name="password"
+                                        value={data.password}
+                                        placeholder="Enter password"
+                                        className={` ${errors.password ? 'errorForm form-control' : 'form-control'}`}
+                                        autoComplete="current-password"
+                                        onChange={(e) => setData('password', e.target.value)}
+                                    />
+                                    {errors?.password && (<p className="text-danger small mt-1">{errors.password}</p>)}
                                 </div>
+
                                 <button type="submit" className="btn btn-brand w-100">Login</button>
+
+                                <div className="mt-2 text-center">
+                                    <a
+                                        href={route('password.request')}
+                                        className="text-decoration-none text-warning-emphasis small"
+                                    >
+                                        Forgot Password?
+                                    </a>
+                                </div>
                             </form>
                         </div>
                     </div>
@@ -124,8 +188,6 @@ const Home = () => {
                     </div>
                 </div>
             </div>
-
-
 
 
         </InnerLayout>

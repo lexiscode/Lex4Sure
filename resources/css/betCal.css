@@ -101,6 +101,27 @@ body {
   color: white;
 }
 
+.btn-logout-icon {
+    background-color: transparent;
+    border: 2px solid red;
+    color: red;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-logout-icon:hover {
+    background-color: red;
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+}
+
+.btn-logout-icon svg {
+    stroke: currentColor;
+}
+
+
 @media (max-width: 768px) {
   .circle-box {
     width: 100px;
