@@ -1,18 +1,133 @@
 import React from 'react';
 import InnerLayout from '../Layouts/InnerLayout';
-import { Head} from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
+import '../../css/Home.css';
 
 const Home = () => {
     return (
         <InnerLayout>
-            <Head title='Dashboard' />
-            <div className="container-fluid py-5 px-3 px-md-5 position-absolute position-xl-relative transition-all rounded-4" style={{ maxHeight: '100vh' }}>
-                <div className="mb-5">
-                    <div className="d-flex justify-content-between align-items-center mb-4 w-100">
-                        <h1 className="display-4 text-center w-100 mb-4">Welcome to Lex4Sure!</h1>
+            <Head title='Home' />
+            <div className="container-fluid d-flex flex-column justify-content-center align-items-center text-center vh-100 p-4">
+                <h1 className="mb-3 fw-bold display-4"><span className="brand-highlight">Lexis4Sure</span> Odds</h1>
+                <p className="lead mb-4">Helping bettors make smarter, safer betting decisions with guaranteed profit logic and insight.</p>
+
+                <div className="mb-4">
+                    <button className="btn btn-brand me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+                    <button className="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+                </div>
+
+                <div className="d-flex flex-wrap justify-content-center gap-4 mb-5">
+                    <div className="circle-box">
+                        <div>1,204</div>
+                        <small>Registered</small>
+                    </div>
+                    <div className="circle-box">
+                        <div>113</div>
+                        <small>Online Now</small>
+                    </div>
+                </div>
+
+                <div className="testimonial-slide mb-4">
+                    <div id="testimonialCarousel" className="carousel slide" data-bs-ride="carousel">
+                        <div className="carousel-inner">
+                            <div className="carousel-item active">
+                                <p className="fst-italic">“Lexis4Sure helped me stop losing blindly. I finally understand how to hedge!”<br /><strong>- Adekunle M.</strong></p>
+                            </div>
+                            <div className="carousel-item">
+                                <p className="fst-italic">“Brilliant calculator! I now know when odds guarantee a win.”<br /><strong>- Sarah E.</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button className="btn btn-brand" data-bs-toggle="modal" data-bs-target="#videoModal">Watch Intro Video</button>
+
+                {/* Beta Ribbon */}
+                <div className="beta-ribbon">BETA</div>
+
+                {/* Social Media Icons */}
+                <div className="d-flex gap-3 justify-content-center py-4">
+                <a href="https://twitter.com/" target="_blank" className="text-light fs-4"><i className="bi bi-twitter"></i></a>
+                <a href="https://facebook.com/" target="_blank" className="text-light fs-4"><i className="bi bi-facebook"></i></a>
+                <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-instagram"></i></a>
+                </div>
+
+            </div>
+
+            {/* Login Modal */}
+            <div className="modal fade" id="loginModal" tabIndex={-1}>
+                <div className="modal-dialog">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                            <h5 className="modal-title">Login</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div className="modal-body">
+                            <form>
+                                <div className="mb-3">
+                                    <label className="form-label">Email</label>
+                                    <input type="email" className="form-control" />
+                                </div>
+                                <div className="mb-5">
+                                    <label className="form-label">Password</label>
+                                    <input type="password" className="form-control" />
+                                </div>
+                                <button type="submit" className="btn btn-brand w-100">Login</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            {/* Register Modal */}
+            <div className="modal fade" id="registerModal" tabIndex={-1}>
+                <div className="modal-dialog">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                            <h5 className="modal-title">Register</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div className="modal-body">
+                            <form>
+                                <div className="mb-3">
+                                    <label className="form-label">Name</label>
+                                    <input type="text" className="form-control" />
+                                </div>
+                                <div className="mb-3">
+                                    <label className="form-label">Email</label>
+                                    <input type="email" className="form-control" />
+                                </div>
+                                <div className="mb-5">
+                                    <label className="form-label">Password</label>
+                                    <input type="password" className="form-control" />
+                                </div>
+                                <button type="submit" className="btn btn-brand w-100">Register</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Video Modal */}
+            <div className="modal fade" id="videoModal" tabIndex={-1}>
+                <div className="modal-dialog modal-lg modal-dialog-centered">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                            <h5 className="modal-title">Intro Video</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div className="modal-body p-0">
+                            <div className="ratio ratio-16x9">
+                                <iframe src="https://www.youtube.com/embed/r3KbCiFaBF8" allowFullScreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
         </InnerLayout>
 
     );

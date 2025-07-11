@@ -4,8 +4,8 @@ import { BetResult } from '@/types';
 import { Link } from '@inertiajs/react';
 import InnerLayout from '../../Layouts/InnerLayout';
 import '../../../css/betCal.css';
-import FormFields from './partials/FormFields';
-import ProfitBreakdown from './partials/ProfitBreakdown';
+import FormFields from '@/Components/FormFields';
+import ProfitBreakdown from '@/Components/ProfitBreakdown';
 import { validateTwoOddsField} from '@/Helpers/formValidators';
 import { formatCurrency } from '@/Helpers/currency';
 
@@ -39,11 +39,11 @@ const BothOddsProfit = ({ results }: BothOddsProfitProps) => {
             <Head title='Dashboard' />
             <div className="container py-5 bet-calculator">
 
-            <h1 className="display-5 text-center mb-3 gradient-header">Lex4Sure Odds</h1>
+            <h1 className="gradient-header text-center mb-3">Lex4Sure Odds</h1>
             <h5 className="text-center mb-5">(Dual Mode)</h5>
 
                 {/* This component handles the form fields section*/}
-                <form onSubmit={handleSubmit} className="shadow-sm p-4 bg-white rounded-4">
+                <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">
                     <FormFields
                         data={data}
                         setData={setData}
@@ -64,7 +64,7 @@ const BothOddsProfit = ({ results }: BothOddsProfitProps) => {
                 )}
 
                 {!results?.overlap && results?.reason === 'no_overlap' && (
-                    <div className="alert alert-danger">
+                    <div className="alert mt-4 shadow-sm alert-danger">
                         <strong>Calculation Failed:</strong> {results.message}
                     </div>
                 )}
@@ -78,11 +78,8 @@ const BothOddsProfit = ({ results }: BothOddsProfitProps) => {
                 )}
 
                 <div className="text-center mt-5">
-                    <Link href={route('both-odds-profit.index')} className="btn btn-brand px-4 py-2 mx-5 rounded-pill fw-bold">
-                        🔄 Refresh
-                    </Link>
                     <Link href={route('two-odds.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
-                        🥇 Mono Mode
+                        🔄 Switch Mode
                     </Link>
                 </div>
 
