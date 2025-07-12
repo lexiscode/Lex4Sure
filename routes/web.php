@@ -6,6 +6,7 @@ use App\Http\Controllers\SafeModeController;
 use App\Http\Controllers\StopLossModeController;
 use App\Http\Controllers\DutchModeController;
 use App\Http\Controllers\BothOddsProfitController;
+use App\Http\Controllers\RiskRewardSimulatorController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -57,5 +58,7 @@ Route::middleware('auth')->group(function () {
     Route::get('dutch-mode', [DutchModeController::class, 'index'])->name('dutch-mode.index');
     Route::post('dutch-mode/calculate', [DutchModeController::class, 'calculate'])->name('dutch-mode.calculate');
     Route::get('dutch-mode/calculate', function () { return redirect()->route('dutch-mode.index');});
-    
+
+    Route::get('risk-reward-simulator', [RiskRewardSimulatorController::class, 'index'])->name('risk-reward-simulator.index');
+
 });

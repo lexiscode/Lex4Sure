@@ -41,3 +41,18 @@ export interface StopLossResult {
     gross_if_unexpected_wins: number,
     reason?: string;
 }
+
+export interface RiskInputData {
+  capital: number;
+  lowOdd: number;
+  highOdd: number;
+  confidence: number;
+  stopLoss: number;
+}
+
+export interface RiskCalculationResult {
+  maxLoss: number;
+  expectedReturn: number;
+  riskLevel: 'Safe' | 'Moderate' | 'High';
+  dataForChart: { label: string; value: number }[];
+}
