@@ -34,6 +34,7 @@ const StopLossModeFields = ({
                 <label className="form-label">Capital (₦)</label>
                 <input
                     type="number"
+                    autoFocus
                     className={`form-control custom-input ${localErrors.capital || errors.capital ? 'is-invalid' : ''}`}
                     placeholder="Enter capital"
                     value={data.capital}

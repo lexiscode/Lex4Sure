@@ -20,8 +20,7 @@ export const validateTwoOddsField = (
     if (field === 'capital') {
         if (!value) errors.capital = 'Capital is required';
         else if (isNaN(Number(value))) errors.capital = 'Capital must be a valid number';
-        else if (parseFloat(value) < 1) errors.capital = 'Capital must be at least 1';
-        else if (parseFloat(value) > 500000) errors.capital = 'Capital must not exceed ₦500,000';
+        else if (parseFloat(value) < 1) errors.capital = 'Capital must be at least ₦100';
     }
 
     if (field === 'low_odd') {
@@ -46,12 +45,18 @@ export const validateDutchField = (
     setLocalErrors: SetLocalErrorsFnn,
     index?: number
 ) => {
-    const errors: { capital?: string; odds?: string[] } = {};
-
     if (field === 'capital') {
-        if (!value) errors.capital = 'Capital is required';
-        else if (isNaN(Number(value))) errors.capital = 'Capital must be a number';
-        else if (parseFloat(value) < 100) errors.capital = 'Capital must be at least ₦100';
+        const errorMsg =
+            !value
+                ? 'Capital is required'
+                : isNaN(Number(value))
+                ? 'Capital must be a number'
+                : parseFloat(value) < 100
+                ? 'Capital must be at least ₦100'
+                : '';
+
+        setLocalErrors((prev) => ({ ...prev, capital: errorMsg }));
+        return;
     }
 
     if (field === 'odds' && typeof index === 'number') {
@@ -71,7 +76,6 @@ export const validateDutchField = (
 
         return;
     }
-
-    setLocalErrors((prev) => ({ ...prev, ...errors }));
 };
+
 

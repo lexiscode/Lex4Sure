@@ -28,6 +28,7 @@ const FormFields = ({ data, setData, errors, localErrors, validate }: FormFields
                 <label className="form-label">Capital (₦)</label>
                 <input
                     type="number"
+                    autoFocus
                     placeholder="Enter capital"
                     className={`form-control custom-input ${localErrors.capital || errors.capital ? 'is-invalid' : ''}`}
                     value={data.capital}
