@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SafeModeController;
 use App\Http\Controllers\StopLossModeController;
+use App\Http\Controllers\DutchModeController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -52,4 +53,9 @@ Route::middleware('auth')->group(function () {
     Route::get('stop-loss-mode', [StopLossModeController::class, 'index'])->name('stop-loss-mode.index');
     Route::post('stop-loss-mode/calculate', [StopLossModeController::class, 'calculate'])->name('stop-loss-mode.calculate');
     Route::get('stop-loss-mode/calculate', function () { return redirect()->route('stop-loss-mode.index');});
+
+    Route::get('dutch-mode', [DutchModeController::class, 'index'])->name('dutch-mode.index');
+    Route::post('dutch-mode/calculate', [DutchModeController::class, 'calculate'])->name('dutch-mode.calculate');
+    Route::get('dutch-mode/calculate', function () { return redirect()->route('dutch-mode.index');});
+    
 });

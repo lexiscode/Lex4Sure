@@ -115,6 +115,9 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
                     <Link href={route('stop-loss-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
                         🔄 Stop-Loss Mode
                     </Link>
+                    <Link href={route('dutch-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                        🔄 Dutch Mode
+                    </Link>
                 </div>
 
                 {/* Social Media Icons */}

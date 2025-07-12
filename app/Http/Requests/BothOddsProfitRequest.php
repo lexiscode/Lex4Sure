@@ -14,7 +14,7 @@ class BothOddsProfitRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'capital' => ['required', 'numeric', 'min:1'],
+            'capital' => ['required', 'numeric', 'min:100'],
             'low_odd' => ['required', 'numeric', 'gt:1'],
             'high_odd' => ['required', 'numeric', 'gt:1'],
         ];

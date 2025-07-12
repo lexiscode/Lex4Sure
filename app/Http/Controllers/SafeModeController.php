@@ -34,7 +34,7 @@ class SafeModeController extends Controller
 
         if ($stakeUnexpected < 0 || $stakeExpected < 0) {
             return Inertia::render('SafeMode/SafeMode', [
-                'results' => ['valid' => false, 'reason' => 'Invalid stop-loss or capital'],
+                'results' => ['valid' => false, 'reason' => '❌ Invalid stop-loss or capital'],
                 'subscription_expiry' => now()->addDays(5)->toDateString(),
             ]);
         }

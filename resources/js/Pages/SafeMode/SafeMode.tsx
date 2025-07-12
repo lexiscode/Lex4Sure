@@ -85,11 +85,9 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
                     <button type="submit" style={{ display: 'none' }}></button>
                 </form>
 
-                {!results?.valid && results?.reason && (
+                {results?.valid === false && results?.reason && (
                     <div className="alert alert-danger mt-4 shadow-sm">
-                        ⚠️ {results.reason === 'Invalid stop-loss or capital'
-                            ? 'Invalid input. Try adjusting your capital or stop-loss amount.'
-                            : 'Could not calculate a valid stake split for this setup.'}
+                        {results.reason}
                     </div>
                 )}
 
@@ -115,6 +113,9 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
                     </Link>
                     <Link href={route('stop-loss-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
                         🔄 Stop-Loss Mode
+                    </Link>
+                    <Link href={route('dutch-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                        🔄 Dutch Mode
                     </Link>
                 </div>
 

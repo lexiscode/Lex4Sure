@@ -9,7 +9,7 @@ class SafeModeRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'capital' => ['required', 'numeric', 'min:1000'],
+            'capital' => ['required', 'numeric', 'min:100'],
             'low_odd' => ['required', 'numeric', 'min:1.01'],
             'high_odd' => ['required', 'numeric', 'min:1.01'],
             'expected_to_win' => ['required', 'in:low,high'],

@@ -39,21 +39,21 @@ class StopLossModeController extends Controller
         // Step 3: Validate
         if ($stakeUnexpected < 0 || $stakeExpected < 0) {
             return Inertia::render('StopLossMode/StopLossMode', [
-                'results' => ['valid' => false, 'reason' => 'Invalid stop-loss or capital'],
+                'results' => ['valid' => false, 'reason' => '❌ Invalid stop-loss or capital'],
                 'subscription_expiry' => now()->addDays(5)->toDateString(),
             ]);
         }
 
         if ($profitExpected <= 0) {
             return Inertia::render('StopLossMode/StopLossMode', [
-                'results' => ['valid' => false, 'reason' => "Could not calculate a valid stake split for this setup. Stop-loss value won't guarantee profit on expected outcome. Try another value!"],
+                'results' => ['valid' => false, 'reason' => "❌ Could not calculate a valid stake split for this setup. Stop-loss value won't guarantee profit on expected outcome. Try another value!"],
                 'subscription_expiry' => now()->addDays(5)->toDateString(),
             ]);
         }
 
         if ($profitExpected < $stopLoss) {
             return Inertia::render('StopLossMode/StopLossMode', [
-                'results' => ['valid' => false, 'reason' => 'Not a favorable odds combination. Try a different odds combination entirely or change your odd-to-win expectation!'],
+                'results' => ['valid' => false, 'reason' => '❌ Not a favorable odds combination. Try a different odds combination entirely or change your odd-to-win expectation!'],
                 'subscription_expiry' => now()->addDays(5)->toDateString(),
             ]);
         }

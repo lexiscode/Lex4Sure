@@ -1,4 +1,5 @@
 type Field = 'capital' | 'low_odd' | 'high_odd';
+type DutchField = 'capital' | 'odds';
 
 interface ValidationData {
     capital: string;
@@ -7,6 +8,7 @@ interface ValidationData {
 }
 
 type SetLocalErrorsFn = React.Dispatch<React.SetStateAction<Partial<ValidationData>>>;
+type SetLocalErrorsFnn = React.Dispatch<React.SetStateAction<{capital?: string;odds?: string[];}>>;
 
 export const validateTwoOddsField = (
     field: Field,
@@ -36,3 +38,40 @@ export const validateTwoOddsField = (
 
     setLocalErrors((prev) => ({ ...prev, [field]: errors[field] }));
 };
+
+
+export const validateDutchField = (
+    field: DutchField,
+    value: string,
+    setLocalErrors: SetLocalErrorsFnn,
+    index?: number
+) => {
+    const errors: { capital?: string; odds?: string[] } = {};
+
+    if (field === 'capital') {
+        if (!value) errors.capital = 'Capital is required';
+        else if (isNaN(Number(value))) errors.capital = 'Capital must be a number';
+        else if (parseFloat(value) < 100) errors.capital = 'Capital must be at least ₦100';
+    }
+
+    if (field === 'odds' && typeof index === 'number') {
+        const errorMsg = !value
+            ? 'Odd is required'
+            : isNaN(Number(value))
+            ? 'Odd must be a number'
+            : parseFloat(value) <= 1
+            ? 'Odd must be greater than 1'
+            : '';
+
+        setLocalErrors((prev) => {
+            const updatedOdds = [...(prev.odds || [])];
+            updatedOdds[index] = errorMsg;
+            return { ...prev, odds: updatedOdds };
+        });
+
+        return;
+    }
+
+    setLocalErrors((prev) => ({ ...prev, ...errors }));
+};
+

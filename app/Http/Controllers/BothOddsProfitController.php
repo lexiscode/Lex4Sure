@@ -70,7 +70,7 @@ class BothOddsProfitController extends Controller
         return Inertia::render('BothOddsProfit/BothOddsProfit', [
             'results' => [
                 'overlap' => false,
-                'message' => 'Oops! Overlap. No guaranteed profit possible with this odds combo.',
+                'message' => '❌ Oops! Overlap. No guaranteed profit possible with this odds combo.',
                 'reason' => 'no_overlap',
             ],
             'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now

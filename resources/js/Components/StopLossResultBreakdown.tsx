@@ -48,11 +48,11 @@ const StopLossResultBreakdown = ({ results, formatCurrency }: StopLossResultBrea
 
     return (
         <>
-            <div className="text-end mb-3">
-                <button className="btn btn-outline-warning btn-sm fw-semibold" onClick={handleShare}>
-                    📤 Share / Save
-                </button>
-            </div>
+        <div className="text-end mb-3">
+            <button className="btn btn-outline-warning btn-sm fw-semibold" onClick={handleShare}>
+                📤 Share / Save
+            </button>
+        </div>
 
         <div ref={shareRef} className="p-4 border rounded shadow-sm result-box">
 
@@ -125,7 +125,7 @@ const StopLossResultBreakdown = ({ results, formatCurrency }: StopLossResultBrea
                         </div>
                     </div>
                 </div>
-                
+
             </div>
 
             {/* Second Row - Circular Profit Boxes */}
