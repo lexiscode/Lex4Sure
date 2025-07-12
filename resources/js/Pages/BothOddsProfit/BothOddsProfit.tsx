@@ -56,7 +56,7 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
             </div>
 
             <div className="container py-5 bet-calculator">
-            <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lexis4Sure</span> Odds</h1>
+            <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lex4Sure</span> Odds</h1>
             <h5 className="text-center mb-5">(Dual-Profit Mode)</h5>
 
                 {/* This component handles the form fields section*/}
@@ -94,16 +94,24 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
                     </div>
                 )}
 
-                <div className="text-center mt-5">
-                    <Link href={route('two-odds.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold mx-3">
-                        🔄 Mono Mode
+                <div className="d-flex flex-wrap justify-content-center gap-3 mt-5 pb-5 text-center">
+                    <Link href={route('safe-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                        🔄 Safe Mode
                     </Link>
-                    <Link href={route('both-odds-profit.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold mx-3">
+                    <Link href={route('both-odds-profit.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
                         🔄 Dual-Profit Mode
                     </Link>
-                    <Link href={route('stop-loss-odds.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                    <Link href={route('stop-loss-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
                         🔄 Stop-Loss Mode
                     </Link>
+                </div>
+
+                {/* Social Media Icons */}
+                <div className="d-flex gap-3 justify-content-center">
+                    <a href="https://twitter.com/" target="_blank" className="text-light fs-4"><i className="bi bi-twitter"></i></a>
+                    <a href="https://facebook.com/" target="_blank" className="text-light fs-4"><i className="bi bi-facebook"></i></a>
+                    <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-instagram"></i></a>
+                    <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-whatsapp"></i></a>
                 </div>
 
             </div>

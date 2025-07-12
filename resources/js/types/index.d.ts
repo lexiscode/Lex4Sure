@@ -35,5 +35,9 @@ export interface StopLossResult {
     stake_unexpected: number;
     profit_if_expected_wins: number;
     loss_if_unexpected_wins: number;
+    stop_loss_min: number,
+    stop_loss_max: number,
+    gross_if_expected_wins: number,
+    gross_if_unexpected_wins: number,
     reason?: string;
 }

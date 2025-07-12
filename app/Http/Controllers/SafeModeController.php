@@ -2,26 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StopLossOddsRequest;
+use App\Http\Requests\SafeModeRequest;
 use Inertia\Inertia;
 
-class StopLossOddsController extends Controller
+class SafeModeController extends Controller
 {
     public function index()
     {
-        return Inertia::render('StopLossOdds/StopLossOdds', [
+        return Inertia::render('SafeMode/SafeMode', [
             'subscription_expiry' => now()->addDays(5)->toDateString(),
         ]);
     }
 
-    public function calculate(StopLossOddsRequest $request)
+    public function calculate(SafeModeRequest $request)
     {
         $data = $request->validated();
 
         $capital = $data['capital'];
         $lowOdd = $data['low_odd'];
         $highOdd = $data['high_odd'];
-        $expected = $data['expected_to_win']; 
+        $expected = $data['expected_to_win'];
         $stopLoss = $data['max_stop_loss'];
 
         // Flip based on expectation
@@ -33,7 +33,7 @@ class StopLossOddsController extends Controller
         $stakeExpected = $capital - $stakeUnexpected;
 
         if ($stakeUnexpected < 0 || $stakeExpected < 0) {
-            return Inertia::render('StopLossOdds/StopLossOdds', [
+            return Inertia::render('SafeMode/SafeMode', [
                 'results' => ['valid' => false, 'reason' => 'Invalid stop-loss or capital'],
                 'subscription_expiry' => now()->addDays(5)->toDateString(),
             ]);
@@ -46,9 +46,11 @@ class StopLossOddsController extends Controller
         $returnUnexpected = $stakeUnexpected * $unexpectedOdd;
         $netLossUnexpected = $capital - $returnUnexpected;
 
-        return Inertia::render('StopLossOdds/StopLossOdds', [
+        $grossForExpected = $profitExpected + $capital;
+        $grossForUnexpected = $capital - $netLossUnexpected;
+
+        return Inertia::render('SafeMode/SafeMode', [
             'results' => [
-                'valid' => true,
                 'capital' => $capital,
                 'low_odd' => $lowOdd,
                 'high_odd' => $highOdd,
@@ -60,6 +62,10 @@ class StopLossOddsController extends Controller
                 'stake_unexpected' => round($stakeUnexpected, 2),
                 'profit_if_expected_wins' => round($profitExpected, 2),
                 'loss_if_unexpected_wins' => round($netLossUnexpected, 2),
+                'gross_if_expected_wins' => round($grossForExpected, 2),
+                'gross_if_unexpected_wins' => round($grossForUnexpected, 2),
+                'valid' => true,
+                'reason' => '🎉 Yaayy!!! This combination yields something interesting! Check it out!'
             ],
             'subscription_expiry' => now()->addDays(5)->toDateString(),
         ]);

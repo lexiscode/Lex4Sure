@@ -61,8 +61,7 @@ const StopLossResultBreakdown = ({ results, formatCurrency }: StopLossResultBrea
                     Capital: ₦{formatCurrency(results.capital)} |
                     Low Odd: {results.low_odd} |
                     High Odd: {results.high_odd} |
-                    Expected to Win: {results.expected_to_win} |
-                    Max Stop Loss: ₦{formatCurrency(results.max_stop_loss)}
+                    Expected to Win: {results.expected_to_win}
                 </div>
             )}
 
@@ -111,6 +110,22 @@ const StopLossResultBreakdown = ({ results, formatCurrency }: StopLossResultBrea
                     </div>
                 </div>
 
+                <div className="row text-center justify-content-center mb-4">
+                    <div className="col-md-3 mb-3 mb-md-0">
+                        <div className="stat-box">
+                            <p className="label">Gross if Expected WINS</p>
+                            <h5 className="value">₦ {formatCurrency(results.gross_if_expected_wins)}</h5>
+                        </div>
+                    </div>
+
+                    <div className="col-md-3">
+                        <div className="stat-box">
+                            <p className="label">Balance if Unexpected WINS</p>
+                            <h5 className="value">₦ {formatCurrency(results.gross_if_unexpected_wins)}</h5>
+                        </div>
+                    </div>
+                </div>
+                
             </div>
 
             {/* Second Row - Circular Profit Boxes */}

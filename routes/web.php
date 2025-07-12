@@ -1,10 +1,9 @@
 <?php
 
-use Inertia\Inertia;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\TwoOddsController;
-use App\Http\Controllers\StopLossOddsController;
+use App\Http\Controllers\SafeModeController;
+use App\Http\Controllers\StopLossModeController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -42,15 +41,15 @@ Route::middleware('auth')->group(function () {
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
-    Route::get('two-odds', [TwoOddsController::class, 'index'])->name('two-odds.index');
-    Route::post('two-odds/calculate', [TwoOddsController::class, 'calculate'])->name('two-odds.calculate');
-    Route::get('two-odds/calculate', function () { return redirect()->route('two-odds.index');});
-
     Route::get('both-odds-profit', [BothOddsProfitController::class, 'index'])->name('both-odds-profit.index');
     Route::post('both-odds-profit/calculate', [BothOddsProfitController::class, 'calculate'])->name('both-odds-profit.calculate');
     Route::get('both-odds-profit/calculate', function () { return redirect()->route('both-odds-profit.index');});
 
-    Route::get('stop-loss-odds', [StopLossOddsController::class, 'index'])->name('stop-loss-odds.index');
-    Route::post('stop-loss-odds/calculate', [StopLossOddsController::class, 'calculate'])->name('stop-loss-odds.calculate');
-    Route::get('stop-loss-odds/calculate', function () { return redirect()->route('stop-loss-odds.index');});
+    Route::get('safe-mode', [SafeModeController::class, 'index'])->name('safe-mode.index');
+    Route::post('safe-mode/calculate', [SafeModeController::class, 'calculate'])->name('safe-mode.calculate');
+    Route::get('safe-mode/calculate', function () { return redirect()->route('safe-mode.index');});
+
+    Route::get('stop-loss-mode', [StopLossModeController::class, 'index'])->name('stop-loss-mode.index');
+    Route::post('stop-loss-mode/calculate', [StopLossModeController::class, 'calculate'])->name('stop-loss-mode.calculate');
+    Route::get('stop-loss-mode/calculate', function () { return redirect()->route('stop-loss-mode.index');});
 });
