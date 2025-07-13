@@ -43,8 +43,18 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
             {/* Top Left Countdown */}
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
 
-            {/* Logout Button */}
-            <div className="position-absolute top-0 end-0 p-4 z-3">
+            <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+                {/* Risk-Reward Simulator Button */}
+                <Link
+                    href={route('risk-reward-simulator.index')}
+                    className="btn btn-outline-light d-flex align-items-center gap-2 px-3 py-2"
+                    title="Risk-Reward Simulator"
+                >
+                    🧠
+                    <span className="d-none d-md-inline">Try Simulator!</span>
+                </Link>
+
+                {/* Logout Button */}
                 <button
                     onClick={() => post(route('logout'))}
                     className="btn btn-logout-icon d-flex align-items-center gap-2"

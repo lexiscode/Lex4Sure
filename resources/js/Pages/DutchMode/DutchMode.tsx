@@ -10,27 +10,11 @@ import { toPng } from 'html-to-image';
 import { validateDutchField } from '@/Helpers/formValidators';
 import DutchModeFields from '@/Components/DutchModeFields';
 import DutchResultBreakdown from '@/Components/DutchResultBreakdown';
+import { DutchModeResults } from '@/types';
 
-interface Stake {
-    odd: number;
-    stake: number;
-}
-
-interface DutchResults {
-    capital: number;
-    payout: number;
-    profit: number;
-    roi: string;
-    guaranteed: boolean;
-    stakes: Stake[];
-    reason?: string;
-    min_payout?: number;
-    max_payout?: number;
-    variance?: number;
-}
 
 interface DutchModeProps {
-    results?: DutchResults;
+    results?: DutchModeResults;
     subscription_expiry?: string;
 }
 
@@ -115,8 +99,18 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
 
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
 
-            {/* Logout Button */}
-            <div className="position-absolute top-0 end-0 p-4 z-3">
+            <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+                {/* Risk-Reward Simulator Button */}
+                <Link
+                    href={route('risk-reward-simulator.index')}
+                    className="btn btn-outline-light d-flex align-items-center gap-2 px-3 py-2"
+                    title="Risk-Reward Simulator"
+                >
+                    🧠
+                    <span className="d-none d-md-inline">Try Simulator!</span>
+                </Link>
+
+                {/* Logout Button */}
                 <button
                     onClick={() => post(route('logout'))}
                     className="btn btn-logout-icon d-flex align-items-center gap-2"

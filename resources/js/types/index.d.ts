@@ -42,6 +42,24 @@ export interface StopLossResult {
     reason?: string;
 }
 
+export interface Stake {
+    odd: number;
+    stake: number;
+}
+
+export interface DutchModeResults {
+    capital: number;
+    payout: number;
+    profit: number;
+    roi: string;
+    guaranteed: boolean;
+    stakes: Stake[];
+    reason?: string;
+    min_payout?: number;
+    max_payout?: number;
+    variance?: number;
+}
+
 export interface RiskInputData {
   capital: number;
   lowOdd: number;

@@ -57,6 +57,28 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
             <Head title='Safe Mode' />
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
 
+            <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+                {/* Risk-Reward Simulator Button */}
+                <Link
+                    href={route('risk-reward-simulator.index')}
+                    className="btn btn-outline-light d-flex align-items-center gap-2 px-3 py-2"
+                    title="Risk-Reward Simulator"
+                >
+                    🧠
+                    <span className="d-none d-md-inline">Try Simulator!</span>
+                </Link>
+
+                {/* Logout Button */}
+                <button
+                    onClick={() => post(route('logout'))}
+                    className="btn btn-logout-icon d-flex align-items-center gap-2"
+                    title="Logout"
+                >
+                    <LogOut size={20} strokeWidth={2.5} />
+                    <span className="d-none d-md-inline">Logout</span>
+                </button>
+            </div>
+
             <div className="position-absolute top-0 end-0 p-4 z-3">
                 <button
                     onClick={() => post(route('logout'))}

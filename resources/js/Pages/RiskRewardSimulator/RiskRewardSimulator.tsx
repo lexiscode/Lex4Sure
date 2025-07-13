@@ -10,23 +10,53 @@ import { suggestFeature } from '@/Helpers/suggestFeature';
 import '../../../css/betCal.css';
 import { LogOut } from 'lucide-react';
 import CountdownTimer from '@/Components/CountdownTimer';
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
+import { useRef } from 'react';
 
 interface RiskRewardSimulatorProps {
     subscription_expiry?: string;
 }
 
 const RiskRewardSimulator = ({ subscription_expiry }: RiskRewardSimulatorProps) => {
+    const exportRef = useRef<HTMLDivElement>(null);
 
     const [input, setInput] = useState<RiskInputData>({
         capital: 50000,
-        lowOdd: 1.5,
-        highOdd: 3.0,
-        confidence: 70,
+        lowOdd: 1.48,
+        highOdd: 3.33,
+        confidence: 50,
         stopLoss: 30,
     });
 
     const result = calculateRiskProfile(input);
     const suggested = suggestFeature(input);
+
+    const handleExportAsImage = async () => {
+    if (exportRef.current) {
+        const canvas = await html2canvas(exportRef.current);
+        const link = document.createElement('a');
+        link.download = 'risk-simulation-result.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+    };
+
+    const handleExportAsPDF = async () => {
+    if (exportRef.current) {
+        const canvas = await html2canvas(exportRef.current);
+        const imgData = canvas.toDataURL('image/png');
+
+        const pdf = new jsPDF({
+        orientation: 'portrait',
+        unit: 'px',
+        format: [canvas.width, canvas.height],
+        });
+
+        pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+        pdf.save('risk-simulation-result.pdf');
+    }
+    };
 
     return (
         <InnerLayout>
@@ -53,18 +83,7 @@ const RiskRewardSimulator = ({ subscription_expiry }: RiskRewardSimulatorProps) 
                     Simulate your betting outcomes by adjusting odds, capital, confidence and stop-loss levels.
                 </p>
 
-                <div className="row gy-4">
-                    <div className="col-md-6">
-                        <RiskInputPanel data={input} setData={(field, value) => setInput(prev => ({ ...prev, [field]: value }))} />
-                    </div>
-                    <div className="col-md-6">
-                        <RiskChart result={result} />
-                        <RiskResultSummary input={input} result={result} />
-                    </div>
-                </div>
-            </div>
-
-            {suggested && (
+                {suggested && (
                 <div className="alert alert-warning mt-4 text-dark text-center">
                     🔍 Based on your simulation, you might want to try the{' '}
                     <strong>{suggested}</strong> strategy.{' '}
@@ -73,6 +92,28 @@ const RiskRewardSimulator = ({ subscription_expiry }: RiskRewardSimulatorProps) 
                     </Link>
                 </div>
             )}
+
+                <div className="row gy-4">
+                    <div className="col-md-6">
+                        <RiskInputPanel data={input} setData={(field, value) => setInput(prev => ({ ...prev, [field]: value }))} />
+                    </div>
+                    <div ref={exportRef} className="col-md-6">
+                        <RiskChart result={result} />
+                        <RiskResultSummary input={input} result={result} />
+                    </div>
+                </div>
+            </div>
+
+            <div className="text-center mb-4">
+                <button onClick={handleExportAsImage} className="btn btn-outline-light me-2">
+                    🖼 Export as Image
+                </button>
+                <button onClick={handleExportAsPDF} className="btn btn-brand">
+                    📄 Export as PDF
+                </button>
+            </div>
+
+
         </InnerLayout>
     );
 };
