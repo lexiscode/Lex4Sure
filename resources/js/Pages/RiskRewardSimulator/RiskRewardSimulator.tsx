@@ -83,15 +83,19 @@ const RiskRewardSimulator = ({ subscription_expiry }: RiskRewardSimulatorProps) 
                     Simulate your betting outcomes by adjusting odds, capital, confidence and stop-loss levels.
                 </p>
 
-                {suggested && (
-                <div className="alert alert-warning mt-4 text-dark text-center">
-                    🔍 Based on your simulation, you might want to try the{' '}
-                    <strong>{suggested}</strong> strategy.{' '}
-                    <Link href={route(`${suggested.toLowerCase()}.index`)} className="btn btn-sm btn-brand ms-2">
-                        🔄 Try {suggested}
-                    </Link>
-                </div>
-            )}
+                {suggested ? (
+                    <div className="alert alert-warning mt-4 text-dark text-center">
+                        🔍 Based on your simulation, you might want to try the{' '}
+                        <strong>{suggested}</strong> strategy.{' '}
+                        <Link href={route(`${suggested.toLowerCase()}.index`)} className="btn btn-sm btn-brand ms-2">
+                            🔄 Try {suggested}
+                        </Link>
+                    </div>
+                ) : (
+                    <div className="alert alert-info mt-4 text-dark text-center">
+                        ⚠️ No clear strategy recommendation based on this simulation. Try adjusting your inputs.
+                    </div>
+                )}
 
                 <div className="row gy-4">
                     <div className="col-md-6">
