@@ -1,0 +1,225 @@
+import React, { useState } from 'react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import InnerLayout from '@/Layouts/InnerLayout';
+import '../../../css/betCal.css';
+import { LogOut } from 'lucide-react';
+
+interface UserDashboardProps {
+  user: {
+    id: number;
+    name: string;
+    email: string;
+    account_name?: string;
+    account_number?: string;
+    bank_name?: string;
+  };
+  balance: number;
+}
+
+const UserDashboard = ({ user, balance }: UserDashboardProps) => {
+    const [showProfileModal, setShowProfileModal] = useState(false);
+    const [showTopupModal, setShowTopupModal] = useState(false);
+    const [showWithdrawModal, setShowWithdrawModal] = useState(false);
+    const [topupAmount, setTopupAmount] = useState('');
+
+    const { data, setData, post, processing, errors } = useForm({
+        name: user.name,
+        email: user.email,
+        old_password: '',
+        new_password: '',
+        account_name: user.account_name || '',
+        account_number: user.account_number || '',
+        bank_name: user.bank_name || '',
+        amount: '',
+    });
+
+    const [withdrawAmount, setWithdrawAmount] = useState('');
+
+    const handleProfileUpdate = (e: React.FormEvent) => {
+        e.preventDefault();
+        post(route('both-odds-profit.index'), { preserveScroll: true });
+    };
+
+    const handleWithdraw = (e: React.FormEvent) => {
+        e.preventDefault();
+        setData('amount', withdrawAmount);
+        post(route('withdraw.request'), { preserveScroll: true });
+    };
+
+    return (
+        <InnerLayout>
+            <Head title="Dashboard" />
+
+            <div className="container py-5 text-center text-light">
+                <h1 className="gradient-header fw-bold mb-4">Welcome, {user.name.split(' ')[0]}! 👋</h1>
+
+                <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+                    {/* Logout Button */}
+                    <button
+                        onClick={() => post(route('logout'))}
+                        className="btn btn-logout-icon d-flex align-items-center gap-2"
+                        title="Logout"
+                    >
+                        <LogOut size={20} strokeWidth={2.5} />
+                        <span className="d-none d-md-inline">Logout</span>
+                    </button>
+                </div>
+
+                <div className="d-flex justify-content-center py-4 gap-3 mb-4 flex-wrap">
+                    <button className="btn btn-outline-success" onClick={() => setShowTopupModal(true)}>💳 Top Up Now</button>
+                    <button className="btn btn-outline-light" onClick={() => setShowProfileModal(true)}>👤 Profile</button>
+                    <button className="btn btn-outline-warning" onClick={() => setShowWithdrawModal(true)}>💵 Withdraw</button>
+                </div>
+
+                <div className="stat-box mb-5 mx-auto" style={{ maxWidth: '300px' }}>
+                    <div className="label">Account Balance</div>
+                    <div className="value brand-highlight">₦ {balance.toLocaleString()}</div>
+                </div>
+
+                <div className="mb-5">
+                    <label className="form-label">Your Referral Link 👇</label>
+                    <div className="bg-dark p-3 rounded-5 border border-purple text-break">
+                        <code className="text-warning">https://lex4sure.com/register?ref={user.name}</code>
+                    </div>
+                </div>
+
+                <div className="d-flex justify-content-center gap-3">
+                    <div>
+                        <Link href={route('both-odds-profit.index')} className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
+                            🎯 Enter Bet Modes
+                        </Link>
+                    </div>
+                    <div>
+                        <Link href='#' className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
+                            🔁 Go to Bet Exchange
+                        </Link>
+                    </div>
+                </div>
+
+                {/* Social Media Icons */}
+                <div className="d-flex gap-3 justify-content-center mt-5">
+                    <a href="https://twitter.com/" target="_blank" className="text-light fs-4"><i className="bi bi-twitter"></i></a>
+                    <a href="https://facebook.com/" target="_blank" className="text-light fs-4"><i className="bi bi-facebook"></i></a>
+                    <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-instagram"></i></a>
+                    <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+
+            {/* Profile Modal */}
+            {showProfileModal && (
+                <div className="modal d-block" tabIndex={-1} style={{ background: 'rgba(0,0,0,0.7)' }}>
+                    <div className="modal-dialog modal-lg">
+                        <div className="modal-content bg-dark text-light p-4">
+                            <div className="modal-header">
+                                <h5 className="modal-title text-warning">👤 Edit Profile</h5>
+                                <button className="btn-close btn-close-white" onClick={() => setShowProfileModal(false)}></button>
+                            </div>
+                            <form onSubmit={handleProfileUpdate}>
+                                <div className="modal-body row g-3">
+                                    <div className="col-md-6">
+                                        <label className="form-label">Name</label>
+                                        <input type="text" className="form-control custom-input" value={data.name} onChange={e => setData('name', e.target.value)} />
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">Email</label>
+                                        <input type="email" className="form-control custom-input" value={data.email} onChange={e => setData('email', e.target.value)} />
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">Old Password</label>
+                                        <input type="password" className="form-control custom-input" value={data.old_password} onChange={e => setData('old_password', e.target.value)} />
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">New Password</label>
+                                        <input type="password" className="form-control custom-input" value={data.new_password} onChange={e => setData('new_password', e.target.value)} />
+                                    </div>
+                                    <hr className="text-light" />
+                                    <h6 className="text-brand-yellow">Bank Details</h6>
+                                    <div className="col-md-6">
+                                        <label className="form-label">Account Holder Name</label>
+                                        <input type="text" className="form-control custom-input" value={data.account_name} onChange={e => setData('account_name', e.target.value)} />
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">Account Number</label>
+                                        <input type="text" className="form-control custom-input" value={data.account_number} onChange={e => setData('account_number', e.target.value)} />
+                                    </div>
+                                    <div className="col-md-12">
+                                        <label className="form-label">Bank Name</label>
+                                        <input type="text" className="form-control custom-input" value={data.bank_name} onChange={e => setData('bank_name', e.target.value)} />
+                                    </div>
+                                </div>
+                                <div className="modal-footer">
+                                    <button type="submit" className="btn btn-brand">Save Changes</button>
+                                    <button type="button" className="btn btn-secondary" onClick={() => setShowProfileModal(false)}>Close</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Withdraw Modal */}
+            {showWithdrawModal && (
+                <div className="modal d-block" tabIndex={-1} style={{ background: 'rgba(0,0,0,0.7)' }}>
+                    <div className="modal-dialog">
+                        <div className="modal-content bg-dark text-light p-4">
+                            <div className="modal-header">
+                                <h5 className="modal-title text-warning">💸 Withdraw Funds</h5>
+                                <button className="btn-close btn-close-white" onClick={() => setShowWithdrawModal(false)}></button>
+                            </div>
+                            <form onSubmit={handleWithdraw}>
+                                <div className="modal-body">
+                                    <label className="form-label">Withdrawal Amount (₦)</label>
+                                    <input
+                                        type="number"
+                                        className="form-control custom-input"
+                                        value={withdrawAmount}
+                                        onChange={e => setWithdrawAmount(e.target.value)}
+                                    />
+                                </div>
+                                <div className="modal-footer">
+                                    <button type="submit" className="btn btn-brand" disabled={processing}>Withdraw</button>
+                                    <button type="button" className="btn btn-secondary" onClick={() => setShowWithdrawModal(false)}>Close</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {showTopupModal && (
+                <div className="modal d-block" tabIndex={-1} style={{ background: 'rgba(0,0,0,0.7)' }}>
+                    <div className="modal-dialog">
+                    <div className="modal-content bg-dark text-light p-4">
+                        <div className="modal-header">
+                        <h5 className="modal-title text-success">💳 Top Up Balance</h5>
+                        <button className="btn-close btn-close-white" onClick={() => setShowTopupModal(false)}></button>
+                        </div>
+                        <form onSubmit={(e) => {
+                        e.preventDefault();
+                        setData('amount', topupAmount);
+                        post(route('both-odds-profit.index'), { preserveScroll: true });
+                        }}>
+                            <div className="modal-body">
+                                <label className="form-label">Amount to Top Up (₦)</label>
+                                <input
+                                type="number"
+                                className="form-control custom-input"
+                                value={topupAmount}
+                                onChange={e => setTopupAmount(e.target.value)}
+                                />
+                            </div>
+                            <div className="modal-footer">
+                                <button type="submit" className="btn btn-brand">Proceed to Top Up</button>
+                                <button type="button" className="btn btn-secondary" onClick={() => setShowTopupModal(false)}>Close</button>
+                            </div>
+                        </form>
+                    </div>
+                    </div>
+                </div>
+                )}
+
+        </InnerLayout>
+    );
+};
+
+export default UserDashboard;

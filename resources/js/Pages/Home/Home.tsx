@@ -21,7 +21,7 @@ const Home = ({ status, canResetPassword, errors }: { status?: string, canResetP
         e.preventDefault();
         post(route('login'), {
             onSuccess: () => {
-                window.location.href = route('both-odds-profit.index');
+                window.location.href = route('user-dashboard.index');
             },
         });
     };

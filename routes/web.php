@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SafeModeController;
 use App\Http\Controllers\DutchModeController;
 use App\Http\Controllers\StopLossModeController;
+use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\CashoutDecisionController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -13,17 +14,6 @@ use App\Http\Controllers\RiskRewardSimulatorController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
 
 
 Route::middleware('guest')->group(function () {
@@ -42,6 +32,8 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
 
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
@@ -64,5 +56,6 @@ Route::middleware('auth')->group(function () {
     Route::get('risk-reward-simulator', [RiskRewardSimulatorController::class, 'index'])->name('risk-reward-simulator.index');
 
     Route::get('/cashout-decision', [CashoutDecisionController::class, 'index'])->name('cashout.index');
+
 
 });
