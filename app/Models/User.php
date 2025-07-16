@@ -20,9 +20,11 @@ use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
  * @property string $last_name
  * @property string $email
  * @property string $password
- * @property string $account_holder
- * @property string $account_number
- * @property string $bank_name
+ * @property string|null $account_holder
+ * @property string|null $account_number
+ * @property string|null $bank_name
+ * @property string|null $referral_code
+ * @property string|null $referred_by
  * @property Carbon|null $email_verified_at
  * @property string|null $remember_token
  * @property Carbon $created_at
@@ -36,7 +38,6 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     use HasTableName;
     use MustVerifyEmailTrait;
 
-
     /** @inheritdoc  */
     protected $table = AppPrefixEnum::USER_MODULE->value.'__users';
 
@@ -48,7 +49,7 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     protected $fillable = [
         'username', 'first_name','last_name',
         'email', 'password', 'account_holder',
-        'account_number', 'bank_name'
+        'account_number', 'bank_name', 'referral_code', 'referred_by'
     ];
 
     /**
@@ -70,6 +71,22 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    protected $relations = [
+        'referrals',
+    ];
+
+    protected static function booted()
+    {
+        static::creating(function ($user) {
+            $user->referral_code = $user->username;
+        });
+    }
+
+    public function referrals()
+    {
+        return $this->hasMany(User::class, 'referred_by');
+    }
 
     public function sendPasswordResetNotification($token)
     {

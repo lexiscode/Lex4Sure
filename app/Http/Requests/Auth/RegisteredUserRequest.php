@@ -2,9 +2,10 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Models\User;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
-use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Http\FormRequest;
 
 
@@ -25,12 +26,11 @@ class RegisteredUserRequest extends FormRequest
 
     public function rules(): array
     {
+        $userId = Auth::id();
         return [
-            'username' => ['required', 'string', 'min:2', 'max:50'],
-            'first_name' => ['required', 'string', 'min:2', 'max:100'],
-            'last_name' => ['required', 'string', 'min:2', 'max:100'],
-            'email' => ['required', 'string', 'email', 'max:100', Rule::unique(User::getTableName())->ignore($this->input('id'))],
-            'password' => ['required', 'string', 'min:6', 'confirmed', Rules\Password::defaults()],
+            'username' => ['required', 'string', 'min:2', 'max:50', Rule::unique(User::getTableName(), 'username')->ignore($userId)],
+            'email' => ['required', 'string', 'email', 'max:100', Rule::unique(User::getTableName(), 'email')->ignore($userId)],
+            'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
         ];
     }
 

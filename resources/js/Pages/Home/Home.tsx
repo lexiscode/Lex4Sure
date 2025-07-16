@@ -1,14 +1,25 @@
-import { useEffect, FormEventHandler } from 'react';
+import { useEffect, useState, FormEventHandler } from 'react';
 import InnerLayout from '../../Layouts/InnerLayout';
 import { Head, useForm, Link } from '@inertiajs/react';
 import '../../../css/Home.css';
 
 const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number }) => {
 
-    const { data, setData, post, processing, reset } = useForm({
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [showLoginPassword, setShowLoginPassword] = useState(false);
+
+    const { data, setData, post, processing, reset, data: registerData,
+        setData: setRegisterData,
+        post: registerPost,
+        processing: registerProcessing,
+        errors: registerErrors,
+        reset: resetRegister,
+    } = useForm({
+        username: '',
         email: '',
         password: '',
-        remember: false,
+        password_confirmation: '',
     });
 
     useEffect(() => {
@@ -26,6 +37,16 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
         });
     };
 
+    const handleRegisterSubmit: FormEventHandler = (e) => {
+        e.preventDefault();
+        registerPost(route('register'), {
+            onSuccess: () => {
+                resetRegister();
+                window.location.href = route('user-dashboard.index');
+            },
+        });
+    };
+
     return (
         <InnerLayout>
             <Head title='Home' />
@@ -35,7 +56,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
 
                 <div className="mb-4">
                     <button className="btn btn-brand me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
-                    <button className="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#">Register</button>
+                    <button className="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
                 </div>
 
                 <div className="d-flex flex-wrap justify-content-center gap-4 mb-5">
@@ -118,16 +139,26 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                                 </div>
                                 <div className="mb-5">
                                     <label className="form-label">Password</label>
-                                    <input
-                                        id="password"
-                                        type="password"
-                                        name="password"
-                                        value={data.password}
-                                        placeholder="Enter password"
-                                        className={` ${errors.password ? 'errorForm form-control' : 'form-control'}`}
-                                        autoComplete="current-password"
-                                        onChange={(e) => setData('password', e.target.value)}
-                                    />
+                                    <div className="input-group">
+                                        <input
+                                            id="password"
+                                            type={showLoginPassword ? 'text' : 'password'}
+                                            name="password"
+                                            value={data.password}
+                                            placeholder="Enter password"
+                                            className={`form-control ${errors.password ? 'errorForm' : ''}`}
+                                            autoComplete="current-password"
+                                            onChange={(e) => setData('password', e.target.value)}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-secondary"
+                                            onClick={() => setShowLoginPassword(!showLoginPassword)}
+                                            tabIndex={-1}
+                                        >
+                                            <i className={`bi ${showLoginPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                        </button>
+                                    </div>
                                     {errors?.password && (<p className="text-danger small mt-1">{errors.password}</p>)}
                                 </div>
 
@@ -156,21 +187,86 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                             <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                         </div>
                         <div className="modal-body">
-                            <form>
+
+                            <form onSubmit={handleRegisterSubmit}>
                                 <div className="mb-3">
-                                    <label className="form-label">Name</label>
-                                    <input type="text" className="form-control" />
+                                    <label className="form-label">Username</label>
+                                    <input
+                                        type="text"
+                                        name="username"
+                                        value={registerData.username}
+                                        onChange={(e) => setRegisterData('username', e.target.value)}
+                                        className={`form-control ${registerErrors.username ? 'errorForm' : ''}`}
+                                    />
+                                    {registerErrors.username && <div className="text-danger small mt-1">{registerErrors.username}</div>}
                                 </div>
+
                                 <div className="mb-3">
                                     <label className="form-label">Email</label>
-                                    <input type="email" className="form-control" />
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        value={registerData.email}
+                                        onChange={(e) => setRegisterData('email', e.target.value)}
+                                        className={`form-control ${registerErrors.email ? 'errorForm' : ''}`}
+                                    />
+                                    {registerErrors.email && <div className="text-danger small mt-1">{registerErrors.email}</div>}
                                 </div>
-                                <div className="mb-5">
+
+                                <div className="mb-3">
                                     <label className="form-label">Password</label>
-                                    <input type="password" className="form-control" />
+                                    <div className="input-group">
+                                        <input
+                                            type={showPassword ? 'text' : 'password'}
+                                            name="password"
+                                            value={registerData.password}
+                                            onChange={(e) => setRegisterData('password', e.target.value)}
+                                            className={`form-control ${registerErrors.password ? 'errorForm' : ''}`}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-secondary"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            tabIndex={-1}
+                                        >
+                                            <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                        </button>
+                                    </div>
+                                    {registerErrors.password && (
+                                        <div className="text-danger small mt-1">{registerErrors.password}</div>
+                                    )}
                                 </div>
-                                <button type="submit" className="btn btn-brand w-100">Register</button>
+
+                                <div className="mb-5">
+                                    <label className="form-label">Confirm Password</label>
+                                    <div className="input-group">
+                                        <input
+                                            type={showConfirmPassword ? 'text' : 'password'}
+                                            name="password_confirmation"
+                                            value={registerData.password_confirmation}
+                                            onChange={(e) => setRegisterData('password_confirmation', e.target.value)}
+                                            className={`form-control ${registerErrors.password_confirmation ? 'errorForm' : ''}`}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-secondary"
+                                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                            tabIndex={-1}
+                                        >
+                                            <i className={`bi ${showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                        </button>
+                                    </div>
+                                    {registerErrors.password_confirmation && (
+                                        <div className="text-danger small mt-1">{registerErrors.password_confirmation}</div>
+                                    )}
+                                </div>
+
+                                <button type="submit" className="btn btn-brand w-100" disabled={registerProcessing}>
+                                    {registerProcessing ? 'Registering...' : 'Register'}
+                                </button>
                             </form>
+
+
                         </div>
                     </div>
                 </div>

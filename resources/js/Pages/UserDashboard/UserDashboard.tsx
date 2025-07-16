@@ -17,13 +17,18 @@ interface UserDashboardProps {
     bank_name?: string;
   };
   balance: number;
+  referral_code: string;
+  referral_count: number;
 }
 
-const UserDashboard = ({ user, balance }: UserDashboardProps) => {
+const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDashboardProps) => {
     const [showProfileModal, setShowProfileModal] = useState(false);
     const [showTopupModal, setShowTopupModal] = useState(false);
     const [showWithdrawModal, setShowWithdrawModal] = useState(false);
     const [topupAmount, setTopupAmount] = useState('');
+
+    const [showOldPassword, setShowOldPassword] = useState(false);
+    const [showNewPassword, setShowNewPassword] = useState(false);
 
     const { data, setData, post, processing, errors } = useForm({
         username: user.username,
@@ -59,7 +64,7 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
             <Head title="Dashboard" />
 
             <div className="container py-5 text-center text-light">
-                <h1 className="gradient-header fw-bold mb-4">Welcome, {user.first_name.split(' ')[0]}! 👋</h1>
+                <h1 className="gradient-header fw-bold mb-4">Welcome, {user.username.split(' ')[0]}!👋</h1>
 
                 <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
                     {/* Logout Button */}
@@ -76,7 +81,7 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
                 <div className="d-flex justify-content-center py-4 gap-3 mb-4 flex-wrap">
                     <button className="btn btn-outline-success" onClick={() => setShowTopupModal(true)}>💳 Top Up Now</button>
                     <button className="btn btn-outline-light" onClick={() => setShowProfileModal(true)}>👤 Profile</button>
-                    <button className="btn btn-outline-warning" onClick={() => setShowWithdrawModal(true)}>💵 Withdraw</button>
+                    <button className="btn btn-outline-warning">💵 Withdraw</button>
                 </div>
 
                 <div className="stat-box mb-5 mx-auto" style={{ maxWidth: '300px' }}>
@@ -86,8 +91,9 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
 
                 <div className="mb-5">
                     <label className="form-label">Your Referral Link 👇</label>
+                    <p className="text-center">Count: {referral_count.toLocaleString()}</p>
                     <div className="bg-dark p-3 rounded-5 border border-purple text-break">
-                        <code className="text-warning">https://lex4sure.com/register?ref={user.username}</code>
+                        <code className="text-warning">https://lex4sure.com/?ref={referral_code}</code>
                     </div>
                 </div>
 
@@ -127,49 +133,81 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
                                     <div className="col-md-6">
                                         <label className="form-label">Username</label>
                                         <input type="text" className="form-control custom-input" value={data.username} onChange={e => setData('username', e.target.value)} />
-                                        {errors.username && <div className="text-danger mt-1">{errors.username}</div>}
+                                        {errors.username && <div className="text-danger small mt-1">{errors.username}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">First Name</label>
                                         <input type="text" className="form-control custom-input" value={data.first_name} onChange={e => setData('first_name', e.target.value)} />
-                                        {errors.first_name && <div className="text-danger mt-1">{errors.first_name}</div>}
+                                        {errors.first_name && <div className="text-danger small mt-1">{errors.first_name}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Last Name</label>
                                         <input type="text" className="form-control custom-input" value={data.last_name} onChange={e => setData('last_name', e.target.value)} />
-                                        {errors.last_name && <div className="text-danger mt-1">{errors.last_name}</div>}
+                                        {errors.last_name && <div className="text-danger small mt-1">{errors.last_name}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Email</label>
                                         <input type="email" className="form-control custom-input" value={data.email} onChange={e => setData('email', e.target.value)} />
-                                        {errors.email && <div className="text-danger mt-1">{errors.email}</div>}
+                                        {errors.email && <div className="text-danger small mt-1">{errors.email}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Old Password</label>
-                                        <input type="password" className="form-control custom-input" onChange={e => setData('old_password', e.target.value)} />
-                                        {errors.old_password && <div className="text-danger mt-1">{errors.old_password}</div>}
+                                        <div className="input-group">
+                                            <input
+                                                type={showOldPassword ? 'text' : 'password'}
+                                                className="form-control custom-input"
+                                                onChange={e => setData('old_password', e.target.value)}
+                                            />
+                                            <button
+                                                type="button"
+                                                className="btn btn-outline-secondary"
+                                                onClick={() => setShowOldPassword(!showOldPassword)}
+                                                tabIndex={-1}
+                                            >
+                                                <i className={`bi ${showOldPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                            </button>
+                                        </div>
+                                        {errors.old_password && (
+                                            <div className="text-danger small mt-1">{errors.old_password}</div>
+                                        )}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">New Password</label>
-                                        <input type="password" className="form-control custom-input" onChange={e => setData('password', e.target.value)} />
-                                        {errors.password && <div className="text-danger mt-1">{errors.password}</div>}
+                                        <div className="input-group">
+                                            <input
+                                                type={showNewPassword ? 'text' : 'password'}
+                                                className="form-control custom-input"
+                                                onChange={e => setData('password', e.target.value)}
+                                            />
+                                            <button
+                                                type="button"
+                                                className="btn btn-outline-secondary"
+                                                onClick={() => setShowNewPassword(!showNewPassword)}
+                                                tabIndex={-1}
+                                            >
+                                                <i className={`bi ${showNewPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                            </button>
+                                        </div>
+                                        {errors.password && (
+                                            <div className="text-danger small mt-1">{errors.password}</div>
+                                        )}
                                     </div>
                                     <hr className="text-light" />
                                     <h6 className="text-brand-yellow">Bank Details</h6>
                                     <div className="col-md-6">
                                         <label className="form-label">Account Holder Name</label>
                                         <input type="text" className="form-control custom-input" value={data.account_holder} onChange={e => setData('account_holder', e.target.value)} />
-                                        {errors.account_holder && <div className="text-danger mt-1">{errors.account_holder}</div>}
+                                        {errors.account_holder && <div className="text-danger small mt-1">{errors.account_holder}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Account Number</label>
                                         <input type="text" className="form-control custom-input" value={data.account_number} onChange={e => setData('account_number', e.target.value)} />
-                                        {errors.account_number && <div className="text-danger mt-1">{errors.account_number}</div>}
+                                        {errors.account_number && <div className="text-danger small mt-1">{errors.account_number}</div>}
                                     </div>
                                     <div className="col-md-12">
                                         <label className="form-label">Bank Name</label>
                                         <input type="text" className="form-control custom-input" value={data.bank_name} onChange={e => setData('bank_name', e.target.value)} />
-                                        {errors.bank_name && <div className="text-danger mt-1">{errors.bank_name}</div>}
+                                        {errors.bank_name && <div className="text-danger small mt-1">{errors.bank_name}</div>}
                                     </div>
                                 </div>
                                 <div className="modal-footer">
@@ -211,6 +249,7 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
                 </div>
             )}
 
+            {/* Topup Modal */}
             {showTopupModal && (
                 <div className="modal d-block" tabIndex={-1} style={{ background: 'rgba(0,0,0,0.7)' }}>
                     <div className="modal-dialog">

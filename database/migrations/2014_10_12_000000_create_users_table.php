@@ -14,14 +14,17 @@ return new class extends Migration
     {
         Schema::create(User::getTableName(), static function (Blueprint $table): void {
             $table->id();
-            $table->string('username');
-            $table->string('first_name');
-            $table->string('last_name');
+            $table->string('username')->unique();
+            $table->string('first_name')->nullable();
+            $table->string('last_name')->nullable();
             $table->string('email')->unique();
             $table->string('password');
             $table->string('account_holder')->nullable();
             $table->integer('account_number')->nullable();
             $table->string('bank_name')->nullable();
+            $table->string('referral_code')->unique()->nullable();
+            $table->unsignedBigInteger('referred_by')->nullable()->index();
+            $table->foreign('referred_by')->references('id')->on(User::getTableName())->nullOnDelete();
             $table->timestamp('email_verified_at')->nullable();
             $table->rememberToken();
             $table->timestamps();

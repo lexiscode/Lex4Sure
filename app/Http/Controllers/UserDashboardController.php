@@ -25,6 +25,8 @@ class UserDashboardController extends Controller
                 'bank_name' => $user->bank_name ? $user->bank_name : '',
             ],
             'balance' => $user->wallet_balance ?? 0,
+            'referral_code' => $user->referral_code ?? '',
+            'referral_count' => $user->referrals()->count(),
         ]);
     }
 
