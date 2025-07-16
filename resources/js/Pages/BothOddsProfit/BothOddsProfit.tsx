@@ -54,6 +54,16 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
                     <span className="d-none d-md-inline">Try Simulator!</span>
                 </Link>
 
+                {/* 💸 Cashout Helper Button */}
+                <Link
+                    href={route('cashout.index')}
+                    className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                    title="Cashout Helper"
+                >
+                    💸
+                    <span className="d-none d-md-inline">Cashout Helper</span>
+                </Link>
+
                 {/* Logout Button */}
                 <button
                     onClick={() => post(route('logout'))}
@@ -66,8 +76,8 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
             </div>
 
             <div className="container py-5 bet-calculator">
-            <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lex4Sure</span> Odds</h1>
-            <h5 className="text-center mb-5">(Dual-Profit Mode)</h5>
+                <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lex4Sure</span> Odds</h1>
+                <h5 className="text-center mb-5">(Dual-Profit Mode)</h5>
 
                 {/* This component handles the form fields section*/}
                 <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">

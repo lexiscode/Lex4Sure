@@ -110,6 +110,16 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
                     <span className="d-none d-md-inline">Try Simulator!</span>
                 </Link>
 
+                {/* 💸 Cashout Helper Button */}
+                <Link
+                    href={route('cashout.index')}
+                    className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                    title="Cashout Helper"
+                >
+                    💸
+                    <span className="d-none d-md-inline">Cashout Helper</span>
+                </Link>
+
                 {/* Logout Button */}
                 <button
                     onClick={() => post(route('logout'))}

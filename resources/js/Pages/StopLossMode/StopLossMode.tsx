@@ -56,6 +56,7 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
         <InnerLayout>
             <Head title='Stop-Loss Mode' />
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
+            
             <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
                 {/* Risk-Reward Simulator Button */}
                 <Link
@@ -65,6 +66,16 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
                 >
                     🧠
                     <span className="d-none d-md-inline">Try Simulator!</span>
+                </Link>
+
+                {/* 💸 Cashout Helper Button */}
+                <Link
+                    href={route('cashout.index')}
+                    className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                    title="Cashout Helper"
+                >
+                    💸
+                    <span className="d-none d-md-inline">Cashout Helper</span>
                 </Link>
 
                 {/* Logout Button */}

@@ -64,7 +64,18 @@ const RiskRewardSimulator = ({ subscription_expiry }: RiskRewardSimulatorProps) 
 
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
 
-            <div className="position-absolute top-0 end-0 p-4 z-3">
+            <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+                {/* 💸 Cashout Helper Button */}
+                <Link
+                    href={route('cashout.index')}
+                    className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                    title="Cashout Helper"
+                >
+                    💸
+                    <span className="d-none d-md-inline">Cashout Helper</span>
+                </Link>
+
+                {/* Logout Button */}
                 <button
                     onClick={() => post(route('logout'))}
                     className="btn btn-logout-icon d-flex align-items-center gap-2"

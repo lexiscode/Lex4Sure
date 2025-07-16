@@ -3,12 +3,13 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SafeModeController;
-use App\Http\Controllers\StopLossModeController;
 use App\Http\Controllers\DutchModeController;
+use App\Http\Controllers\StopLossModeController;
 use App\Http\Controllers\BothOddsProfitController;
-use App\Http\Controllers\RiskRewardSimulatorController;
+use App\Http\Controllers\CashoutDecisionController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\RiskRewardSimulatorController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
@@ -32,6 +33,7 @@ Route::middleware('guest')->group(function () {
     // Authentication Routes
     Route::post('register', [RegisteredUserController::class, 'store'])->name('register.store');
     Route::post('login', [AuthenticatedSessionController::class, 'store'])->name('login');
+    Route::get('login', function () { return redirect()->route('home');});
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
     Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])->name('forgot-password.store');
     Route::get('reset-password/{token}', [PasswordResetController::class, 'create'])->name('password.reset');
@@ -60,5 +62,7 @@ Route::middleware('auth')->group(function () {
     Route::get('dutch-mode/calculate', function () { return redirect()->route('dutch-mode.index');});
 
     Route::get('risk-reward-simulator', [RiskRewardSimulatorController::class, 'index'])->name('risk-reward-simulator.index');
+
+    Route::get('/cashout-decision', [CashoutDecisionController::class, 'index'])->name('cashout.index');
 
 });
