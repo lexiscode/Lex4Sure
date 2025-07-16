@@ -7,9 +7,12 @@ import { LogOut } from 'lucide-react';
 interface UserDashboardProps {
   user: {
     id: number;
-    name: string;
+    username: string;
+    first_name: string;
+    last_name: string;
     email: string;
-    account_name?: string;
+    password: string;
+    account_holder?: string;
     account_number?: string;
     bank_name?: string;
   };
@@ -23,11 +26,13 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
     const [topupAmount, setTopupAmount] = useState('');
 
     const { data, setData, post, processing, errors } = useForm({
-        name: user.name,
+        username: user.username,
+        first_name: user.first_name,
+        last_name: user.last_name,
         email: user.email,
         old_password: '',
-        new_password: '',
-        account_name: user.account_name || '',
+        password: '',
+        account_holder: user.account_holder || '',
         account_number: user.account_number || '',
         bank_name: user.bank_name || '',
         amount: '',
@@ -37,7 +42,10 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
 
     const handleProfileUpdate = (e: React.FormEvent) => {
         e.preventDefault();
-        post(route('both-odds-profit.index'), { preserveScroll: true });
+        post(route('profile.update'), {
+            preserveScroll: true,
+            onSuccess: () => setShowProfileModal(false),
+        });
     };
 
     const handleWithdraw = (e: React.FormEvent) => {
@@ -51,7 +59,7 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
             <Head title="Dashboard" />
 
             <div className="container py-5 text-center text-light">
-                <h1 className="gradient-header fw-bold mb-4">Welcome, {user.name.split(' ')[0]}! 👋</h1>
+                <h1 className="gradient-header fw-bold mb-4">Welcome, {user.first_name.split(' ')[0]}! 👋</h1>
 
                 <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
                     {/* Logout Button */}
@@ -79,7 +87,7 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
                 <div className="mb-5">
                     <label className="form-label">Your Referral Link 👇</label>
                     <div className="bg-dark p-3 rounded-5 border border-purple text-break">
-                        <code className="text-warning">https://lex4sure.com/register?ref={user.name}</code>
+                        <code className="text-warning">https://lex4sure.com/register?ref={user.username}</code>
                     </div>
                 </div>
 
@@ -117,34 +125,51 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
                             <form onSubmit={handleProfileUpdate}>
                                 <div className="modal-body row g-3">
                                     <div className="col-md-6">
-                                        <label className="form-label">Name</label>
-                                        <input type="text" className="form-control custom-input" value={data.name} onChange={e => setData('name', e.target.value)} />
+                                        <label className="form-label">Username</label>
+                                        <input type="text" className="form-control custom-input" value={data.username} onChange={e => setData('username', e.target.value)} />
+                                        {errors.username && <div className="text-danger mt-1">{errors.username}</div>}
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">First Name</label>
+                                        <input type="text" className="form-control custom-input" value={data.first_name} onChange={e => setData('first_name', e.target.value)} />
+                                        {errors.first_name && <div className="text-danger mt-1">{errors.first_name}</div>}
+                                    </div>
+                                    <div className="col-md-6">
+                                        <label className="form-label">Last Name</label>
+                                        <input type="text" className="form-control custom-input" value={data.last_name} onChange={e => setData('last_name', e.target.value)} />
+                                        {errors.last_name && <div className="text-danger mt-1">{errors.last_name}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Email</label>
                                         <input type="email" className="form-control custom-input" value={data.email} onChange={e => setData('email', e.target.value)} />
+                                        {errors.email && <div className="text-danger mt-1">{errors.email}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Old Password</label>
-                                        <input type="password" className="form-control custom-input" value={data.old_password} onChange={e => setData('old_password', e.target.value)} />
+                                        <input type="password" className="form-control custom-input" onChange={e => setData('old_password', e.target.value)} />
+                                        {errors.old_password && <div className="text-danger mt-1">{errors.old_password}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">New Password</label>
-                                        <input type="password" className="form-control custom-input" value={data.new_password} onChange={e => setData('new_password', e.target.value)} />
+                                        <input type="password" className="form-control custom-input" onChange={e => setData('password', e.target.value)} />
+                                        {errors.password && <div className="text-danger mt-1">{errors.password}</div>}
                                     </div>
                                     <hr className="text-light" />
                                     <h6 className="text-brand-yellow">Bank Details</h6>
                                     <div className="col-md-6">
                                         <label className="form-label">Account Holder Name</label>
-                                        <input type="text" className="form-control custom-input" value={data.account_name} onChange={e => setData('account_name', e.target.value)} />
+                                        <input type="text" className="form-control custom-input" value={data.account_holder} onChange={e => setData('account_holder', e.target.value)} />
+                                        {errors.account_holder && <div className="text-danger mt-1">{errors.account_holder}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Account Number</label>
                                         <input type="text" className="form-control custom-input" value={data.account_number} onChange={e => setData('account_number', e.target.value)} />
+                                        {errors.account_number && <div className="text-danger mt-1">{errors.account_number}</div>}
                                     </div>
                                     <div className="col-md-12">
                                         <label className="form-label">Bank Name</label>
                                         <input type="text" className="form-control custom-input" value={data.bank_name} onChange={e => setData('bank_name', e.target.value)} />
+                                        {errors.bank_name && <div className="text-danger mt-1">{errors.bank_name}</div>}
                                     </div>
                                 </div>
                                 <div className="modal-footer">
@@ -216,7 +241,7 @@ const UserDashboard = ({ user, balance }: UserDashboardProps) => {
                     </div>
                     </div>
                 </div>
-                )}
+            )}
 
         </InnerLayout>
     );

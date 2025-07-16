@@ -3,7 +3,7 @@ import InnerLayout from '../../Layouts/InnerLayout';
 import { Head, useForm, Link } from '@inertiajs/react';
 import '../../../css/Home.css';
 
-const Home = ({ status, canResetPassword, errors }: { status?: string, canResetPassword: boolean, errors: Record<string, string[]> }) => {
+const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number }) => {
 
     const { data, setData, post, processing, reset } = useForm({
         email: '',
@@ -30,21 +30,21 @@ const Home = ({ status, canResetPassword, errors }: { status?: string, canResetP
         <InnerLayout>
             <Head title='Home' />
             <div className="container-fluid d-flex flex-column justify-content-center align-items-center text-center vh-100 p-4">
-                <h1 className="mb-3 fw-bold display-4"><span className="brand-highlight">Lexis4Sure</span> Odds</h1>
-                <p className="lead mb-4">Helping bettors make smarter, safer betting decisions with guaranteed profit logic and insight.</p>
+                <h1 className="mb-3 fw-bold display-4"><span className="brand-highlight">Lex4Sure</span> Odds</h1>
+                <p className="lead mb-4">Helping bettors make smarter, safer betting decisions with guaranteed profit logic and insights.</p>
 
                 <div className="mb-4">
                     <button className="btn btn-brand me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
-                    <button className="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+                    <button className="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#">Register</button>
                 </div>
 
                 <div className="d-flex flex-wrap justify-content-center gap-4 mb-5">
                     <div className="circle-box">
-                        <div>1,204</div>
+                        <div>{registeredUsersCount.toLocaleString()}</div>
                         <small>Registered</small>
                     </div>
                     <div className="circle-box">
-                        <div>113</div>
+                        <div>{onlineUsersCount.toLocaleString()}</div>
                         <small>Online Now</small>
                     </div>
                 </div>
@@ -135,7 +135,7 @@ const Home = ({ status, canResetPassword, errors }: { status?: string, canResetP
 
                                 <div className="mt-2 text-center">
                                     <a
-                                        href={route('password.request')}
+                                        href='#'
                                         className="text-decoration-none text-warning-emphasis small"
                                     >
                                         Forgot Password?

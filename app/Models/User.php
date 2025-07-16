@@ -15,9 +15,14 @@ use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
 
 /**
  * @property int $id
- * @property string $name
+ * @property string $username
+ * @property string $first_name
+ * @property string $last_name
  * @property string $email
  * @property string $password
+ * @property string $account_holder
+ * @property string $account_number
+ * @property string $bank_name
  * @property Carbon|null $email_verified_at
  * @property string|null $remember_token
  * @property Carbon $created_at
@@ -41,9 +46,9 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
      * @var array<int, string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'username', 'first_name','last_name',
+        'email', 'password', 'account_holder',
+        'account_number', 'bank_name'
     ];
 
     /**

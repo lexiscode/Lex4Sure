@@ -2,10 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
-use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class UserSeeder extends Seeder
 {
@@ -16,9 +17,11 @@ class UserSeeder extends Seeder
     {
         $user = new User();
 
-        $user->name = 'lexiscode';
-        $user->email = 'lexiscode@gmail.com';
-        $user->password = '$2y$10$ITwmhqqhSoE7x5xl0QRFzukJbL6HJ/IJTMiAVpxJ5D5hSg/byYxve'; //Unlockme123
+        $user->username = 'lexiscode';
+        $user->first_name = 'Alexander';
+        $user->last_name = 'Nwokorie';
+        $user->email = 'lex4sure@gmail.com';
+        $user->password = Hash::make('Unlockme123');
 
         $user->save();
     }
