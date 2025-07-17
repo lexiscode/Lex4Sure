@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained(User::getTableName())->onDelete('cascade');
             $table->string('payment_id');
             $table->string('product_name')->default('lex4sure odds');
-            $table->string('amount');
+            $table->bigInteger('amount');
             $table->string('currency')->default('NGN');
             $table->string('payment_status');
             $table->string('payment_method');

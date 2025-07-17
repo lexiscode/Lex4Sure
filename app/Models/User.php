@@ -88,9 +88,8 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
         return $this->hasMany(User::class, 'referred_by');
     }
 
-    public function payment()
-    {
-        return $this->hasOne(Payment::class);
+    public function payments() {
+        return $this->hasMany(Payment::class);
     }
 
     public function sendPasswordResetNotification($token)

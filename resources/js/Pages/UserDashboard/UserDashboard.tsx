@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import '../../../css/betCal.css';
 import { LogOut } from 'lucide-react';
+import { Tooltip } from 'bootstrap';
+
 
 interface UserDashboardProps {
   user: {
@@ -56,6 +58,11 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
     const handlePaystackSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
+        if (parseInt(topupAmount) < 100) {
+            alert("Minimum top-up amount is ₦100.");
+            return;
+        }
+
         const handler = (window as any).PaystackPop.setup({
             key: import.meta.env.VITE_PAYSTACK_PUBLIC_KEY,
             email: data.email,
@@ -75,6 +82,27 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
         e.preventDefault();
         setData('amount', withdrawAmount);
         post(route('withdraw.request'), { preserveScroll: true });
+    };
+
+    const linkRef = useRef<HTMLDivElement>(null);
+    const referralLink = `https://lex4sure.com/?ref=${referral_code}`;
+    const showTooltip = (ref: React.RefObject<HTMLDivElement>, message: string) => {
+        if (!ref.current) return;
+        const tooltip = new Tooltip(ref.current, {
+        title: message,
+        placement: 'top',
+        trigger: 'manual',
+        });
+        tooltip.show();
+        setTimeout(() => {
+        tooltip.hide();
+        tooltip.dispose();
+        }, 1000);
+    };
+    const copyReferralLink = () => {
+        navigator.clipboard.writeText(referralLink).then(() => {
+        showTooltip(linkRef, 'Copied!');
+        });
     };
 
     return (
@@ -99,19 +127,26 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
                 <div className="d-flex justify-content-center py-4 gap-3 mb-4 flex-wrap">
                     <button className="btn btn-outline-success" onClick={() => setShowTopupModal(true)}>💳 Top Up Now</button>
                     <button className="btn btn-outline-light" onClick={() => setShowProfileModal(true)}>👤 Profile</button>
-                    <button className="btn btn-outline-warning">💵 Withdraw</button>
+                    <button className="btn btn-outline-warning"  onClick={() => setShowWithdrawModal(true)}>💵 Withdraw</button>
                 </div>
 
                 <div className="stat-box mb-5 mx-auto" style={{ maxWidth: '300px' }}>
                     <div className="label">Account Balance</div>
-                    <div className="value brand-highlight">₦ {balance.toLocaleString()}</div>
+                    <div className="value brand-highlight">₦ {Number(balance).toLocaleString()}</div>
                 </div>
 
                 <div className="mb-5">
                     <label className="form-label">Your Referral Link 👇</label>
                     <p className="text-center">Count: {referral_count.toLocaleString()}</p>
-                    <div className="bg-dark p-3 rounded-5 border border-purple text-break">
-                        <code className="text-warning">https://lex4sure.com/?ref={referral_code}</code>
+                    <div
+                        ref={linkRef}
+                        className="bg-dark p-3 rounded-5 border border-purple text-break"
+                        style={{ cursor: 'pointer' }}
+                        onClick={copyReferralLink}
+                        data-bs-toggle="tooltip"
+                        title="Click to copy"
+                    >
+                        <code className="text-warning">{referralLink}</code>
                     </div>
                 </div>
 
@@ -258,7 +293,7 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
                                     />
                                 </div>
                                 <div className="modal-footer">
-                                    <button type="submit" className="btn btn-brand" disabled={processing}>Withdraw</button>
+                                    <button type="submit" className="btn btn-brand" disabled>Withdraw</button>
                                     <button type="button" className="btn btn-secondary" onClick={() => setShowWithdrawModal(false)}>Close</button>
                                 </div>
                             </form>
@@ -281,6 +316,7 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
                                 <label className="form-label">Amount to Top Up (₦)</label>
                                 <input
                                 type="number"
+                                min="100"
                                 className="form-control custom-input"
                                 value={topupAmount}
                                 onChange={e => setTopupAmount(e.target.value)}
@@ -288,7 +324,11 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
                             </div>
 
                             <div className="modal-footer">
-                                <button type="submit" className="btn btn-brand" disabled={!topupAmount || processing}>
+                                <button
+                                    type="submit"
+                                    className="btn btn-brand"
+                                    disabled={!topupAmount || parseInt(topupAmount) < 100 || processing}
+                                    >
                                     {processing ? 'Processing...' : 'Proceed to Top Up'}
                                 </button>
                                 <button type="button" className="btn btn-secondary" onClick={() => setShowTopupModal(false)}>Close</button>
