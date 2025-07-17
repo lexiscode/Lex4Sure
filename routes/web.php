@@ -16,7 +16,6 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
 
-
 Route::middleware('guest')->group(function () {
 
     Route::get('/', [HomeController::class, 'index'])->name('home');
