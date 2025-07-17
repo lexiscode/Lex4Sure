@@ -2,20 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\BothOddsProfitRequest;
 use Inertia\Inertia;
+use App\Traits\HandlesSubscriptionStatus;
+use App\Http\Requests\BothOddsProfitRequest;
 
 class BothOddsProfitController extends Controller
 {
+    use HandlesSubscriptionStatus;
+
     public function index()
     {
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
         return Inertia::render('BothOddsProfit/BothOddsProfit', [
-            'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
     }
 
     public function calculate(BothOddsProfitRequest $request)
     {
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
+
         $betData = $request->validated();
 
         $capital = $betData['capital'];
@@ -62,7 +68,7 @@ class BothOddsProfitController extends Controller
                     'profit_high_win' => round($profitHigh, 2),
                     'guaranteed' => true,
                 ],
-                'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
+                'subscription_expiry' => $subscriptionData['expiry'],
             ]);
         }
 
@@ -73,7 +79,7 @@ class BothOddsProfitController extends Controller
                 'message' => '❌ Oops! Overlap. No guaranteed profit possible with this odds combo.',
                 'reason' => 'no_overlap',
             ],
-            'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
 
     }

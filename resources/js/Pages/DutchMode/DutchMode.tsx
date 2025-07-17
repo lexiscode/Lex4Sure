@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useForm, Head } from '@inertiajs/react';
-import { LogOut } from 'lucide-react';
+import { User } from 'lucide-react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import '../../../css/betCal.css';
 import CountdownTimer from '@/Components/CountdownTimer';
@@ -120,15 +120,15 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
                     <span className="d-none d-md-inline">Cashout Helper</span>
                 </Link>
 
-                {/* Logout Button */}
-                <button
-                    onClick={() => post(route('logout'))}
-                    className="btn btn-logout-icon d-flex align-items-center gap-2"
-                    title="Logout"
+                {/* Profile Button */}
+                <Link
+                    href={route('user-dashboard.index')}
+                    className="btn btn-outline-info d-flex align-items-center gap-2"
+                    title="View/Edit Profile"
                 >
-                    <LogOut size={20} strokeWidth={2.5} />
-                    <span className="d-none d-md-inline">Logout</span>
-                </button>
+                    <User size={20} strokeWidth={2.5} />
+                    <span className="d-none d-md-inline">Profile</span>
+                </Link>
             </div>
 
             <div className="container py-5 bet-calculator">

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useForm, Head } from '@inertiajs/react';
-import { LogOut } from 'lucide-react';
+import { User } from 'lucide-react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import CountdownTimer from '@/Components/CountdownTimer';
 import StopLossResultBreakdown from '@/Components/StopLossResultBreakdown';
@@ -56,7 +56,7 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
         <InnerLayout>
             <Head title='Stop-Loss Mode' />
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
-            
+
             <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
                 {/* Risk-Reward Simulator Button */}
                 <Link
@@ -78,26 +78,15 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
                     <span className="d-none d-md-inline">Cashout Helper</span>
                 </Link>
 
-                {/* Logout Button */}
-                <button
-                    onClick={() => post(route('logout'))}
-                    className="btn btn-logout-icon d-flex align-items-center gap-2"
-                    title="Logout"
+                {/* Profile Button */}
+                <Link
+                    href={route('user-dashboard.index')}
+                    className="btn btn-outline-info d-flex align-items-center gap-2"
+                    title="View/Edit Profile"
                 >
-                    <LogOut size={20} strokeWidth={2.5} />
-                    <span className="d-none d-md-inline">Logout</span>
-                </button>
-            </div>
-
-            <div className="position-absolute top-0 end-0 p-4 z-3">
-                <button
-                    onClick={() => post(route('logout'))}
-                    className="btn btn-logout-icon d-flex align-items-center gap-2"
-                    title="Logout"
-                >
-                    <LogOut size={20} strokeWidth={2.5} />
-                    <span className="d-none d-md-inline">Logout</span>
-                </button>
+                    <User size={20} strokeWidth={2.5} />
+                    <span className="d-none d-md-inline">Profile</span>
+                </Link>
             </div>
 
             <div className="container py-5 bet-calculator">

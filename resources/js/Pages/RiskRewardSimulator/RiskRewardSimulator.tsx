@@ -8,7 +8,7 @@ import { RiskInputData } from '@/types';
 import { calculateRiskProfile } from '@/Helpers/calculateRiskProfile';
 import { suggestFeature } from '@/Helpers/suggestFeature';
 import '../../../css/betCal.css';
-import { LogOut } from 'lucide-react';
+import { User } from 'lucide-react';
 import CountdownTimer from '@/Components/CountdownTimer';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
@@ -75,15 +75,15 @@ const RiskRewardSimulator = ({ subscription_expiry }: RiskRewardSimulatorProps) 
                     <span className="d-none d-md-inline">Cashout Helper</span>
                 </Link>
 
-                {/* Logout Button */}
-                <button
-                    onClick={() => post(route('logout'))}
-                    className="btn btn-logout-icon d-flex align-items-center gap-2"
-                    title="Logout"
+                {/* Profile Button */}
+                <Link
+                    href={route('user-dashboard.index')}
+                    className="btn btn-outline-info d-flex align-items-center gap-2"
+                    title="View/Edit Profile"
                 >
-                    <LogOut size={20} strokeWidth={2.5} />
-                    <span className="d-none d-md-inline">Logout</span>
-                </button>
+                    <User size={20} strokeWidth={2.5} />
+                    <span className="d-none d-md-inline">Profile</span>
+                </Link>
             </div>
 
             <div className="container py-5 text-white">

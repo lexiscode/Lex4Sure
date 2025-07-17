@@ -3,9 +3,9 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
-use Inertia\Middleware;
+use Inertia\Middleware as InertiaMiddleware;
 
-class HandleInertiaRequests extends Middleware
+class HandleInertiaRequests extends InertiaMiddleware
 {
     /**
      * The root template that's loaded on the first page visit.
@@ -39,7 +39,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'auth' => [
                 //'admin' => auth()->guard('admin')->user(),
-                'user' => auth()->guard('web')->user(),
+                'user' => auth()->user(),
             ],
         ];
     }

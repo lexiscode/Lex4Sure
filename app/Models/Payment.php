@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\AppPrefixEnum;
 use App\Traits\HasTableName;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 
@@ -26,7 +27,7 @@ final class Payment extends Model
         'user',
     ];
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

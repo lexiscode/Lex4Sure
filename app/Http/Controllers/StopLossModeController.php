@@ -2,20 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StopLossOddsRequest;
 use Inertia\Inertia;
+use App\Traits\HandlesSubscriptionStatus;
+use App\Http\Requests\StopLossOddsRequest;
 
 class StopLossModeController extends Controller
 {
+    use HandlesSubscriptionStatus;
+
     public function index()
     {
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
         return Inertia::render('StopLossMode/StopLossMode', [
-            'subscription_expiry' => now()->addDays(5)->toDateString(),
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
     }
 
     public function calculate(StopLossOddsRequest $request)
     {
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
+
         $data = $request->validated();
 
         $capital = $data['capital'];
@@ -40,21 +46,21 @@ class StopLossModeController extends Controller
         if ($stakeUnexpected < 0 || $stakeExpected < 0) {
             return Inertia::render('StopLossMode/StopLossMode', [
                 'results' => ['valid' => false, 'reason' => '❌ Invalid stop-loss or capital'],
-                'subscription_expiry' => now()->addDays(5)->toDateString(),
+                'subscription_expiry' => $subscriptionData['expiry'],
             ]);
         }
 
         if ($profitExpected <= 0) {
             return Inertia::render('StopLossMode/StopLossMode', [
                 'results' => ['valid' => false, 'reason' => "❌ Could not calculate a valid stake split for this setup. Stop-loss value won't guarantee profit on expected outcome. Try another value!"],
-                'subscription_expiry' => now()->addDays(5)->toDateString(),
+                'subscription_expiry' => $subscriptionData['expiry'],
             ]);
         }
 
         if ($profitExpected < $stopLoss) {
             return Inertia::render('StopLossMode/StopLossMode', [
                 'results' => ['valid' => false, 'reason' => '❌ Not a favorable odds combination. Try a different odds combination entirely or change your odd-to-win expectation!'],
-                'subscription_expiry' => now()->addDays(5)->toDateString(),
+                'subscription_expiry' => $subscriptionData['expiry'],
             ]);
         }
 
@@ -85,7 +91,7 @@ class StopLossModeController extends Controller
                 'valid' => true,
                 'reason' => '🎉 Yaayy!!! This combination yields something interesting! Check it out!'
             ],
-            'subscription_expiry' => now()->addDays(5)->toDateString(),
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
     }
 

@@ -15,10 +15,10 @@ return new class extends Migration
     {
         Schema::create(Payment::getTableName(), function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained(User::getTableName())->onDelete('cascade');
+            $table->foreignId('user_id')->constrained(User::getTableName())->onDelete('cascade');
             $table->string('payment_id');
             $table->string('product_name')->default('lex4sure odds');
-            $table->bigInteger('amount');
+            $table->unsignedBigInteger('amount');
             $table->string('currency')->default('NGN');
             $table->string('payment_status');
             $table->string('payment_method');

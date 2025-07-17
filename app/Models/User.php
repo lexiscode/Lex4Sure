@@ -12,6 +12,7 @@ use App\Notifications\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -73,7 +74,7 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     ];
 
     protected $relations = [
-        'referrals', 'payment'
+        'referrals', 'payment', 'subscriptions'
     ];
 
     protected static function booted()
@@ -83,12 +84,18 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
         });
     }
 
-    public function referrals()
+    public function referrals(): HasMany
     {
         return $this->hasMany(User::class, 'referred_by');
     }
 
-    public function payments() {
+    public function subscriptions(): HasMany
+    {
+        return $this->hasMany(Subscription::class);
+    }
+
+    public function payments(): HasMany
+    {
         return $this->hasMany(Payment::class);
     }
 

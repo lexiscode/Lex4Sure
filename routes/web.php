@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SafeModeController;
 use App\Http\Controllers\DutchModeController;
 use App\Http\Controllers\StopLossModeController;
+use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\CashoutDecisionController;
@@ -31,11 +32,7 @@ Route::middleware('guest')->group(function () {
 
 });
 
-Route::middleware('auth')->group(function () {
-
-    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
-    Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
-    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+Route::middleware(['auth', 'active.subscription'])->group(function () {
 
     Route::get('both-odds-profit', [BothOddsProfitController::class, 'index'])->name('both-odds-profit.index');
     Route::post('both-odds-profit/calculate', [BothOddsProfitController::class, 'calculate'])->name('both-odds-profit.calculate');
@@ -57,10 +54,18 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/cashout-decision', [CashoutDecisionController::class, 'index'])->name('cashout.index');
 
+});
+
+Route::middleware('auth')->group(function () {
+
+    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
+    Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
+    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe');
+
     // Payment API Gateway
     Route::get('callback', [PaystackController::class, 'callback'])->name('callback');
     Route::get('success', [PaystackController::class, 'success'])->name('success');
     Route::get('cancel', [PaystackController::class, 'cancel'])->name('cancel');
 
 });
-

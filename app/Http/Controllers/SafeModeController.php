@@ -2,20 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\SafeModeRequest;
 use Inertia\Inertia;
+use App\Http\Requests\SafeModeRequest;
+use App\Traits\HandlesSubscriptionStatus;
 
 class SafeModeController extends Controller
 {
+    use HandlesSubscriptionStatus;
+
     public function index()
     {
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
         return Inertia::render('SafeMode/SafeMode', [
-            'subscription_expiry' => now()->addDays(5)->toDateString(),
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
     }
 
     public function calculate(SafeModeRequest $request)
     {
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
+
         $data = $request->validated();
 
         $capital = $data['capital'];
@@ -35,7 +41,7 @@ class SafeModeController extends Controller
         if ($stakeUnexpected < 0 || $stakeExpected < 0) {
             return Inertia::render('SafeMode/SafeMode', [
                 'results' => ['valid' => false, 'reason' => '❌ Invalid stop-loss or capital'],
-                'subscription_expiry' => now()->addDays(5)->toDateString(),
+                'subscription_expiry' => $subscriptionData['expiry'],
             ]);
         }
 
@@ -67,7 +73,7 @@ class SafeModeController extends Controller
                 'valid' => true,
                 'reason' => '🎉 Yaayy!!! This combination yields something interesting! Check it out!'
             ],
-            'subscription_expiry' => now()->addDays(5)->toDateString(),
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
     }
 }

@@ -1,10 +1,10 @@
 import React, { useState, useRef } from 'react';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, router } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import '../../../css/betCal.css';
 import { LogOut } from 'lucide-react';
 import { Tooltip } from 'bootstrap';
-
+import CountdownTimer from '@/Components/CountdownTimer';
 
 interface UserDashboardProps {
   user: {
@@ -21,9 +21,11 @@ interface UserDashboardProps {
   balance: number;
   referral_code: string;
   referral_count: number;
+  subscription_status: boolean;
+  subscription_expiry?: string;
 }
 
-const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDashboardProps) => {
+const UserDashboard = ({ user, balance, referral_code, referral_count, subscription_status, subscription_expiry }: UserDashboardProps) => {
     const [showProfileModal, setShowProfileModal] = useState(false);
     const [showTopupModal, setShowTopupModal] = useState(false);
     const [showWithdrawModal, setShowWithdrawModal] = useState(false);
@@ -31,6 +33,8 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
 
     const [showOldPassword, setShowOldPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
+
+    const [showSubscribeModal, setShowSubscribeModal] = useState(false);
 
     const { data, setData, post, processing, errors } = useForm({
         username: user.username,
@@ -84,6 +88,19 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
         post(route('withdraw.request'), { preserveScroll: true });
     };
 
+    const plans = [
+        { name: 'Daily', key: 'daily', price: 100 },
+        { name: 'Weekly', key: 'weekly', price: 500 },
+        { name: 'Monthly', key: 'monthly', price: 2000 },
+    ];
+    const handleSubscribe = (plan: string, e: React.FormEvent) => {
+        e.preventDefault();
+        router.post(route('subscribe'), { plan }, {
+            preserveScroll: true,
+            onSuccess: () => setShowSubscribeModal(false),
+        });
+    };
+
     const linkRef = useRef<HTMLDivElement>(null);
     const referralLink = `https://lex4sure.com/?ref=${referral_code}`;
     const showTooltip = (ref: React.RefObject<HTMLDivElement>, message: string) => {
@@ -108,6 +125,8 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
     return (
         <InnerLayout>
             <Head title="Dashboard" />
+
+            {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
 
             <div className="container py-5 text-center text-light">
                 <h1 className="gradient-header fw-bold mb-4">Welcome, {user.username.split(' ')[0]}!👋</h1>
@@ -152,9 +171,15 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
 
                 <div className="d-flex justify-content-center gap-3">
                     <div>
-                        <Link href={route('both-odds-profit.index')} className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
-                            🎯 Enter Bet Modes
-                        </Link>
+                        {subscription_status ? (
+                            <Link href={route('both-odds-profit.index')} className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
+                                🎯 Enter Bet Modes
+                            </Link>
+                        ) : (
+                            <button className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4" onClick={() => setShowSubscribeModal(true)}>
+                                🎯 Enter Bet Modes
+                            </button>
+                        )}
                     </div>
                     <div>
                         <Link href='#' className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
@@ -334,6 +359,31 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
                                 <button type="button" className="btn btn-secondary" onClick={() => setShowTopupModal(false)}>Close</button>
                             </div>
                         </form>
+                    </div>
+                    </div>
+                </div>
+            )}
+
+            {showSubscribeModal && (
+                <div className="modal show d-block">
+                    <div className="modal-dialog">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                        <h5 className="modal-title">Choose Subscription Plan</h5>
+                        <button type="button" className="btn-close" onClick={() => setShowSubscribeModal(false)}></button>
+                        </div>
+                        <div className="modal-body">
+                            <p className="text-center text-danger small mt-1">Sorry! You don't have an active subscription!</p>
+                            {plans.map(plan => (
+                                <div key={plan.key} className="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+                                <div>
+                                    <strong>{plan.name} Plan</strong>
+                                    <div>₦{plan.price.toLocaleString()}</div>
+                                </div>
+                                <button className="btn btn-brand" onClick={(e) => handleSubscribe(plan.key, e)}>Subscribe Now</button>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                     </div>
                 </div>

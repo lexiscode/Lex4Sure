@@ -2,17 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use App\Traits\HandlesSubscriptionStatus;
 use App\Http\Requests\UserProfileUpdateRequest;
 
 class UserDashboardController extends Controller
 {
+    use HandlesSubscriptionStatus;
+
     public function index()
     {
         $user = Auth::user();
+
+        $balance = $user->payments()->sum('amount') - $user->subscriptions()->sum('amount');
+
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry($user);
+
         return Inertia::render('UserDashboard/UserDashboard', [
             'user' => [
                 'id' => $user->id,
@@ -20,14 +27,17 @@ class UserDashboardController extends Controller
                 'email' => $user->email,
                 'first_name' => $user->first_name,
                 'last_name' => $user->last_name,
-                'account_holder' => $user->account_holder ? $user->account_holder : '',
-                'account_number' => $user->account_number ? $user->account_number : '',
-                'bank_name' => $user->bank_name ? $user->bank_name : '',
+                'account_holder' => $user->account_holder ?? '',
+                'account_number' => $user->account_number ?? '',
+                'bank_name' => $user->bank_name ?? '',
             ],
-            'balance' => $user->payments()->sum('amount') ?? 0,
+            'balance' => $balance ?? 0,
             'referral_code' => $user->referral_code ?? '',
             'referral_count' => $user->referrals()->count(),
+            'subscription_status' => $subscriptionData['status'],
+            'subscription_expiry' => $subscriptionData['expiry'], 
         ]);
+
     }
 
     public function profileUpdate(UserProfileUpdateRequest $request)

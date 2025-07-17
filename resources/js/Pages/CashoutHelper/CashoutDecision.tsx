@@ -5,7 +5,7 @@ import '../../../css/betCal.css';
 import { Link } from '@inertiajs/react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import CountdownTimer from '@/Components/CountdownTimer';
-import { LogOut } from 'lucide-react';
+import { User } from 'lucide-react';
 import { calculateCashoutDecision } from '@/Helpers/cashout';
 import CashoutFormFields from '@/Components/CashoutFormFields';
 
@@ -86,15 +86,15 @@ const CashoutDecision = ({ subscription_expiry }: CashoutDecisionProps) => {
                     🧠
                     <span className="d-none d-md-inline">Try Simulator!</span>
                 </Link>
-                {/* Logout Button */}
-                <button
-                    onClick={() => post(route('logout'))}
-                    className="btn btn-logout-icon d-flex align-items-center gap-2"
-                    title="Logout"
+                {/* Profile Button */}
+                <Link
+                    href={route('user-dashboard.index')}
+                    className="btn btn-outline-info d-flex align-items-center gap-2"
+                    title="View/Edit Profile"
                 >
-                    <LogOut size={20} strokeWidth={2.5} />
-                    <span className="d-none d-md-inline">Logout</span>
-                </button>
+                    <User size={20} strokeWidth={2.5} />
+                    <span className="d-none d-md-inline">Profile</span>
+                </Link>
             </div>
 
             <div className="container py-5">

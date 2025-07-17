@@ -2,20 +2,26 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\DutchModeRequest;
 use Inertia\Inertia;
+use App\Http\Requests\DutchModeRequest;
+use App\Traits\HandlesSubscriptionStatus;
 
 class DutchModeController extends Controller
 {
+    use HandlesSubscriptionStatus;
+    
     public function index()
     {
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
         return Inertia::render('DutchMode/DutchMode', [
-            'subscription_expiry' => now()->addDays(5)->toDateString(), // 5 days from now
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
     }
 
     public function calculate(DutchModeRequest $request)
     {
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
+
         $data = $request->validated();
 
         $capital = $data['capital'];
@@ -100,7 +106,7 @@ class DutchModeController extends Controller
                 'guaranteed' => true,
                 'reason' => '🎉 Yaay!!! Perfect! Equal profit is guaranteed regardless of which outcome wins.'
             ],
-            'subscription_expiry' => now()->addDays(5)->toDateString(),
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
     }
 }
