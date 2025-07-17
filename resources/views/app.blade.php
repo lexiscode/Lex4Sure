@@ -15,6 +15,7 @@
         <!-- Scripts -->
         @routes
         @viteReactRefresh
+        <script src="https://js.paystack.co/v1/inline.js"></script> <!-- load paystack scripts -->
         @vite(['resources/js/app.tsx', "resources/js/Pages/{$page['component']}.tsx"])
         @inertiaHead
     </head>

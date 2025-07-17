@@ -73,7 +73,7 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     ];
 
     protected $relations = [
-        'referrals',
+        'referrals', 'payment'
     ];
 
     protected static function booted()
@@ -86,6 +86,11 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     public function referrals()
     {
         return $this->hasMany(User::class, 'referred_by');
+    }
+
+    public function payment()
+    {
+        return $this->hasOne(Payment::class);
     }
 
     public function sendPasswordResetNotification($token)

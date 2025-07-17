@@ -9,6 +9,7 @@ use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\CashoutDecisionController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\PaymentApi\PaystackController;
 use App\Http\Controllers\RiskRewardSimulatorController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -56,5 +57,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/cashout-decision', [CashoutDecisionController::class, 'index'])->name('cashout.index');
 
+    // Payment API Gateway
+    Route::get('callback', [PaystackController::class, 'callback'])->name('callback');
+    Route::get('success', [PaystackController::class, 'success'])->name('success');
+    Route::get('cancel', [PaystackController::class, 'cancel'])->name('cancel');
 
 });
+

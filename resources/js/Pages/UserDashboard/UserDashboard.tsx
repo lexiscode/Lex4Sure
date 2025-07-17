@@ -53,6 +53,24 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
         });
     };
 
+    const handlePaystackSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+
+        const handler = (window as any).PaystackPop.setup({
+            key: import.meta.env.VITE_PAYSTACK_PUBLIC_KEY,
+            email: data.email,
+            amount: parseInt(topupAmount) * 100, // Convert to kobo
+            onClose: function () {
+                alert("Payment window closed.");
+            },
+            callback: function (response: any) {
+                window.location.href = `/callback?reference=${response.reference}`;
+            },
+        });
+
+        handler.openIframe();
+    };
+
     const handleWithdraw = (e: React.FormEvent) => {
         e.preventDefault();
         setData('amount', withdrawAmount);
@@ -258,11 +276,7 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
                         <h5 className="modal-title text-success">💳 Top Up Balance</h5>
                         <button className="btn-close btn-close-white" onClick={() => setShowTopupModal(false)}></button>
                         </div>
-                        <form onSubmit={(e) => {
-                        e.preventDefault();
-                        setData('amount', topupAmount);
-                        post(route('both-odds-profit.index'), { preserveScroll: true });
-                        }}>
+                        <form id="paymentForm" onSubmit={handlePaystackSubmit}>
                             <div className="modal-body">
                                 <label className="form-label">Amount to Top Up (₦)</label>
                                 <input
@@ -272,8 +286,11 @@ const UserDashboard = ({ user, balance, referral_code, referral_count }: UserDas
                                 onChange={e => setTopupAmount(e.target.value)}
                                 />
                             </div>
+
                             <div className="modal-footer">
-                                <button type="submit" className="btn btn-brand">Proceed to Top Up</button>
+                                <button type="submit" className="btn btn-brand" disabled={!topupAmount || processing}>
+                                    {processing ? 'Processing...' : 'Proceed to Top Up'}
+                                </button>
                                 <button type="button" className="btn btn-secondary" onClick={() => setShowTopupModal(false)}>Close</button>
                             </div>
                         </form>
