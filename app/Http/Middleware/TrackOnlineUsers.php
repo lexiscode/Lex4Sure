@@ -18,7 +18,7 @@ class TrackOnlineUsers
     public function handle(Request $request, Closure $next): Response
     {
         if (Auth::check()) {
-            $expiresAt = now()->addMinutes(30); // consider user online for 30 minutes
+            $expiresAt = now()->addHours(12); // consider user online for 24 hour
             Cache::put('user-is-online-' . Auth::id(), true, $expiresAt);
 
             // Optional: update total online count

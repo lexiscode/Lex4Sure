@@ -6,6 +6,7 @@ import { LogOut } from 'lucide-react';
 import { Tooltip } from 'bootstrap';
 import CountdownTimer from '@/Components/CountdownTimer';
 import { toast } from 'react-toastify';
+import SocialIcons from '@/Components/SocialIcons';
 
 interface UserDashboardProps {
   user: {
@@ -199,10 +200,7 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
 
                 {/* Social Media Icons */}
                 <div className="d-flex gap-3 justify-content-center mt-5">
-                    <a href="https://twitter.com/" target="_blank" className="text-light fs-4"><i className="bi bi-twitter"></i></a>
-                    <a href="https://facebook.com/" target="_blank" className="text-light fs-4"><i className="bi bi-facebook"></i></a>
-                    <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-instagram"></i></a>
-                    <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-whatsapp"></i></a>
+                    <SocialIcons />
                 </div>
             </div>
 

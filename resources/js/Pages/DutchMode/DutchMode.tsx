@@ -11,6 +11,8 @@ import { validateDutchField } from '@/Helpers/formValidators';
 import DutchModeFields from '@/Components/DutchModeFields';
 import DutchResultBreakdown from '@/Components/DutchResultBreakdown';
 import { DutchModeResults } from '@/types';
+import SocialIcons from '@/Components/SocialIcons';
+import TopRightMenus from '@/Components/TopRightMenus';
 
 
 interface DutchModeProps {
@@ -100,39 +102,11 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
 
             <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
-                {/* Risk-Reward Simulator Button */}
-                <Link
-                    href={route('risk-reward-simulator.index')}
-                    className="btn btn-outline-light d-flex align-items-center gap-2 px-3 py-2"
-                    title="Risk-Reward Simulator"
-                >
-                    🧠
-                    <span className="d-none d-md-inline">Try Simulator!</span>
-                </Link>
-
-                {/* 💸 Cashout Helper Button */}
-                <Link
-                    href={route('cashout.index')}
-                    className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
-                    title="Cashout Helper"
-                >
-                    💸
-                    <span className="d-none d-md-inline">Cashout Helper</span>
-                </Link>
-
-                {/* Profile Button */}
-                <Link
-                    href={route('user-dashboard.index')}
-                    className="btn btn-outline-info d-flex align-items-center gap-2"
-                    title="View/Edit Profile"
-                >
-                    <User size={20} strokeWidth={2.5} />
-                    <span className="d-none d-md-inline">Profile</span>
-                </Link>
+                <TopRightMenus />
             </div>
 
             <div className="container py-5 bet-calculator">
-                <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lex4Sure</span> Odds</h1>
+                <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lex4ure</span> Odds</h1>
                 <h5 className="text-center mb-5">(Dutch Mode)</h5>
 
                 <div className="d-flex justify-content-center">
@@ -195,10 +169,7 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
 
                 {/* Social Icons */}
                 <div className="d-flex gap-3 justify-content-center">
-                    <a href="https://twitter.com/" target="_blank" className="text-light fs-4"><i className="bi bi-twitter"></i></a>
-                    <a href="https://facebook.com/" target="_blank" className="text-light fs-4"><i className="bi bi-facebook"></i></a>
-                    <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-instagram"></i></a>
-                    <a href="https://wa.me/234XXXXXXXXXX" target="_blank" className="text-light fs-4"><i className="bi bi-whatsapp"></i></a>
+                    <SocialIcons />
                 </div>
             </div>
         </InnerLayout>

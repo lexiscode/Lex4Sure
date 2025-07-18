@@ -1,4 +1,4 @@
-import React, { useState} from 'react';
+import React, { useState, useRef} from 'react';
 import { Head, Link } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import RiskInputPanel from './RiskInputPanel';
@@ -12,7 +12,7 @@ import { User } from 'lucide-react';
 import CountdownTimer from '@/Components/CountdownTimer';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
-import { useRef } from 'react';
+import SocialIcons from '@/Components/SocialIcons';
 
 interface RiskRewardSimulatorProps {
     subscription_expiry?: string;
@@ -126,6 +126,11 @@ const RiskRewardSimulator = ({ subscription_expiry }: RiskRewardSimulatorProps) 
                 <button onClick={handleExportAsPDF} className="btn btn-brand">
                     📄 Export as PDF
                 </button>
+            </div>
+
+            {/* Social Media Icons */}
+            <div className="d-flex gap-3 justify-content-center py-4">
+                <SocialIcons />
             </div>
 
 

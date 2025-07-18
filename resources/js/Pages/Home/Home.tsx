@@ -3,6 +3,8 @@ import InnerLayout from '../../Layouts/InnerLayout';
 import { Head, useForm, usePage, Link } from '@inertiajs/react';
 import { toast } from 'react-toastify';
 import '../../../css/Home.css';
+import SocialIcons from '@/Components/SocialIcons';
+
 
 const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number }) => {
 
@@ -60,7 +62,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
         <InnerLayout>
             <Head title='Home' />
             <div className="container-fluid d-flex flex-column justify-content-center align-items-center text-center vh-100 p-4">
-                <h1 className="mb-3 fw-bold display-4"><span className="brand-highlight">Lex4Sure</span> Odds</h1>
+                <h1 className="mb-3 fw-bold display-4"><span className="brand-highlight">Lex4ure</span> Odds</h1>
                 <p className="lead mb-4">Helping bettors make smarter, safer betting decisions with guaranteed profit logic and insights.</p>
 
                 <div className="mb-4">
@@ -114,10 +116,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
 
                 {/* Social Media Icons */}
                 <div className="d-flex gap-3 justify-content-center py-4">
-                <a href="https://twitter.com/" target="_blank" className="text-light fs-4"><i className="bi bi-twitter"></i></a>
-                <a href="https://facebook.com/" target="_blank" className="text-light fs-4"><i className="bi bi-facebook"></i></a>
-                <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-instagram"></i></a>
-                <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-whatsapp"></i></a>
+                    <SocialIcons />
                 </div>
 
             </div>
@@ -297,7 +296,6 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                     </div>
                 </div>
             </div>
-
 
         </InnerLayout>
 

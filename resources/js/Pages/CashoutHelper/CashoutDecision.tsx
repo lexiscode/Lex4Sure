@@ -8,6 +8,7 @@ import CountdownTimer from '@/Components/CountdownTimer';
 import { User } from 'lucide-react';
 import { calculateCashoutDecision } from '@/Helpers/cashout';
 import CashoutFormFields from '@/Components/CashoutFormFields';
+import SocialIcons from '@/Components/SocialIcons';
 
 
 interface CashoutDecisionProps {
@@ -156,10 +157,7 @@ const CashoutDecision = ({ subscription_expiry }: CashoutDecisionProps) => {
 
                 {/* Social Icons */}
                 <div className="d-flex gap-3 justify-content-center mt-5">
-                    <a href="https://twitter.com/" target="_blank" className="text-light fs-4"><i className="bi bi-twitter"></i></a>
-                    <a href="https://facebook.com/" target="_blank" className="text-light fs-4"><i className="bi bi-facebook"></i></a>
-                    <a href="https://instagram.com/" target="_blank" className="text-light fs-4"><i className="bi bi-instagram"></i></a>
-                    <a href="https://wa.me/234XXXXXXXXXX" target="_blank" className="text-light fs-4"><i className="bi bi-whatsapp"></i></a>
+                    <SocialIcons />
                 </div>
             </div>
         </InnerLayout>
