@@ -23,7 +23,7 @@ const CashoutFormFields: React.FC<CashoutFormFieldsProps> = ({ data, handleInput
         <input
           type="number"
           autoFocus
-          className="form-control"
+          className="form-control custom-input "
           value={data.initial_stake}
           onChange={e => handleInputChange('initial_stake', e.target.value)}
         />
@@ -32,7 +32,7 @@ const CashoutFormFields: React.FC<CashoutFormFieldsProps> = ({ data, handleInput
         <label className="form-label">Initial Odds</label>
         <input
           type="number"
-          className="form-control"
+          className="form-control custom-input"
           value={data.initial_odds}
           onChange={e => handleInputChange('initial_odds', e.target.value)}
         />
@@ -41,7 +41,7 @@ const CashoutFormFields: React.FC<CashoutFormFieldsProps> = ({ data, handleInput
         <label className="form-label">Current Odds</label>
         <input
           type="number"
-          className="form-control"
+          className="form-control custom-input"
           value={data.current_odds}
           onChange={e => handleInputChange('current_odds', e.target.value)}
         />
@@ -50,7 +50,7 @@ const CashoutFormFields: React.FC<CashoutFormFieldsProps> = ({ data, handleInput
         <label className="form-label">Cashout Offer (₦)</label>
         <input
           type="number"
-          className="form-control"
+          className={`form-control custom-input ${validationError ? 'is-invalid' : ''}`}
           value={data.cashout_offer}
           onChange={e => handleInputChange('cashout_offer', e.target.value)}
         />
@@ -85,7 +85,7 @@ const CashoutFormFields: React.FC<CashoutFormFieldsProps> = ({ data, handleInput
           <label className="form-label">Your Team Score</label>
           <input
             type="number"
-            className="form-control"
+            className="form-control custom-input"
             value={data.your_team_score}
             onChange={e => handleInputChange('your_team_score', e.target.value)}
           />
@@ -94,7 +94,7 @@ const CashoutFormFields: React.FC<CashoutFormFieldsProps> = ({ data, handleInput
           <label className="form-label">Opponent Score</label>
           <input
             type="number"
-            className="form-control"
+            className="form-control custom-input"
             value={data.opponent_score}
             onChange={e => handleInputChange('opponent_score', e.target.value)}
           />

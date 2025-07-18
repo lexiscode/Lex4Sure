@@ -131,7 +131,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                                         name="email"
                                         value={data.email}
                                         placeholder="Enter email address"
-                                        className={` ${errors.email ? 'errorForm form-control' : 'form-control'}`}
+                                        className={` ${errors.email ? 'is-valid form-control' : 'form-control custom-input'}`}
                                         autoComplete="username"
                                         onChange={(e) => setData('email', e.target.value)}
                                     />
@@ -146,7 +146,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                                             name="password"
                                             value={data.password}
                                             placeholder="Enter password"
-                                            className={`form-control ${errors.password ? 'errorForm' : ''}`}
+                                            className={`form-control custom-input ${errors.password ? 'is-valid' : ''}`}
                                             autoComplete="current-password"
                                             onChange={(e) => setData('password', e.target.value)}
                                         />
@@ -196,7 +196,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                                         name="username"
                                         value={registerData.username}
                                         onChange={(e) => setRegisterData('username', e.target.value)}
-                                        className={`form-control ${registerErrors.username ? 'errorForm' : ''}`}
+                                        className={`form-control custom-input ${registerErrors.username ? 'is-invalid' : ''}`}
                                     />
                                     {registerErrors.username && <div className="text-danger small mt-1">{registerErrors.username}</div>}
                                 </div>
@@ -208,7 +208,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                                         name="email"
                                         value={registerData.email}
                                         onChange={(e) => setRegisterData('email', e.target.value)}
-                                        className={`form-control ${registerErrors.email ? 'errorForm' : ''}`}
+                                        className={`form-control custom-input ${registerErrors.email ? 'is-invalid' : ''}`}
                                     />
                                     {registerErrors.email && <div className="text-danger small mt-1">{registerErrors.email}</div>}
                                 </div>
@@ -221,7 +221,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                                             name="password"
                                             value={registerData.password}
                                             onChange={(e) => setRegisterData('password', e.target.value)}
-                                            className={`form-control ${registerErrors.password ? 'errorForm' : ''}`}
+                                            className={`form-control custom-input ${registerErrors.password ? 'is-valid' : ''}`}
                                         />
                                         <button
                                             type="button"
@@ -245,7 +245,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                                             name="password_confirmation"
                                             value={registerData.password_confirmation}
                                             onChange={(e) => setRegisterData('password_confirmation', e.target.value)}
-                                            className={`form-control ${registerErrors.password_confirmation ? 'errorForm' : ''}`}
+                                            className={`form-control custom-input ${registerErrors.password_confirmation ? 'is-valid' : ''}`}
                                         />
                                         <button
                                             type="button"

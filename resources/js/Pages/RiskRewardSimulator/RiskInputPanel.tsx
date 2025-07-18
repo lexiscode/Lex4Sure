@@ -14,21 +14,21 @@ const RiskInputPanel = ({ data, setData }: Props) => {
         <label className="form-label">
           Capital (₦) <RiskTooltip message="Total amount you are staking." />
         </label>
-        <input type="number" className="form-control" value={data.capital} onChange={e => setData('capital', +e.target.value)} />
+        <input type="number" className="form-control custom-input" value={data.capital} onChange={e => setData('capital', +e.target.value)} />
       </div>
 
       <div className="mb-3">
         <label className="form-label">
           Low Odds <RiskTooltip message="Minimum odd you expect to play with." />
         </label>
-        <input type="number" step="0.01" className="form-control" value={data.lowOdd} onChange={e => setData('lowOdd', +e.target.value)} />
+        <input type="number" step="0.01" className="form-control custom-input" value={data.lowOdd} onChange={e => setData('lowOdd', +e.target.value)} />
       </div>
 
       <div className="mb-3">
         <label className="form-label">
           High Odds <RiskTooltip message="Maximum odd you are considering." />
         </label>
-        <input type="number" step="0.01" className="form-control" value={data.highOdd} onChange={e => setData('highOdd', +e.target.value)} />
+        <input type="number" step="0.01" className="form-control custom-input" value={data.highOdd} onChange={e => setData('highOdd', +e.target.value)} />
       </div>
 
       <div className="mb-3">
