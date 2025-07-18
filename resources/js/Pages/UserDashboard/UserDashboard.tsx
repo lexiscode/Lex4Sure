@@ -1,10 +1,11 @@
-import React, { useState, useRef } from 'react';
-import { Head, Link, useForm, router } from '@inertiajs/react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Head, Link, useForm, router, usePage } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import '../../../css/betCal.css';
 import { LogOut } from 'lucide-react';
 import { Tooltip } from 'bootstrap';
 import CountdownTimer from '@/Components/CountdownTimer';
+import { toast } from 'react-toastify';
 
 interface UserDashboardProps {
   user: {
@@ -121,6 +122,14 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
         showTooltip(linkRef, 'Copied!');
         });
     };
+
+    // toast message
+    const { flash } = usePage().props as any;
+    useEffect(() => {
+        if (flash?.status) {
+            toast[flash?.type || 'info'](flash.status);
+        }
+    }, [flash]);
 
     return (
         <InnerLayout>

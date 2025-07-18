@@ -1,6 +1,7 @@
 import { useEffect, useState, FormEventHandler } from 'react';
 import InnerLayout from '../../Layouts/InnerLayout';
-import { Head, useForm, Link } from '@inertiajs/react';
+import { Head, useForm, usePage, Link } from '@inertiajs/react';
+import { toast } from 'react-toastify';
 import '../../../css/Home.css';
 
 const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number }) => {
@@ -46,6 +47,14 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
             },
         });
     };
+
+    // toast message
+    const { flash } = usePage().props as any;
+    useEffect(() => {
+        if (flash?.status) {
+            toast[flash?.type || 'info'](flash.status);
+        }
+    }, [flash]);
 
     return (
         <InnerLayout>

@@ -35,7 +35,7 @@ class UserDashboardController extends Controller
             'referral_code' => $user->referral_code ?? '',
             'referral_count' => $user->referrals()->count(),
             'subscription_status' => $subscriptionData['status'],
-            'subscription_expiry' => $subscriptionData['expiry'], 
+            'subscription_expiry' => $subscriptionData['expiry'],
         ]);
 
     }
@@ -55,6 +55,6 @@ class UserDashboardController extends Controller
 
         $user->update($request->validated());
 
-        return redirect()->back()->with('success', 'Profile updated successfully.');
+        return redirect()->back()->with('status', 'Profile updated successfully!');
     }
 }

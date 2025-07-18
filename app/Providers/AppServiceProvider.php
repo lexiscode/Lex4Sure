@@ -24,11 +24,13 @@ class AppServiceProvider extends ServiceProvider
         // Inject session errors/status into Inertia page
         Inertia::share([
             'errors' => function () {
-                return Session::get('errors') ? Session::get('errors')->getBag('default')->getMessages() : (object) [];
+                return Session::get('errors') ? Session::get('errors')->getBag('default')->getMessages() : (object)[];
             },
             'flash' => function () {
                 return [
                     'status' => Session::get('status'),
+                    'message' => Session::get('message'),
+                    'type' => Session::get('type', 'success'), // default to success
                 ];
             },
         ]);

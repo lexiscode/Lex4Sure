@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisteredUserRequest;
-use Illuminate\Auth\Events\Registered;
+
 
 class AuthenticatedSessionController extends Controller
 {
@@ -20,6 +20,8 @@ class AuthenticatedSessionController extends Controller
     {
         $request->authenticate();
         $request->session()->regenerate();
+
+        return redirect()->route('user-dashboard.index')->with('status', 'Login successful!');
     }
 
     public function register(RegisteredUserRequest $request): RedirectResponse
@@ -40,7 +42,7 @@ class AuthenticatedSessionController extends Controller
         }
         Auth::login($user);
 
-        return redirect()->route('user-dashboard.index');
+        return to_route('user-dashboard.index')->with('status', 'Registration successful!');
     }
 
     /**
@@ -54,6 +56,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return to_route('home')->with('status', "You've been logged out!");
     }
 }

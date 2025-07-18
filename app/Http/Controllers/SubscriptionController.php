@@ -30,7 +30,7 @@ final class SubscriptionController extends Controller
             'amount' => $requiredAmount,
         ]);
 
-        return to_route('both-odds-profit.index')->with('success', 'Subscribed successfully.');
+        return redirect()->route('both-odds-profit.index')->with('status', 'Subscribed successfully!');
     }
 
 }

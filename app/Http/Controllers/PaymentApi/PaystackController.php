@@ -54,11 +54,11 @@ class PaystackController extends Controller
 
     public function success()
     {
-        return redirect('/dashboard')->with('status', 'Payment successful!');
+        return redirect('/dashboard')->with('status', 'Wallet credited!');
     }
 
     public function cancel()
     {
-        return redirect('/dashboard')->with('error', 'Payment cancelled! Try again.');
+        return redirect('/dashboard')->withErrors('error', 'Payment cancelled! Try again.');
     }
 }

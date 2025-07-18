@@ -1,5 +1,5 @@
-import React from 'react';
-import { useForm, Head } from '@inertiajs/react';
+import React, { useEffect } from 'react';
+import { useForm, Head, usePage } from '@inertiajs/react';
 import { BetResult } from '@/types';
 import { Link } from '@inertiajs/react';
 import InnerLayout from '../../Layouts/InnerLayout';
@@ -10,6 +10,7 @@ import { validateTwoOddsField} from '@/Helpers/formValidators';
 import { formatCurrency } from '@/Helpers/currency';
 import { User } from 'lucide-react';
 import CountdownTimer from '@/Components/CountdownTimer';
+import { toast } from 'react-toastify';
 
 
 interface BothOddsProfitProps {
@@ -36,6 +37,14 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
             post(route('both-odds-profit.calculate'), { preserveScroll: true });
         }
     };
+
+    // toast message
+    const { flash } = usePage().props as any;
+    useEffect(() => {
+        if (flash?.status) {
+            toast[flash?.type || 'info'](flash.status);
+        }
+    }, [flash]);
 
     return (
         <InnerLayout>
