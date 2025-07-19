@@ -45,6 +45,13 @@ class SafeModeController extends Controller
             ]);
         }
 
+        if (($highOdd - $lowOdd) < 35) {
+            return Inertia::render('SafeMode/SafeMode', [
+                'results' => ['valid' => false, 'reason' => '❌ The odds gap is tight and therefore, unprofitable. Increase the odds gap further to about 35 and above'],
+                'subscription_expiry' => $subscriptionData['expiry'],
+            ]);
+        }
+
         // Returns
         $returnExpected = $stakeExpected * $expectedOdd;
         $profitExpected = $returnExpected - $capital;

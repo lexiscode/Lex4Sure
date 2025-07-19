@@ -1,6 +1,5 @@
 import React from 'react';
 import { useForm, Head } from '@inertiajs/react';
-import { User } from 'lucide-react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import CountdownTimer from '@/Components/CountdownTimer';
 import StopLossResultBreakdown from '@/Components/StopLossResultBreakdown';
