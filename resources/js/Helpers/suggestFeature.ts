@@ -1,7 +1,7 @@
 import { RiskInputData } from '@/types';
 
 export type SuggestedFeature =
-  | 'Both-Odds-Profit'
+  | 'Dual-Profit-Mode'
   | 'Dutch-Mode'
   | 'Safe-Mode'
   | 'Stop-Loss-Mode'
@@ -15,10 +15,10 @@ export function suggestFeature(input: RiskInputData): SuggestedFeature {
   if (confidence >= 80 && stopLoss <= 25 && capital <= 50000) {
     return 'Safe-Mode';
   }
-  
+
   // Suggest BothOddsProfit
   if (oddsRatio > 1.3 && confidence >= 60 && stopLoss <= 30) {
-    return 'Both-Odds-Profit';
+    return 'Dual-Profit-Mode';
   }
 
   // Suggest StopLossMode

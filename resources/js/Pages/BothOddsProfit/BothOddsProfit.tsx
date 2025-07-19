@@ -82,7 +82,7 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
                     <div className={`alert mt-4 shadow-sm ${results.guaranteed ? 'alert-success' : 'alert-danger'}`}>
                         {results.guaranteed
                             ? '🎉 Yaayy!!! This combination guarantees a profit regardless of outcome!'
-                            : '❌ Odds too far apart : kindly increase your dual-mode gap with your coins or use mono-mode strategy instead.'}
+                            : '❌ Odds too far apart : or use safe-mode strategy instead.'}
                     </div>
                 )}
 
