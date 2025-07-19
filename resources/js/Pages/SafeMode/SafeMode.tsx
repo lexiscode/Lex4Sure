@@ -77,7 +77,11 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
                         localErrors={localErrors}
                         validate={validate}
                     />
-                    <button type="submit" style={{ display: 'none' }}></button>
+                    <div className="d-flex justify-content-center mt-4">
+                        <button type="submit" className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                            🧮 Calculate
+                        </button>
+                    </div>
                 </form>
 
                 {results?.valid === false && results?.reason && (

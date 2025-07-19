@@ -9,7 +9,7 @@ use App\Traits\HandlesSubscriptionStatus;
 class DutchModeController extends Controller
 {
     use HandlesSubscriptionStatus;
-    
+
     public function index()
     {
         $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
@@ -33,6 +33,7 @@ class DutchModeController extends Controller
                     'guaranteed' => false,
                     'reason' => '❌ Not enough odds. Enter at least 2 outcomes to calculate dutching.',
                 ],
+                'subscription_expiry' => $subscriptionData['expiry'],
             ]);
         }
 
@@ -45,6 +46,7 @@ class DutchModeController extends Controller
                         'guaranteed' => false,
                         'message' => '❌ Invalid odd. Odds must be greater than 1.',
                     ],
+                    'subscription_expiry' => $subscriptionData['expiry'],
                 ]);
             }
             $inverseSum += 1 / $odd;
@@ -58,6 +60,7 @@ class DutchModeController extends Controller
                     'reason' => '❌ Unprofitable odds. Odds imply no guaranteed return.',
                     'inverse_sum' => round($inverseSum, 4),
                 ],
+                'subscription_expiry' => $subscriptionData['expiry'],
             ]);
         }
 
@@ -89,6 +92,7 @@ class DutchModeController extends Controller
                     'max_payout' => round($maxPayout, 2),
                     'variance' => round($variance, 2),
                 ],
+                'subscription_expiry' => $subscriptionData['expiry'],
             ]);
         }
 

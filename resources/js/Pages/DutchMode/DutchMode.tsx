@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import { useForm, Head } from '@inertiajs/react';
-import { User } from 'lucide-react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import '../../../css/betCal.css';
 import CountdownTimer from '@/Components/CountdownTimer';
@@ -121,7 +120,11 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
                             handleRemoveOdd={handleRemoveOdd}
                             handleOddChange={handleOddChange}
                         />
-                        <button type="submit" disabled={!isValid} style={{ display: 'none' }}></button>
+                        <div className="d-flex justify-content-center mt-4">
+                            <button type="submit" disabled={!isValid} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                                🧮 Calculate
+                            </button>
+                        </div>
                     </form>
                 </div>
 

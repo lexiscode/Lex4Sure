@@ -79,7 +79,11 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
                         validate={validate}
                         results={results}
                     />
-                    <button type="submit" style={{ display: 'none' }}></button>
+                    <div className="d-flex justify-content-center mt-4">
+                        <button type="submit" className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                            🧮 Calculate
+                        </button>
+                    </div>
                 </form>
 
                 {!results?.valid && results?.reason && (
