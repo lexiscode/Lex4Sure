@@ -12,6 +12,7 @@ import '../../../css/betCal.css';
 import StopLossModeFields from '@/Components/StopLossModeFields';
 import SocialIcons from '@/Components/SocialIcons';
 import TopRightMenus from '@/Components/TopRightMenus';
+import ModesButton from '@/Components/ModesButton';
 
 
 interface StopLossModeProps {
@@ -81,7 +82,7 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
                     />
                     <div className="d-flex justify-content-center mt-4">
                         <button type="submit" className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
-                            🧮 Calculate
+                            Calculate
                         </button>
                     </div>
                 </form>
@@ -105,20 +106,7 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
                     </div>
                 )}
 
-                <div className="d-flex flex-wrap justify-content-center gap-3 mt-5 pb-5 text-center">
-                    <Link href={route('safe-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
-                        🔄 Safe Mode
-                    </Link>
-                    <Link href={route('both-odds-profit.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
-                        🔄 Dual-Profit Mode
-                    </Link>
-                    <Link href={route('stop-loss-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
-                        🔄 Stop-Loss Mode
-                    </Link>
-                    <Link href={route('dutch-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
-                        🔄 Dutch Mode
-                    </Link>
-                </div>
+                <ModesButton />
 
                 {/* Social Media Icons */}
                 <div className="d-flex gap-3 justify-content-center">

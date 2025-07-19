@@ -33,9 +33,9 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth', 'active.subscription'])->group(function () {
 
-    Route::get('both-odds-profit', [BothOddsProfitController::class, 'index'])->name('both-odds-profit.index');
-    Route::post('both-odds-profit/calculate', [BothOddsProfitController::class, 'calculate'])->name('both-odds-profit.calculate');
-    Route::get('both-odds-profit/calculate', function () { return redirect()->route('both-odds-profit.index');});
+    Route::get('dual-profit', [BothOddsProfitController::class, 'index'])->name('both-odds-profit.index');
+    Route::post('dual-profit/calculate', [BothOddsProfitController::class, 'calculate'])->name('both-odds-profit.calculate');
+    Route::get('dual-profit/calculate', function () { return redirect()->route('both-odds-profit.index');});
 
     Route::get('safe-mode', [SafeModeController::class, 'index'])->name('safe-mode.index');
     Route::post('safe-mode/calculate', [SafeModeController::class, 'calculate'])->name('safe-mode.calculate');
