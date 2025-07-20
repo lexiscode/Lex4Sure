@@ -3,7 +3,7 @@ import { useForm, Head, usePage } from '@inertiajs/react';
 import { BetResult } from '@/types';
 import InnerLayout from '../../Layouts/InnerLayout';
 import '../../../css/betCal.css';
-import FormFields from '@/Components/FormFields';
+import DualFormFields from '@/Components/DualFormFields';
 import ProfitBreakdown from '@/Components/ProfitBreakdown';
 import { validateTwoOddsField} from '@/Helpers/formValidators';
 import { formatCurrency } from '@/Helpers/currency';
@@ -63,7 +63,7 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
 
                 {/* This component handles the form fields section*/}
                 <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">
-                    <FormFields
+                    <DualFormFields
                         data={data}
                         setData={setData}
                         errors={errors}

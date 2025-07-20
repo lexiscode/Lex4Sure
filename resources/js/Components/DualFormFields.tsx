@@ -20,13 +20,14 @@ interface FormFieldsProps {
     validate: (field: string, value: string) => void;
 }
 
-const FormFields = ({ data, setData, errors, localErrors, validate }: FormFieldsProps) => {
+const DualFormFields = ({ data, setData, errors, localErrors, validate }: FormFieldsProps) => {
     return (
         <div className="row g-4">
             {/* Capital Field */}
             <div className="col-md-4">
                 <label className="form-label">Capital (₦)</label>
                 <input
+                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                     type="number"
                     autoFocus
                     placeholder="Enter capital"
@@ -50,6 +51,7 @@ const FormFields = ({ data, setData, errors, localErrors, validate }: FormFields
             <div className="col-md-4">
                 <label className="form-label">Low Odd</label>
                 <input
+                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                     type="number"
                     step="any"
                     placeholder="Enter low odd"
@@ -71,6 +73,7 @@ const FormFields = ({ data, setData, errors, localErrors, validate }: FormFields
             <div className="col-md-4">
                 <label className="form-label">High Odd</label>
                 <input
+                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                     type="number"
                     step="any"
                     placeholder="Enter high odd"
@@ -91,4 +94,4 @@ const FormFields = ({ data, setData, errors, localErrors, validate }: FormFields
     );
 };
 
-export default FormFields;
+export default DualFormFields;
