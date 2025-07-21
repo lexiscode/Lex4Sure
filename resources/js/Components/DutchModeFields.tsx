@@ -35,6 +35,7 @@ const DutchModeFields: React.FC<DutchModeFieldsProps> = ({
                 <div className="mb-4">
                     <label className="form-label">Capital (₦)</label>
                     <input
+                        onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                         type="number"
                         autoFocus
                         placeholder="Enter capital"
@@ -57,6 +58,7 @@ const DutchModeFields: React.FC<DutchModeFieldsProps> = ({
                         <div className="col-md-8">
                             <label className="form-label">Outcome Odd #{index + 1}</label>
                             <input
+                                onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                                 type="number"
                                 step="any"
                                 placeholder="Enter odd"

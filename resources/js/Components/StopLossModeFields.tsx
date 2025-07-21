@@ -33,6 +33,7 @@ const StopLossModeFields = ({
             <div className="col-md-4">
                 <label className="form-label">Capital (₦)</label>
                 <input
+                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                     type="number"
                     autoFocus
                     className={`form-control custom-input ${localErrors.capital || errors.capital ? 'is-invalid' : ''}`}
@@ -54,6 +55,7 @@ const StopLossModeFields = ({
             <div className="col-md-4">
                 <label className="form-label">Low Odd</label>
                 <input
+                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                     type="number"
                     step="any"
                     className={`form-control custom-input ${localErrors.low_odd || errors.low_odd ? 'is-invalid' : ''}`}
@@ -75,6 +77,7 @@ const StopLossModeFields = ({
             <div className="col-md-4">
                 <label className="form-label">High Odd</label>
                 <input
+                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                     type="number"
                     step="any"
                     className={`form-control custom-input ${localErrors.high_odd || errors.high_odd ? 'is-invalid' : ''}`}
@@ -109,6 +112,7 @@ const StopLossModeFields = ({
             <div className="col-md-6">
                 <label className="form-label">Max Stop Loss (-₦)</label>
                 <input
+                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                     type="number"
                     className={`form-control custom-input ${localErrors.max_stop_loss || errors.max_stop_loss ? 'is-invalid' : ''}`}
                     placeholder="How much are you willing to lose if your expected bet fails?"
