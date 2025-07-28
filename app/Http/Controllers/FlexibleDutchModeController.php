@@ -77,6 +77,16 @@ class FlexibleDutchModeController extends Controller
         $isSafe = $minReturn >= $capital;
         $remaining = $capital - $totalStaked;
 
+        if ($remaining < 0) {
+            return Inertia::render('DutchMode/FlexibleDutchMode', [
+                'results' => [
+                    'guaranteed' => false,
+                    'reason' => '❌ Not a suitable odd combination. No capital guaranteed.',
+                ],
+                'subscription_expiry' => $subscriptionData['expiry'],
+            ]);
+        }
+
         return Inertia::render('DutchMode/FlexibleDutchMode', [
             'results' => [
                 'capital' => $capital,
