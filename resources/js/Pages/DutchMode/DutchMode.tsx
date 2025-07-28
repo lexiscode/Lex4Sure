@@ -107,7 +107,7 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
 
             <div className="container py-5 bet-calculator">
                 <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lex4ure</span> Odds</h1>
-                <h5 className="text-center mb-5">(Dutch Mode)</h5>
+                <h5 className="text-center mb-5">(Strict Dutch Mode)</h5>
 
                 <div className="d-flex justify-content-center">
                     <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box" style={{ maxWidth: '900px', width: '100%' }}>

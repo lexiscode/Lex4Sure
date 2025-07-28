@@ -45,6 +45,7 @@ export interface StopLossResult {
 export interface Stake {
     odd: number;
     stake: number;
+    payout: number;
 }
 
 export interface DutchModeResults {
@@ -58,6 +59,8 @@ export interface DutchModeResults {
     min_payout?: number;
     max_payout?: number;
     variance?: number;
+    total_staked: number;
+    unallocated: number;
 }
 
 export interface RiskInputData {

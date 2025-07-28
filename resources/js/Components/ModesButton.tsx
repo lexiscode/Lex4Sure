@@ -14,7 +14,10 @@ const TopRightMenus = () => {
                     🧯 Stop-Loss Mode
                 </Link>
                 <Link href={route('dutch-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
-                    🎯 Dutch Mode
+                    🎯 Strict Dutch Mode
+                </Link>
+                <Link href={route('flexible-dutch-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                    💪 Flexible Dutch Mode
                 </Link>
             </div>
         </>

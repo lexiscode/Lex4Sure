@@ -9,6 +9,7 @@ use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\CashoutDecisionController;
+use App\Http\Controllers\FlexibleDutchModeController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\PaymentApi\PaystackController;
 use App\Http\Controllers\RiskRewardSimulatorController;
@@ -48,6 +49,10 @@ Route::middleware(['auth', 'active.subscription'])->group(function () {
     Route::get('dutch-mode', [DutchModeController::class, 'index'])->name('dutch-mode.index');
     Route::post('dutch-mode/calculate', [DutchModeController::class, 'calculate'])->name('dutch-mode.calculate');
     Route::get('dutch-mode/calculate', function () { return redirect()->route('dutch-mode.index');});
+
+    Route::get('flexible-dutch-mode', [FlexibleDutchModeController::class, 'index'])->name('flexible-dutch-mode.index');
+    Route::post('flexible-dutch-mode/calculate', [FlexibleDutchModeController::class, 'calculate'])->name('flexible-dutch-mode.calculate');
+    Route::get('flexible-dutch-mode/calculate', function () { return redirect()->route('flexible-dutch-mode.index');});
 
     Route::get('risk-reward-simulator', [RiskRewardSimulatorController::class, 'index'])->name('risk-reward-simulator.index');
 
