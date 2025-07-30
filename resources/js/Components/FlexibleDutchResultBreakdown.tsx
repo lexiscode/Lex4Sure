@@ -88,7 +88,7 @@ const FlexibleDutchResultBreakdown: React.FC<Props> = ({
                 </div>
 
                 <div className="text-center mt-3 small text-white">
-                    Powered by <strong>Lex4Sure</strong> • Bet Safe, Bet Smart ⚽
+                    Powered by <strong>Lex4ure</strong> • Bet Safe, Bet Smart ⚽
                 </div>
             </div>
         </>

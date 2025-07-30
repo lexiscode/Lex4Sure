@@ -104,7 +104,7 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
     };
 
     const linkRef = useRef<HTMLDivElement>(null);
-    const referralLink = `https://lex4sure.com/?ref=${referral_code}`;
+    const referralLink = `https://lex4ure.com/?ref=${referral_code}`;
     const showTooltip = (ref: React.RefObject<HTMLDivElement>, message: string) => {
         if (!ref.current) return;
         const tooltip = new Tooltip(ref.current, {

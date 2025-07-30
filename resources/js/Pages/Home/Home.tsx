@@ -16,6 +16,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
         setData: setRegisterData,
         post: registerPost,
         processing: registerProcessing,
+        processing: loginProcessing,
         errors: registerErrors,
         reset: resetRegister,
     } = useForm({
@@ -170,7 +171,9 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
                                     {errors?.password && (<p className="text-danger small mt-1">{errors.password}</p>)}
                                 </div>
 
-                                <button type="submit" className="btn btn-brand w-100">Login</button>
+                                <button type="submit" className="btn btn-brand w-100" disabled={loginProcessing}>
+                                    {loginProcessing ? 'Logging in...' : 'Login'}
+                                </button>
 
                                 <div className="mt-2 text-center">
                                     <a
