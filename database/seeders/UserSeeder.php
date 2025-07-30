@@ -25,16 +25,6 @@ class UserSeeder extends Seeder
             'password' => Hash::make('Unlockme123'),
         ]);
 
-        // Punter
-        User::create([
-            'username' => 'punter',
-            'first_name' => 'Punter',
-            'last_name' => 'Test',
-            'role' => 'punter',
-            'email' => 'punter@gmail.com',
-            'password' => Hash::make('Unlockme123'),
-        ]);
-
         // Admin
         User::create([
             'username' => 'admin',
@@ -44,5 +34,22 @@ class UserSeeder extends Seeder
             'email' => 'lex4ure@gmail.com',
             'password' => Hash::make('Unlockme123'),
         ]);
+
+        // Punter
+        $punter = User::create([
+            'username' => 'punter',
+            'first_name' => 'Punter',
+            'last_name' => 'Test',
+            'role' => 'punter',
+            'email' => 'punter@gmail.com',
+            'password' => Hash::make('Unlockme123'),
+        ]);
+
+        // Create Punter Profile with default avatar
+        $punter->punterProfile()->create([
+            'avatar_url' => 'avatars/default.png',
+            'bio' => 'Professional football analyst!'
+        ]);
+
     }
 }

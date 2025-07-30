@@ -42,6 +42,18 @@ export interface StopLossResult {
     reason?: string;
 }
 
+export interface Punter {
+    id: number;
+    first_name: string;
+    last_name: string;
+    username: string;
+    bio?: string;
+    avatar_url?: string;
+    created_at: string;
+    subscriber_count?: number;
+    avg_win_rate?: number;
+}
+
 export interface Stake {
     odd: number;
     stake: number;

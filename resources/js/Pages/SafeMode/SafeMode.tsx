@@ -5,7 +5,6 @@ import CountdownTimer from '@/Components/CountdownTimer';
 import StopLossResultBreakdown from '@/Components/StopLossResultBreakdown';
 import { formatCurrency } from '@/Helpers/currency';
 import { validateTwoOddsField } from '@/Helpers/formValidators';
-import { Link } from '@inertiajs/react';
 import { StopLossResult } from '@/types';
 import '../../../css/betCal.css';
 import SafeModeFields from '@/Components/SafeModeFields';

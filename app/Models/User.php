@@ -5,14 +5,15 @@ namespace App\Models;
 use App\Enums\AppPrefixEnum;
 use App\Traits\HasTableName;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Auth\CanResetPassword;
 use App\Notifications\ResetPasswordNotification;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * @property int $id
@@ -75,7 +76,7 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     ];
 
     protected $relations = [
-        'referrals', 'payment', 'subscriptions'
+        'referrals', 'payment', 'subscriptions', 'punterProfile'
     ];
 
     protected static function booted()
@@ -98,6 +99,11 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function punterProfile()
+    {
+        return $this->hasOne(PunterProfile::class);
     }
 
     public function sendPasswordResetNotification($token)

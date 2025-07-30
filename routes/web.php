@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PunterController;
 use App\Http\Controllers\SafeModeController;
 use App\Http\Controllers\DutchModeController;
 use App\Http\Controllers\StopLossModeController;
@@ -61,6 +62,9 @@ Route::middleware(['auth', 'active.subscription', 'role:punter'])->group(functio
 });
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/punters', [PunterController::class, 'index'])->name('punters.index');
+    Route::get('/punters/{username}', [PunterController::class, 'show'])->name('punters.show');
 
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
     Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');

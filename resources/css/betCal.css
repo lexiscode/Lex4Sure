@@ -10,6 +10,25 @@ body {
   color: white;
 }
 
+.text-brand-yellow {
+    color: var(--brand-yellow);
+}
+.border-brand-yellow {
+    border-color: var(--brand-yellow) !important;
+}
+.text-brand-pink {
+    color: var(--brand-pink);
+}
+
+.bg-dark {
+    background-color: #111 !important;
+}
+.alert-brand-yellow {
+    background-color: var(--brand-yellow);
+    color: var(--brand-dark);
+}
+
+
 .bet-calculator .gradient-header {
   background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));
   -webkit-background-clip: text;
