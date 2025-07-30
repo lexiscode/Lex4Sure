@@ -19,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $username
  * @property string $first_name
  * @property string $last_name
+ * @property string $role
  * @property string $email
  * @property string $password
  * @property string|null $account_holder
@@ -49,7 +50,7 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
      */
     protected $fillable = [
         'username', 'first_name','last_name',
-        'email', 'password', 'account_holder',
+        'email', 'password', 'role', 'account_holder',
         'account_number', 'bank_name', 'referral_code', 'referred_by'
     ];
 
@@ -103,4 +104,20 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     {
         $this->notify(new ResetPasswordNotification($token));
     }
+
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isPunter()
+    {
+        return $this->role === 'punter';
+    }
+
+    public function isRegularUser()
+    {
+        return $this->role === 'user';
+    }
+
 }

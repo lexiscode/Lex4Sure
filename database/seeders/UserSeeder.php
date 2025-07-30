@@ -15,14 +15,34 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $user = new User();
+        // Default User
+        User::create([
+            'username' => 'user',
+            'first_name' => 'User',
+            'last_name' => 'Test',
+            'role' => 'user',
+            'email' => 'user@gmail.com',
+            'password' => Hash::make('Unlockme123'),
+        ]);
 
-        $user->username = 'lexiscode';
-        $user->first_name = 'Alexander';
-        $user->last_name = 'Nwokorie';
-        $user->email = 'lex4sure@gmail.com';
-        $user->password = Hash::make('Unlockme123');
+        // Punter
+        User::create([
+            'username' => 'punter',
+            'first_name' => 'Punter',
+            'last_name' => 'Test',
+            'role' => 'punter',
+            'email' => 'punter@gmail.com',
+            'password' => Hash::make('Unlockme123'),
+        ]);
 
-        $user->save();
+        // Admin
+        User::create([
+            'username' => 'admin',
+            'first_name' => 'Admin',
+            'last_name' => 'Test',
+            'role' => 'admin',
+            'email' => 'lex4ure@gmail.com',
+            'password' => Hash::make('Unlockme123'),
+        ]);
     }
 }

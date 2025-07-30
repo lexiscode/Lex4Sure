@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Inertia\Inertia;
 use App\Http\Requests\SafeModeRequest;
 use App\Traits\HandlesSubscriptionStatus;
@@ -12,6 +13,7 @@ class SafeModeController extends Controller
 
     public function index()
     {
+
         $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
         return Inertia::render('SafeMode/SafeMode', [
             'subscription_expiry' => $subscriptionData['expiry'],
@@ -20,6 +22,7 @@ class SafeModeController extends Controller
 
     public function calculate(SafeModeRequest $request)
     {
+
         $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
 
         $data = $request->validated();

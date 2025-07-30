@@ -32,7 +32,7 @@ Route::middleware('guest')->group(function () {
 
 });
 
-Route::middleware(['auth', 'active.subscription'])->group(function () {
+Route::middleware(['auth', 'active.subscription', 'role:punter'])->group(function () {
 
     Route::get('dual-profit', [BothOddsProfitController::class, 'index'])->name('both-odds-profit.index');
     Route::post('dual-profit/calculate', [BothOddsProfitController::class, 'calculate'])->name('both-odds-profit.calculate');
@@ -72,4 +72,8 @@ Route::middleware('auth')->group(function () {
     Route::get('success', [PaystackController::class, 'success'])->name('success');
     Route::get('cancel', [PaystackController::class, 'cancel'])->name('cancel');
 
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    // Admin-only routes
 });
