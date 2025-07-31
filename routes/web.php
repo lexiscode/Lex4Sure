@@ -66,12 +66,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/punters', [PunterController::class, 'index'])->name('punters.index');
     Route::get('/punters/{username}', [PunterController::class, 'show'])->name('punters.show');
+    Route::post('/subscribe-to-punter', [UserToPunterSubscriptionController::class, 'store'])->name('subscribe-to-punter');
 
     Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
     Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe');
-    Route::post('/subscribe-to-punter', [UserToPunterSubscriptionController::class, 'store'])->name('subscribe-to-punter');
 
     // Payment API Gateway
     Route::get('callback', [PaystackController::class, 'callback'])->name('callback');

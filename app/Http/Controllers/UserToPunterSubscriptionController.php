@@ -21,14 +21,14 @@ final class UserToPunterSubscriptionController extends Controller
         $punterId = $request->punter_id;
 
         // Ensure user has enough balance
-        $balance = $user->payments()->sum('amount') - $user->userToPunterBubscriptions()->sum('amount');
+        $balance = $user->payments()->sum('amount') - $user->userToPunterSubscriptions()->sum('amount');
         $requiredAmount = $amounts[$request->plan];
 
         if ($balance < $requiredAmount) {
             return back()->withErrors(['errors' => 'Insufficient balance for this plan.']);
         }
 
-        $user->userToPunterBubscriptions()->create([
+        $user->userToPunterSubscriptions()->create([
             'punter_id' => $punterId,
             'plan' => $request->plan,
             'amount' => $requiredAmount,

@@ -126,28 +126,31 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
         return $this->role === 'user';
     }
 
-    // Punters this user is subscribed to
-    public function subscribedPunters(): BelongsToMany
-    {
-        return $this->belongsToMany(User::class, 'punters__subscriptions_pivot', 'subscriber_id', 'punter_id')->withTimestamps();
-    }
-
-    // Subscribers to this user (if punter)
-    public function punterSubscribers(): BelongsToMany
-    {
-        return $this->belongsToMany(User::class, 'punters__subscriptions_pivot', 'punter_id', 'subscriber_id')->withTimestamps();
-    }
-
-    // As subscriber, can subscribe to multiple punters
+    // As subscriber, you can subscribe to multiple punters
     public function userToPunterSubscriptions(): HasMany
     {
         return $this->hasMany(UserToPunterSubscription::class);
     }
 
-    // As punter, can have many subscribers
+    // As punter, they can have many subscribers
     public function subscribers(): HasMany
     {
         return $this->hasMany(UserToPunterSubscription::class, 'punter_id');
+    }
+
+    public function bets()
+    {
+        return $this->hasMany(Bet::class, 'punter_id');
+    }
+
+    public function calculateWinRate(): float
+    {
+        $totalBets = $this->bets()->count();
+        $wins = $this->bets()->where('result', 'win')->count();
+
+        if ($totalBets === 0) return 0;
+
+        return round(($wins / $totalBets) * 100, 2);
     }
 
 }

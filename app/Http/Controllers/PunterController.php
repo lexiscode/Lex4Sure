@@ -16,13 +16,24 @@ class PunterController extends Controller
     public function index(): Response
     {
         $punters = User::where('role', 'punter')
-            ->select('id', 'name', 'username', 'bio', 'avatar_url')
-            ->withCount('subscribers') // assuming a subscribers relationship
-            ->get()
+            ->withCount(['subscribers' => function ($query) {
+                $query->where('is_active', true);
+            }])
+            ->with('punterProfile')
+            ->get(['id', 'first_name', 'last_name', 'username'])
             ->map(function ($punter) {
-                $punter->subscriber_count = $punter->subscribers_count;
-                $punter->avg_win_rate = $punter->calculateWinRate(); // method you can define
-                return $punter;
+                return [
+                    'id' => $punter->id,
+                    'first_name' => $punter->first_name,
+                    'last_name' => $punter->last_name,
+                    'username' => $punter->username,
+                    'bio' => $punter->punterProfile->bio ?? null,
+                    'subscriber_count' => $punter->subscribers_count,
+                    'avg_win_rate' => $punter->calculateWinRate(),
+                    'avatar_url' => $punter->punterProfile->avatar_url
+                        ? asset('storage/' . $punter->punterProfile->avatar_url)
+                        : asset('images/default-avatar.png'),
+                ];
             });
 
         return Inertia::render('Punters/PunterDirectory', [
