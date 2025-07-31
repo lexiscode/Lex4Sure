@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BetController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PunterController;
 use App\Http\Controllers\SafeModeController;
@@ -72,6 +73,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe');
+    Route::resource('bets', BetController::class);
 
     // Payment API Gateway
     Route::get('callback', [PaystackController::class, 'callback'])->name('callback');

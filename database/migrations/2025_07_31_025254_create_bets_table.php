@@ -17,9 +17,10 @@ return new class extends Migration
         Schema::create(Bet::getTableName(), function (Blueprint $table) {
             $table->id();
             $table->foreignId('punter_id')->constrained(User::getTableName())->onDelete('cascade');
-            $table->string('title')->nullable();
-            $table->decimal('stake', 10, 2)->nullable();
-            $table->decimal('odd', 5, 2)->nullable();
+            $table->string('home_team');
+            $table->string('away_team');
+            $table->string('league_title')->nullable();
+            $table->dateTime('date_time');
             $table->enum('result', BetResultEnum::values())->default('pending');
             $table->timestamps();
         });
