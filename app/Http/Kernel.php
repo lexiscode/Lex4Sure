@@ -69,6 +69,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
 
         'active.subscription' => \App\Http\Middleware\EnsureUserHasActiveSubscription::class,
+        'active.userToPuntersubscription' => \App\Http\Middleware\EnsureUserToPunterHasActiveSubscription::class,
         'role' => \App\Http\Middleware\RoleMiddleware::class,
     ];
 }

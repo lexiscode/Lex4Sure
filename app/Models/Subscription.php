@@ -14,7 +14,7 @@ final class Subscription extends Model
     use HasTableName;
 
     /** @inheritdoc  */
-    protected $table = AppPrefixEnum::USER_MODULE->value.'__subscriptions';
+    protected $table = AppPrefixEnum::PUNTER_MODULE->value.'__subscriptions';
 
     /** {@inheritdoc} */
     protected $fillable= [

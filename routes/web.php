@@ -15,6 +15,7 @@ use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\PaymentApi\PaystackController;
 use App\Http\Controllers\RiskRewardSimulatorController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\UserToPunterSubscriptionController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
 
@@ -70,6 +71,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe');
+    Route::post('/subscribe-to-punter', [UserToPunterSubscriptionController::class, 'store'])->name('subscribe-to-punter');
 
     // Payment API Gateway
     Route::get('callback', [PaystackController::class, 'callback'])->name('callback');
@@ -80,4 +82,8 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     // Admin-only routes
+});
+
+Route::middleware(['auth', 'active.userToPuntersubscription'])->group(function () {
+    // only subscribed users can access the punter's shared link data page
 });

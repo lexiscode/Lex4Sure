@@ -8,5 +8,6 @@ enum AppPrefixEnum: string
 {
 
     case USER_MODULE = 'users';
+    case PUNTER_MODULE = 'punters';
 
 }

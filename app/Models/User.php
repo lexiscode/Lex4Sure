@@ -5,7 +5,6 @@ namespace App\Models;
 use App\Enums\AppPrefixEnum;
 use App\Traits\HasTableName;
 use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Contracts\Auth\CanResetPassword;
@@ -14,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * @property int $id
@@ -76,7 +76,7 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     ];
 
     protected $relations = [
-        'referrals', 'payment', 'subscriptions', 'punterProfile'
+        'referrals', 'payment', 'subscriptions', 'punterProfile', 'userToPunterSubscriptions'
     ];
 
     protected static function booted()
@@ -124,6 +124,30 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     public function isRegularUser()
     {
         return $this->role === 'user';
+    }
+
+    // Punters this user is subscribed to
+    public function subscribedPunters(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'punters__subscriptions_pivot', 'subscriber_id', 'punter_id')->withTimestamps();
+    }
+
+    // Subscribers to this user (if punter)
+    public function punterSubscribers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'punters__subscriptions_pivot', 'punter_id', 'subscriber_id')->withTimestamps();
+    }
+
+    // As subscriber, can subscribe to multiple punters
+    public function userToPunterSubscriptions(): HasMany
+    {
+        return $this->hasMany(UserToPunterSubscription::class);
+    }
+
+    // As punter, can have many subscribers
+    public function subscribers(): HasMany
+    {
+        return $this->hasMany(UserToPunterSubscription::class, 'punter_id');
     }
 
 }

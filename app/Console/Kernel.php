@@ -13,6 +13,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         $schedule->command('subscriptions:deactivate-expired')->everyTenMinutes();
+        $schedule->command('user-to-punter-subscriptions:deactivate-expired')->everyTenMinutes();
     }
 
     /**
