@@ -31,7 +31,7 @@ final class Bet extends Model
 
     public function betStakes(): HasMany
     {
-        return $this->hasMany(BetStake::class);
+        return $this->hasMany(BetStake::class, 'bet_id');
     }
 
 }

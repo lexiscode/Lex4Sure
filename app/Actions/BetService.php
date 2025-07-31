@@ -38,6 +38,7 @@ final readonly class BetService
             $betStakes = $betData['bet_stakes'] ?? [];
             unset($betData['bet_stakes']);
 
+            $betData['punter_id'] = auth()->id();
             $bet = Bet::query()->create($betData);
 
             if (! empty($betStakes)) {

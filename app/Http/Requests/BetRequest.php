@@ -12,10 +12,12 @@ class BetRequest extends FormRequest
             'home_team' => ['required', 'string', 'max:255'],
             'away_team' => ['required', 'string', 'max:255'],
             'league_title' => ['nullable', 'string', 'max:255'],
-            'date_time' => ['required', 'datetime'],
-            'bet_stakes.stake' => ['nullable', 'numeric'],
-            'bet_stakes.bet_type' => ['nullable', 'string', 'max:255'],
-            'bet_stakes.odd' => ['nullable', 'numeric'],
+            'date_time' => ['required', 'date'],
+            
+            'bet_stakes' => ['nullable', 'array'],
+            'bet_stakes.*.stake' => ['required_with:bet_stakes', 'numeric'],
+            'bet_stakes.*.bet_type' => ['required_with:bet_stakes', 'string', 'max:255'],
+            'bet_stakes.*.odd' => ['required_with:bet_stakes', 'numeric'],
         ];
     }
 }

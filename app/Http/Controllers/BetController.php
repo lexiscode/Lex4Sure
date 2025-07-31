@@ -47,7 +47,7 @@ final class BetController extends Controller
         try {
             $this->betService->store($request);
 
-            return to_route('bets.index')->with('status', 'Bet created successfully!');
+            return redirect()->back()->with('status', 'Bet created successfully!');
         } catch (Exception $e) {
             return back()->withErrors(['errors' => $e->getMessage()]);
         }
