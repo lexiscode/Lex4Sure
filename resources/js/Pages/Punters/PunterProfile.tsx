@@ -5,6 +5,10 @@ import '../../../css/betCal.css';
 import InnerLayout from '@/Layouts/InnerLayout';
 import { toast } from 'react-toastify';
 import CountdownTimer from '@/Components/CountdownTimer';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+import { formatCurrency } from '@/Helpers/currency';
 
 interface PunterProfileProps {
     punter?: Punter;
@@ -21,7 +25,6 @@ interface PunterProfileProps {
 }
 
 const PunterProfile = ({ punter, subscription, auth, subscription_status, subscription_expiry }: PunterProfileProps) => {
-
     const [showSubscribeModal, setShowSubscribeModal] = useState(false);
 
     const plans = [
@@ -29,6 +32,7 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
         { name: 'Weekly', key: 'weekly', price: 1000 },
         { name: 'Monthly', key: 'monthly', price: 3500 },
     ];
+
     const handleSubscribe = (plan: string, e: React.FormEvent) => {
         e.preventDefault();
 
@@ -45,13 +49,21 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
         return avatarPath ? `/storage/${avatarPath}` : '/images/default-avatar.png';
     };
 
-    // toast message
     const { flash } = usePage().props as any;
     useEffect(() => {
         if (flash?.status) {
             toast[flash?.type || 'info'](flash.status);
         }
     }, [flash]);
+
+    const sliderSettings = {
+        dots: true,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+    };
 
     return (
         <InnerLayout>
@@ -82,22 +94,73 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
                                         <p className="text-brand-yellow mb-1">@{punter?.username}</p>
                                         <p className="text-secondary fst-italic">{punter?.bio || 'No bio provided yet.'}</p>
                                         <p className="small text-secondary mt-2">Joined {punter?.created_at}</p>
+
+                                        <div className="d-flex gap-4 mt-3 flex-wrap">
+                                            <span className="badge bg-brand-yellow px-3 py-2 rounded-pill">
+                                                🧑‍🤝‍🧑 Subscribers: {punter?.subscriber_count}
+                                            </span>
+                                            <span className="badge bg-brand-pink px-3 py-2 rounded-pill">
+                                                🎯 Win Rate: {punter?.avg_win_rate}%
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
 
                                 <hr className="border-secondary my-4" />
 
-                                <div className="mt-3">
-                                    <h5 className="text-brand-pink mb-3">📊 Punter Stats</h5>
-                                    <p className="text-secondary">Statistical breakdowns of betting performance will appear here soon.</p>
+                                <div className="mt-4">
+                                    <h5 className="text-brand-pink mb-4">🎟️ Recent Bets</h5>
+
+                                    {punter?.bets?.length ? (
+                                        <Slider {...sliderSettings}>
+                                            {punter.bets.map((bet: any) => (
+                                                <div key={bet.id} className="card bg-secondary text-white p-4 rounded shadow-sm">
+                                                    <h6 className="mb-1 fw-bold text-brand-yellow">
+                                                        {bet.home_team} vs {bet.away_team}
+                                                    </h6>
+                                                    <p className="mb-2 small text-muted">{bet.league_title} • {bet.date_time}</p>
+                                                    <p className={`badge ${bet.result === 'win' ? 'bg-success' : 'bg-danger'} mb-3 w-fit`}>
+                                                        Result: {bet.result}
+                                                    </p>
+
+                                                    <div className="mb-2">
+                                                        <strong>Total Capital:</strong> ₦{formatCurrency(bet.total_stake)}
+                                                    </div>
+
+                                                    {bet.result === 'win' && bet.gross_profit !== null && (
+                                                        <div className="mb-2">
+                                                            <strong>Gross Profit:</strong> ₦{formatCurrency(bet.gross_profit)}
+                                                        </div>
+                                                    )}
+
+                                                    <div>
+                                                        <h6 className="text-brand-pink">Stakes:</h6>
+                                                        <ul className="list-unstyled">
+                                                            {bet.stakes.map((stake: any) => (
+                                                                <li key={stake.id} className="border-bottom py-2">
+                                                                    <div className="d-flex justify-content-between">
+                                                                        <span>{stake.bet_type}</span>
+                                                                        <span>₦{stake.stake} @ {stake.odd}</span>
+                                                                    </div>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </Slider>
+                                    ) : (
+                                        <p className="text-muted text-center">No bets available yet.</p>
+                                    )}
+
                                 </div>
 
                                 {subscription_status ? (
-                                    <div className="alert alert-success mt-4 text-center">
+                                    <div className="alert alert-success mt-5 text-center">
                                         Already subscribed to this punter — <strong>you have until {subscription_expiry} before it expires.</strong>
                                     </div>
                                 ) : (
-                                    <div className="text-center mt-4">
+                                    <div className="text-center mt-5">
                                         <button
                                             className="btn btn-brand px-4 py-2"
                                             onClick={() => setShowSubscribeModal(true)}
@@ -106,7 +169,6 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
                                         </button>
                                     </div>
                                 )}
-
                             </div>
                         </div>
                     </div>

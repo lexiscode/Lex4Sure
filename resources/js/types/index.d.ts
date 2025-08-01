@@ -42,6 +42,27 @@ export interface StopLossResult {
     reason?: string;
 }
 
+export interface BetStake {
+    id: number;
+    bet_id: number;
+    stake: number;
+    bet_type: string;
+    odd: number;
+}
+
+export interface Bet {
+    id: number;
+    punter_id?: number;
+    home_team: string;
+    away_team: string;
+    league_title: string;
+    date_time: string;
+    result: string | null;
+    total_stake: number;
+    gross_profit?: number | null;
+    bet_stakes: BetStake[];
+}
+
 export interface Punter {
     id: number;
     first_name: string;
@@ -52,6 +73,7 @@ export interface Punter {
     created_at: string;
     subscriber_count?: number;
     avg_win_rate?: number;
+    bets?: Bet[];
 }
 
 export interface Stake {

@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('away_team');
             $table->string('league_title')->nullable();
             $table->dateTime('date_time');
+            $table->string('gross_profit')->nullable();
             $table->enum('result', BetResultEnum::values())->default('pending');
             $table->timestamps();
         });

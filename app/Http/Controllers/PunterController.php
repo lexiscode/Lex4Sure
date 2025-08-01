@@ -45,6 +45,10 @@ class PunterController extends Controller
     {
         $punter = User::where('username', $username)
             ->where('role', 'punter')
+            ->withCount(['subscribers' => function ($query) {
+                $query->where('is_active', true);
+            }])
+            ->with(['bets.betStakes'])
             ->firstOrFail();
 
         $user = Auth::user();
@@ -57,13 +61,41 @@ class PunterController extends Controller
                 'last_name' => $punter->last_name,
                 'username' => $punter->username,
                 'bio' => $punter->punterProfile->bio,
+                'subscriber_count' => $punter->subscribers_count,
+                'avg_win_rate' => $punter->calculateWinRate(),
                 'avatar_url' => $punter->punterProfile->avatar_url,
                 'created_at' => $punter->created_at->diffForHumans(),
-                // Add betting stats later if needed
+
+                // ✅ Include formatted bets and their stakes
+                'bets' => $punter->bets->map(function ($bet) {
+                    $stakes = $bet->betStakes;
+                    $totalStake = $stakes->sum('stake');
+
+                    return [
+                        'id' => $bet->id,
+                        'home_team' => $bet->home_team,
+                        'away_team' => $bet->away_team,
+                        'league_title' => $bet->league_title,
+                        'date_time' => $bet->date_time,
+                        'result' => $bet->result,
+                        'total_stake' => $totalStake,
+                        'gross_profit' => $bet->gross_profit,
+                        'stakes' => $stakes->map(function ($stake) {
+                            return [
+                                'id' => $stake->id,
+                                'bet_type' => $stake->bet_type,
+                                'stake' => $stake->stake,
+                                'odd' => $stake->odd,
+                            ];
+                        }),
+                    ];
+                }),
+
             ],
             'subscription_status' => $subscriptionData['status'],
             'subscription_expiry' => $subscriptionData['expiry'],
         ]);
     }
+
 
 }

@@ -40,6 +40,35 @@ body {
     color: var(--brand-yellow);
 }
 
+.btn-gradient {
+    background: linear-gradient(90deg, #f50057, #ffea00);
+    color: #000;
+    transition: 0.3s ease;
+}
+
+.btn-gradient:hover {
+    background: linear-gradient(90deg, #ffea00, #f50057);
+    color: #000;
+}
+
+.bg-purple {
+    background-color: #9c27b0;
+    color: white;
+}
+
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.rounded-4 {
+    border-radius: 1.2rem !important;
+}
+
+
 .form-control.custom-input {
   background-color: #111;
   border: 1px solid var(--brand-pink);
@@ -92,7 +121,7 @@ body {
 }
 
 .circle-box {
-  width: 150px;
+  width: 200px;
   height: 150px;
   border-radius: 50%;
   background-color: var(--brand-yellow);
