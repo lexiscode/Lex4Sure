@@ -37,7 +37,7 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
         league_title: '',
         date_time: '',
         bet_stakes: [
-            { stake: '', bet_type: '', odd: '' } // default one entry
+            { stake: '', bet_type: '', odd: '' }
         ],
     });
 
@@ -175,17 +175,17 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
                                 <div className="modal-body row g-3">
                                     <div className="col-md-6">
                                         <label className="form-label">Home Team</label>
-                                        <input type="text" className="form-control custom-input" value={data.home_team} onChange={e => setData('home_team', e.target.value)} />
+                                        <input type="text" placeholder="Chelsea" className="form-control custom-input" value={data.home_team} onChange={e => setData('home_team', e.target.value)} />
                                         {errors.home_team && <div className="text-danger small mt-1">{errors.home_team}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Away Team</label>
-                                        <input type="text" className="form-control custom-input" value={data.away_team} onChange={e => setData('away_team', e.target.value)} />
+                                        <input type="text" className="form-control custom-input" placeholder="Man. Utd" value={data.away_team} onChange={e => setData('away_team', e.target.value)} />
                                         {errors.away_team && <div className="text-danger small mt-1">{errors.away_team}</div>}
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">League Type</label>
-                                        <input type="text" className="form-control custom-input" value={data.league_title} onChange={e => setData('league_title', e.target.value)} />
+                                        <input type="text" className="form-control custom-input" placeholder="English Premier League" value={data.league_title} onChange={e => setData('league_title', e.target.value)} />
                                         {errors.league_title && <div className="text-danger small mt-1">{errors.league_title}</div>}
                                     </div>
                                     <div className="col-md-6">
@@ -221,6 +221,7 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
                                                 <input
                                                     type="text"
                                                     className="form-control custom-input"
+                                                    placeholder="Home Win"
                                                     value={stake.bet_type}
                                                     onChange={e => updateBetStake(index, 'bet_type', e.target.value)}
                                                 />
