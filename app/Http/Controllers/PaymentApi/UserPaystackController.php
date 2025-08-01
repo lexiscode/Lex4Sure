@@ -46,9 +46,9 @@ class UserPaystackController extends Controller
             $obj->user_id = Auth::id();
             $obj->save();
 
-            return redirect()->route('success');
+            return redirect()->route('user-success');
         }else{
-            return redirect()->route('cancel');
+            return redirect()->route('user-cancel');
         }
     }
 

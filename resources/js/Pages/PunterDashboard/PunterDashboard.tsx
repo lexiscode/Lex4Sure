@@ -97,7 +97,7 @@ const PunterDashboard = ({ user, balance, referral_code, referral_count, subscri
     ];
     const handleSubscribe = (plan: string, e: React.FormEvent) => {
         e.preventDefault();
-        router.post(route('subscribe'), { plan }, {
+        router.post(route('bet-mode-subscribe'), { plan }, {
             preserveScroll: true,
             onSuccess: () => setShowSubscribeModal(false),
         });

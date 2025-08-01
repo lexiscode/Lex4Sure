@@ -20,7 +20,7 @@ class EnsureUserHasActiveSubscription
         $latestSubscription = $user->subscriptions()->latest()->first();
 
         if (!$latestSubscription || !$latestSubscription->is_active) {
-            return redirect()->route('user-dashboard.index')->withErrors(['errors' => 'Subscription required']);
+            return redirect()->route('punter-dashboard.index')->withErrors(['errors' => 'Subscription required']);
         }
 
         $createdAt = $latestSubscription->created_at;
@@ -32,7 +32,7 @@ class EnsureUserHasActiveSubscription
         };
 
         if (now()->gt($expiryDate)) {
-            return redirect()->route('user-dashboard.index')->withErrors(['errors' => 'Subscription expired']);
+            return redirect()->route('punter-dashboard.index')->withErrors(['errors' => 'Subscription expired']);
         }
 
         return $next($request);

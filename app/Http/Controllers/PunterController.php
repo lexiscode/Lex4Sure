@@ -16,9 +16,10 @@ class PunterController extends Controller
     public function index(): Response
     {
         $punters = User::where('role', 'punter')
-            ->withCount(['subscribers' => function ($query) {
-                $query->where('is_active', true);
-            }])
+            ->withCount([
+                'subscribers' => function ($query) {$query->where('is_active', true);},
+                'bets'
+            ])
             ->with('punterProfile')
             ->paginate(30)
             ->through(function ($punter) {
@@ -29,6 +30,7 @@ class PunterController extends Controller
                     'username' => $punter->username,
                     'bio' => $punter->punterProfile->bio ?? null,
                     'subscriber_count' => $punter->subscribers_count,
+                    'bets_count' => $punter->bets_count,
                     'avg_win_rate' => $punter->calculateWinRate(),
                     'avatar_url' => $punter->punterProfile->avatar_url
                         ? asset('storage/' . $punter->punterProfile->avatar_url)
@@ -50,7 +52,6 @@ class PunterController extends Controller
             }])
             ->firstOrFail();
 
-        // Load only latest 12 bets with their stakes
         $bets = $punter->bets()
             ->latest()
             ->with('betStakes')

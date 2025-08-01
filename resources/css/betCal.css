@@ -24,6 +24,10 @@ body {
     color: var(--brand-dark);
 }
 
+.bg-brand-dark {
+    background-color: var(--brand-dark);
+}
+
 .bg-dark {
     background-color: #111 !important;
 }

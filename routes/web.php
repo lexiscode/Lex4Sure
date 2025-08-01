@@ -14,6 +14,7 @@ use App\Http\Controllers\CashoutDecisionController;
 use App\Http\Controllers\PunterDashboardController;
 use App\Http\Controllers\FlexibleDutchModeController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\BetModeSubscriptionController;
 use App\Http\Controllers\PaymentApi\PaystackController;
 use App\Http\Controllers\RiskRewardSimulatorController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -71,13 +72,8 @@ Route::middleware(['auth', 'role:punter'])->group(function () {
     Route::get('/punter-dashboard', [PunterDashboardController::class, 'index'])->name('punter-dashboard.index');
 
     Route::post('/punter/profile/update', [PunterDashboardController::class, 'profileUpdate'])->name('punter-profile.update');
-    Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe');
+    Route::post('/bet-mode-subscribe', [BetModeSubscriptionController::class, 'store'])->name('bet-mode-subscribe');
     Route::resource('bets', BetController::class);
-
-    // Payment API Gateway for Punters
-    Route::get('punter/callback', [PunterPaystackController::class, 'callback'])->name('punter-callback');
-    Route::get('success', [PunterPaystackController::class, 'success'])->name('punter-success');
-    Route::get('cancel', [PunterPaystackController::class, 'cancel'])->name('punter-cancel');
 
 });
 
@@ -93,9 +89,14 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 
     // Payment API Gateway for User Subscribers
-    Route::get('user/callback', [UserPaystackController::class, 'callback'])->name('callback');
-    Route::get('success', [UserPaystackController::class, 'success'])->name('success');
-    Route::get('cancel', [UserPaystackController::class, 'cancel'])->name('cancel');
+    Route::get('user/callback', [UserPaystackController::class, 'callback'])->name('user-callback');
+    Route::get('user/success', [UserPaystackController::class, 'success'])->name('user-success');
+    Route::get('user/cancel', [UserPaystackController::class, 'cancel'])->name('user-cancel');
+
+    // Payment API Gateway for Punters
+    Route::get('punter/callback', [PunterPaystackController::class, 'callback'])->name('punter-callback');
+    Route::get('punter/success', [PunterPaystackController::class, 'success'])->name('punter-success');
+    Route::get('punter/cancel', [PunterPaystackController::class, 'cancel'])->name('punter-cancel');
 
 });
 

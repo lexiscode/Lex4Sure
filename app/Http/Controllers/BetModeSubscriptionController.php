@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use App\Models\UserToPunterSubscription;
 
-final class SubscriptionController extends Controller
+final class BetModeSubscriptionController extends Controller
 {
     public function store(Request $request)
     {
@@ -17,8 +19,12 @@ final class SubscriptionController extends Controller
 
         $user = Auth::user();
 
-        // Ensure user has enough balance
-        $balance = $user->payments()->sum('amount') - $user->subscriptions()->sum('amount');
+        // Ensure the punter has enough balance
+        $earnedFromSubscribers = DB::table(UserToPunterSubscription::getTableName())->where('punter_id', $user->id)->sum('amount');
+        $topups = $user->payments()->sum('amount');
+        $expenses = $user->subscriptions()->sum('amount');
+        $balance = $topups + $earnedFromSubscribers - $expenses;
+
         $requiredAmount = $amounts[$request->plan];
 
         if ($balance < $requiredAmount) {

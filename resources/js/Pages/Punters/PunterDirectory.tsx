@@ -1,7 +1,7 @@
 import { Head, usePage, Link } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import '../../../css/betCal.css';
-import { UserPlus, PercentCircle } from 'lucide-react';
+import { UserPlus, PercentCircle, Ticket } from 'lucide-react';
 import { PaginatedPunters } from '@/types';
 import PunterTopMenus from '@/Components/PunterTopMenus';
 
@@ -69,6 +69,9 @@ const PunterDirectory = ({ punters }: PunterDirectoryProps) => {
                                         <div className="d-flex justify-content-between mb-3">
                                             <span className="badge bg-warning text-dark d-flex align-items-center gap-1">
                                                 <UserPlus size={14} /> {punter.subscriber_count ?? 0} Subs
+                                            </span>
+                                            <span className="badge bg-brand-dark text-white d-flex align-items-center gap-1">
+                                                <Ticket size={14} /> {punter.bets_count ?? 0} Bet(s)
                                             </span>
                                             <span className="badge bg-purple d-flex align-items-center gap-1">
                                                 <PercentCircle size={14} /> {punter.avg_win_rate ?? 'N/A'}% Wins

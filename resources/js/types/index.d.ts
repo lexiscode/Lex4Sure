@@ -72,6 +72,7 @@ export interface Punter {
     avatar_url?: string;
     created_at: string;
     subscriber_count?: number;
+    bets_count?: number,
     avg_win_rate?: number;
     bets?: Bet[];
 }
