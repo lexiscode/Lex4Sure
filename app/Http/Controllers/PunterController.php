@@ -48,11 +48,39 @@ class PunterController extends Controller
             ->withCount(['subscribers' => function ($query) {
                 $query->where('is_active', true);
             }])
-            ->with(['bets.betStakes'])
             ->firstOrFail();
 
-        $user = Auth::user();
-        $subscriptionData = $this->getSubscriptionStatusAndExpiry($user);
+        // Load only latest 12 bets with their stakes
+        $bets = $punter->bets()
+            ->latest()
+            ->with('betStakes')
+            ->take(12)
+            ->get()
+            ->map(function ($bet) {
+                $stakes = $bet->betStakes;
+                $totalStake = $stakes->sum('stake');
+
+                return [
+                    'id' => $bet->id,
+                    'home_team' => $bet->home_team,
+                    'away_team' => $bet->away_team,
+                    'league_title' => $bet->league_title,
+                    'date_time' => $bet->date_time,
+                    'result' => $bet->result,
+                    'total_stake' => $totalStake,
+                    'gross_profit' => $bet->gross_profit,
+                    'bet_stakes' => $stakes->map(function ($stake) {
+                        return [
+                            'id' => $stake->id,
+                            'bet_type' => $stake->bet_type,
+                            'stake' => $stake->stake,
+                            'odd' => $stake->odd,
+                        ];
+                    }),
+                ];
+            });
+
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(Auth::user());
 
         return Inertia::render('Punters/PunterProfile', [
             'punter' => [
@@ -65,32 +93,7 @@ class PunterController extends Controller
                 'avg_win_rate' => $punter->calculateWinRate(),
                 'avatar_url' => $punter->punterProfile->avatar_url,
                 'created_at' => $punter->created_at->diffForHumans(),
-
-                // ✅ Include formatted bets and their stakes
-                'bets' => $punter->bets->map(function ($bet) {
-                    $stakes = $bet->betStakes;
-                    $totalStake = $stakes->sum('stake');
-
-                    return [
-                        'id' => $bet->id,
-                        'home_team' => $bet->home_team,
-                        'away_team' => $bet->away_team,
-                        'league_title' => $bet->league_title,
-                        'date_time' => $bet->date_time,
-                        'result' => $bet->result,
-                        'total_stake' => $totalStake,
-                        'gross_profit' => $bet->gross_profit,
-                        'stakes' => $stakes->map(function ($stake) {
-                            return [
-                                'id' => $stake->id,
-                                'bet_type' => $stake->bet_type,
-                                'stake' => $stake->stake,
-                                'odd' => $stake->odd,
-                            ];
-                        }),
-                    ];
-                }),
-
+                'bets' => $bets,
             ],
             'subscription_status' => $subscriptionData['status'],
             'subscription_expiry' => $subscriptionData['expiry'],

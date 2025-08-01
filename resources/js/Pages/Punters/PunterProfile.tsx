@@ -156,17 +156,18 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
 
                                                     <div>
                                                         <h6 className="text-brand-dark">Stakes:</h6>
-                                                        <ul className="list-unstyled">
-                                                            {bet.stakes.map((stake: any) => (
-                                                                <li key={stake.id} className="border-bottom py-2">
-                                                                    <div className="d-flex justify-content-between">
-                                                                        <span>{stake.bet_type}</span>
-                                                                        <span>₦{formatCurrency(stake.stake)} @ {stake.odd}</span>
-                                                                    </div>
-                                                                </li>
+                                                        <ul className={`list-unstyled ${!subscription_status ? 'blurred-stakes' : ''}`}>
+                                                            {bet.bet_stakes.map((stake: any) => (
+                                                            <li key={stake.id} className="border-bottom py-2">
+                                                                <div className="d-flex justify-content-between">
+                                                                <span>{stake.bet_type}</span>
+                                                                <span>₦{formatCurrency(stake.stake)} @ {stake.odd}</span>
+                                                                </div>
+                                                            </li>
                                                             ))}
                                                         </ul>
                                                     </div>
+
                                                 </div>
                                             ))}
                                         </Slider>
