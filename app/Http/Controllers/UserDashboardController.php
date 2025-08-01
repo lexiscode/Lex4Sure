@@ -16,7 +16,8 @@ class UserDashboardController extends Controller
     {
         $user = Auth::user();
 
-        $balance = $user->payments()->sum('amount') - $user->subscriptions()->sum('amount');
+        // Subscriber’s Balance (normal user who subscribes to punters)
+        $balance = $user->payments()->sum('amount') - $user->userToPunterSubscriptions()->sum('amount');
 
         $subscriptionData = $this->getSubscriptionStatusAndExpiry($user);
 

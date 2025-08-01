@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Models\User;
+use Inertia\Inertia;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +22,11 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
         $request->session()->regenerate();
 
-        return redirect()->route('user-dashboard.index')->with('status', 'Login successful!');
+        $user = Auth::user();
+        if ($user->role === 'punter') {
+            return Inertia::location(route('punter-dashboard.index'));
+        }
+        return Inertia::location(route('user-dashboard.index'));
     }
 
     public function register(RegisteredUserRequest $request): RedirectResponse

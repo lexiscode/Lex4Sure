@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
-class PaystackController extends Controller
+class UserPaystackController extends Controller
 {
     public function callback(Request $request)
     {
@@ -54,11 +54,11 @@ class PaystackController extends Controller
 
     public function success()
     {
-        return redirect('/dashboard')->with('status', 'Wallet credited!');
+        return redirect('/user-dashboard')->with('status', 'Wallet credited!');
     }
 
     public function cancel()
     {
-        return redirect('/dashboard')->withErrors('error', 'Payment cancelled! Try again.');
+        return redirect('/user-dashboard')->withErrors('error', 'Payment cancelled! Try again.');
     }
 }

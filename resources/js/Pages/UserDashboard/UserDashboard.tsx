@@ -55,7 +55,7 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
 
     const handleProfileUpdate = (e: React.FormEvent) => {
         e.preventDefault();
-        post(route('profile.update'), {
+        post(route('user-profile.update'), {
             preserveScroll: true,
             onSuccess: () => setShowProfileModal(false),
         });
@@ -77,7 +77,7 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
                 alert("Payment window closed.");
             },
             callback: function (response: any) {
-                window.location.href = `/callback?reference=${response.reference}`;
+                window.location.href = `/user/callback?reference=${response.reference}`;
             },
         });
 
@@ -286,7 +286,7 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
                                     </div>
                                     <div className="col-md-6">
                                         <label className="form-label">Account Number</label>
-                                        <input type="text" className="form-control custom-input" value={data.account_number} onChange={e => setData('account_number', e.target.value)} />
+                                        <input type="number" className="form-control custom-input" value={data.account_number} onChange={e => setData('account_number', e.target.value)} />
                                         {errors.account_number && <div className="text-danger small mt-1">{errors.account_number}</div>}
                                     </div>
                                     <div className="col-md-12">

@@ -71,7 +71,6 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
         <InnerLayout>
             <Head title={`${punter?.username}'s Profile`} />
 
-            {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
             <div className="position-absolute top-0 start-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
                 {/* Go Back Button */}
                 <a
@@ -172,7 +171,7 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
                                             ))}
                                         </Slider>
                                     ) : (
-                                        <p className="text-muted text-center">No bets available yet.</p>
+                                        <p className="text-white text-center">No bets available yet.</p>
                                     )}
 
                                 </div>

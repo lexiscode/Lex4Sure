@@ -11,13 +11,16 @@ use App\Http\Controllers\SubscriptionController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\CashoutDecisionController;
+use App\Http\Controllers\PunterDashboardController;
 use App\Http\Controllers\FlexibleDutchModeController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\PaymentApi\PaystackController;
 use App\Http\Controllers\RiskRewardSimulatorController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\PaymentApi\UserPaystackController;
 use App\Http\Controllers\UserToPunterSubscriptionController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\PaymentApi\PunterPaystackController;
 
 
 Route::middleware('guest')->group(function () {
@@ -63,22 +66,36 @@ Route::middleware(['auth', 'active.subscription', 'role:punter'])->group(functio
 
 });
 
+Route::middleware(['auth', 'role:punter'])->group(function () {
+
+    Route::get('/punter-dashboard', [PunterDashboardController::class, 'index'])->name('punter-dashboard.index');
+
+    Route::post('/punter/profile/update', [PunterDashboardController::class, 'profileUpdate'])->name('punter-profile.update');
+    Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe');
+    Route::resource('bets', BetController::class);
+
+    // Payment API Gateway for Punters
+    Route::get('punter/callback', [PunterPaystackController::class, 'callback'])->name('punter-callback');
+    Route::get('success', [PunterPaystackController::class, 'success'])->name('punter-success');
+    Route::get('cancel', [PunterPaystackController::class, 'cancel'])->name('punter-cancel');
+
+});
+
 Route::middleware('auth')->group(function () {
 
     Route::get('/punters', [PunterController::class, 'index'])->name('punters.index');
     Route::get('/punters/{username}', [PunterController::class, 'show'])->name('punters.show');
     Route::post('/subscribe-to-punter', [UserToPunterSubscriptionController::class, 'store'])->name('subscribe-to-punter');
 
-    Route::get('/dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
-    Route::post('/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('profile.update');
-    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-    Route::post('/subscribe', [SubscriptionController::class, 'store'])->name('subscribe');
-    Route::resource('bets', BetController::class);
+    Route::get('/user-dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
 
-    // Payment API Gateway
-    Route::get('callback', [PaystackController::class, 'callback'])->name('callback');
-    Route::get('success', [PaystackController::class, 'success'])->name('success');
-    Route::get('cancel', [PaystackController::class, 'cancel'])->name('cancel');
+    Route::post('/user/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('user-profile.update');
+    Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+
+    // Payment API Gateway for User Subscribers
+    Route::get('user/callback', [UserPaystackController::class, 'callback'])->name('callback');
+    Route::get('success', [UserPaystackController::class, 'success'])->name('success');
+    Route::get('cancel', [UserPaystackController::class, 'cancel'])->name('cancel');
 
 });
 

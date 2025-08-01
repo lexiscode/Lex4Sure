@@ -34,11 +34,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount }: { stat
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
-        post(route('login'), {
-            onSuccess: () => {
-                window.location.href = route('user-dashboard.index');
-            },
-        });
+        post(route('login'));
     };
 
     const handleRegisterSubmit: FormEventHandler = (e) => {

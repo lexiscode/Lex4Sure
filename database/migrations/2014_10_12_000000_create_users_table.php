@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('password');
             $table->enum('role', RoleEnum::values())->default('user');
             $table->string('account_holder')->nullable();
-            $table->integer('account_number')->nullable();
+            $table->unsignedBigInteger('account_number')->nullable();
             $table->string('bank_name')->nullable();
             $table->string('referral_code')->unique()->nullable();
             $table->unsignedBigInteger('referred_by')->nullable()->index();
