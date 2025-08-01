@@ -1,8 +1,8 @@
 :root {
-  --brand-dark: #000000;
-  --brand-purple: #9929EA;
-  --brand-pink: #CC66DA;
-  --brand-yellow: #FAEB92;
+  --brand-dark: #090040;
+  --brand-purple: #471396;
+  --brand-pink: #B13BFF;
+  --brand-yellow: #FFCC00;
 }
 
 body {
@@ -18,6 +18,10 @@ body {
 }
 .text-brand-pink {
     color: var(--brand-pink);
+}
+
+.text-brand-dark {
+    color: var(--brand-dark);
 }
 
 .bg-dark {

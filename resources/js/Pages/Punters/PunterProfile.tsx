@@ -9,6 +9,8 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import { formatCurrency } from '@/Helpers/currency';
+import SocialIcons from '@/Components/SocialIcons';
+import PunterTopMenus from '@/Components/PunterTopMenus';
 
 interface PunterProfileProps {
     punter?: Punter;
@@ -70,11 +72,30 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
             <Head title={`${punter?.username}'s Profile`} />
 
             {subscription_expiry && <CountdownTimer expiryDate={subscription_expiry} />}
+            <div className="position-absolute top-0 start-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+                {/* Go Back Button */}
+                <a
+                    href={route('punters.index')}
+                    rel="noopener noreferrer"
+                    className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                    title="Back"
+                >
+                    🔙
+                    <span className="d-none d-md-inline">Return Back</span>
+                </a>
+            </div>
+
+            <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+               <PunterTopMenus />
+            </div>
 
             <div className="container py-5">
-                <h1 className="text-center mb-4 display-5 fw-bold pb-5">
-                    <span className="brand-highlight">Lex4ure</span> Odds
-                </h1>
+                <div className="text-center mb-5">
+                    <h1 className="display-5 fw-bold text-white">
+                        <span className="brand-highlight">Lex4ure</span> Odds
+                    </h1>
+                    <p className="text-white fs-5 mt-3">Explore Top-Ranked Punters & Strategic Bet Experts</p>
+                </div>
 
                 <div className="row justify-content-center">
                     <div className="col-md-10 col-lg-8">
@@ -134,13 +155,13 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
                                                     )}
 
                                                     <div>
-                                                        <h6 className="text-brand-pink">Stakes:</h6>
+                                                        <h6 className="text-brand-dark">Stakes:</h6>
                                                         <ul className="list-unstyled">
                                                             {bet.stakes.map((stake: any) => (
                                                                 <li key={stake.id} className="border-bottom py-2">
                                                                     <div className="d-flex justify-content-between">
                                                                         <span>{stake.bet_type}</span>
-                                                                        <span>₦{stake.stake} @ {stake.odd}</span>
+                                                                        <span>₦{formatCurrency(stake.stake)} @ {stake.odd}</span>
                                                                     </div>
                                                                 </li>
                                                             ))}
@@ -173,6 +194,11 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
                         </div>
                     </div>
                 </div>
+            </div>
+
+            {/* Social Media Icons */}
+            <div className="d-flex gap-3 mb-3 justify-content-center">
+                <SocialIcons />
             </div>
 
             {/* Subscription Modal */}

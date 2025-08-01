@@ -20,8 +20,8 @@ class PunterController extends Controller
                 $query->where('is_active', true);
             }])
             ->with('punterProfile')
-            ->get(['id', 'first_name', 'last_name', 'username'])
-            ->map(function ($punter) {
+            ->paginate(30)
+            ->through(function ($punter) {
                 return [
                     'id' => $punter->id,
                     'first_name' => $punter->first_name,
