@@ -34,6 +34,7 @@ class HomeController extends Controller
                     'away_team' => $bet->away_team,
                     'gross_profit' => $bet->gross_profit,
                     'punter' => $bet->punter->username,
+                    'punter_avatar' => $bet->punter->punterProfile->avatar_url ?? asset('default-avatar.png'),
                 ];
             });
         return Inertia::render('Home/Home', [

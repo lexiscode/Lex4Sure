@@ -7,7 +7,7 @@ import Slider from 'react-slick';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import '../../../css/betCal.css';
-import { Users, Wifi, TrendingUp, CheckCircle, Cpu, Zap } from 'lucide-react';
+
 
 const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningBets }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number, winningBets: any[] }) => {
 
@@ -60,6 +60,10 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
         }
     }, [flash]);
 
+    const getAvatarUrl = (avatarPath?: string | null) => {
+        return avatarPath ? `/storage/${avatarPath}` : '/images/default-avatar.png';
+    };
+
     return (
         <InnerLayout>
             <Head title='Home' />
@@ -67,17 +71,17 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
 
             {/* Hero Section */}
             <section className="text-center py-5">
-            <h1 className="display-3 fw-bold"><span className="brand-highlight">Lex4ure</span> Marketplace</h1>
-            <p className="lead mb-4">Follow expert punters. Unlock winning strategies. Bet with logic, not luck.</p>
-            <div className="mb-4 d-flex flex-wrap justify-content-center gap-3">
-                <button className="btn btn-brand px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
-                <button className="btn btn-outline-light px-4" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
-            </div>
+                <h1 className="display-3 fw-bold"><span className="brand-highlight">Lex4ure</span><span>🎲</span> Marketplace</h1>
+                <p className="lead mb-4">Follow expert punters. Unlock winning strategies. Bet with more of logic, than luck.</p>
+                <div className="mb-4 d-flex flex-wrap justify-content-center gap-3">
+                    <button className="btn btn-brand px-4" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+                    <button className="btn btn-outline-light px-4" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+                </div>
             </section>
 
             {/* Real-Time Wins Slider */}
             <section className="py-5 bg-black rounded-4 mb-5 px-3">
-                <h4 className="text-center brand-highlight mb-4">🔥 Recent Wins by Our Punters 🔥</h4>
+                <h4 className="text-center brand-highlight mb-4">🔥Recent Wins by Our Punters🔥</h4>
                 <Slider
                     autoplay
                     arrows={false}
@@ -110,10 +114,16 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                         </p>
                         </div>
 
-                        <div className="mt-3">
-                        <span className="badge bg-success fs-6">
-                            🏆 Won ₦{Number(bet.gross_profit).toLocaleString()}
-                        </span>
+                        <div className="d-flex justify-content-between align-items-center mb-2">
+                            <span className="badge bg-success fs-6">
+                                🏆 Won ₦{Number(bet.gross_profit).toLocaleString()}
+                            </span>
+                            <img
+                                src={getAvatarUrl(bet.punter_avatar)}
+                                alt={bet.punter}
+                                className="rounded-circle me-3"
+                                style={{ width: '50px', height: '50px', objectFit: 'cover', border: '2px solid #fff' }}
+                            />
                         </div>
                     </div>
                     ))}
@@ -194,18 +204,84 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                     </div>
                     ))}
                 </div>
-                </section>
+            </section>
 
             {/* Testimonials */}
-            <section className="py-5 bg-black text-white border-top border-secondary">
+            <section className="py-5 text-white border-top border-secondary">
                 <h2 className="text-center text-uppercase fw-bold mb-5">
                     What Our <span className="brand-highlight">Punters Say</span>
                 </h2>
 
-                <div id="testimonialCarousel" className="carousel slide" data-bs-ride="carousel">
+                {/* Desktop View Carousel */}
+                <div className="d-none d-md-block">
+                    <div id="testimonialCarouselDesktop" className="carousel slide" data-bs-ride="carousel">
                     <div className="carousel-inner px-3">
-                    {[
+                        {[
                         [
+                            {
+                            text: "Lex4Sure helped me stop losing blindly. I finally understand how to hedge!",
+                            author: "Adekunle M.",
+                            image: "/avatars/adekunle.jpg",
+                            },
+                            {
+                            text: "Brilliant calculator! I now know when odds guarantee a win.",
+                            author: "Sarah E.",
+                            image: "/avatars/sarah.jpg",
+                            },
+                        ],
+                        [
+                            {
+                            text: "I turned consistent losses into strategic profits.",
+                            author: "Daniel O.",
+                            image: "/avatars/daniel.jpg",
+                            },
+                            {
+                            text: "I now bet smarter and more confidently thanks to Lex4Sure!",
+                            author: "Chinedu B.",
+                            image: "/avatars/chinedu.jpg",
+                            },
+                        ],
+                        ].map((group, i) => (
+                        <div className={`carousel-item ${i === 0 ? 'active' : ''}`} key={`desktop-${i}`}>
+                            <div className="row justify-content-center gap-4">
+                            {group.map((t, j) => (
+                                <div className="col-md-5" key={j}>
+                                <div className="testimonial-card bg-dark-subtle p-4 rounded-4 shadow text-center h-100">
+                                    <div className="quote-icon mb-3 text-warning fs-1">“</div>
+                                    <p className="fst-italic mb-4 text-light">{t.text}</p>
+                                    <div className="d-flex flex-column align-items-center">
+                                    <img
+                                        src={t.image}
+                                        alt={t.author}
+                                        className="rounded-circle mb-2"
+                                        style={{ width: "60px", height: "60px", objectFit: "cover" }}
+                                    />
+                                    <strong className="text-white">{t.author}</strong>
+                                    </div>
+                                </div>
+                                </div>
+                            ))}
+                            </div>
+                        </div>
+                        ))}
+                    </div>
+
+                    <button className="carousel-control-prev" type="button" data-bs-target="#testimonialCarouselDesktop" data-bs-slide="prev">
+                        <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span className="visually-hidden">Previous</span>
+                    </button>
+                    <button className="carousel-control-next" type="button" data-bs-target="#testimonialCarouselDesktop" data-bs-slide="next">
+                        <span className="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span className="visually-hidden">Next</span>
+                    </button>
+                    </div>
+                </div>
+
+                {/* Mobile View Carousel */}
+                <div className="d-block d-md-none">
+                    <div id="testimonialCarouselMobile" className="carousel slide" data-bs-ride="carousel">
+                    <div className="carousel-inner px-3">
+                        {[
                         {
                             text: "Lex4Sure helped me stop losing blindly. I finally understand how to hedge!",
                             author: "Adekunle M.",
@@ -216,8 +292,6 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                             author: "Sarah E.",
                             image: "/avatars/sarah.jpg",
                         },
-                        ],
-                        [
                         {
                             text: "I turned consistent losses into strategic profits.",
                             author: "Daniel O.",
@@ -228,12 +302,10 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                             author: "Chinedu B.",
                             image: "/avatars/chinedu.jpg",
                         },
-                        ],
-                    ].map((group, i) => (
-                        <div className={`carousel-item ${i === 0 ? 'active' : ''}`} key={i}>
-                        <div className="row justify-content-center gap-4">
-                            {group.map((t, j) => (
-                            <div className="col-md-5" key={j}>
+                        ].map((t, i) => (
+                        <div className={`carousel-item ${i === 0 ? 'active' : ''}`} key={`mobile-${i}`}>
+                            <div className="row justify-content-center">
+                            <div className="col-10">
                                 <div className="testimonial-card bg-dark-subtle p-4 rounded-4 shadow text-center h-100">
                                 <div className="quote-icon mb-3 text-warning fs-1">“</div>
                                 <p className="fst-italic mb-4 text-light">{t.text}</p>
@@ -248,33 +320,22 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                                 </div>
                                 </div>
                             </div>
-                            ))}
+                            </div>
                         </div>
-                        </div>
-                    ))}
+                        ))}
                     </div>
 
-                    <button
-                    className="carousel-control-prev"
-                    type="button"
-                    data-bs-target="#testimonialCarousel"
-                    data-bs-slide="prev"
-                    >
-                    <span className="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span className="visually-hidden">Previous</span>
+                    <button className="carousel-control-prev" type="button" data-bs-target="#testimonialCarouselMobile" data-bs-slide="prev">
+                        <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span className="visually-hidden">Previous</span>
                     </button>
-                    <button
-                    className="carousel-control-next"
-                    type="button"
-                    data-bs-target="#testimonialCarousel"
-                    data-bs-slide="next"
-                    >
-                    <span className="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span className="visually-hidden">Next</span>
+                    <button className="carousel-control-next" type="button" data-bs-target="#testimonialCarouselMobile" data-bs-slide="next">
+                        <span className="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span className="visually-hidden">Next</span>
                     </button>
+                    </div>
                 </div>
-                </section>
-
+            </section>
 
             {/* Watch Video */}
             <div className="text-center mb-5 py-5">
@@ -289,7 +350,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
             <div className="d-flex justify-content-center gap-3 mb-3">
                 <SocialIcons />
             </div>
-            <small className="text-muted">© {new Date().getFullYear()} Lex4Sure • All rights reserved</small>
+            <small className="text-white">© {new Date().getFullYear()} Lex4Sure • All rights reserved</small>
             </footer>
         </div>
 
