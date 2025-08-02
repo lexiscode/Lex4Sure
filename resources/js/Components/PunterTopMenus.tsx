@@ -18,7 +18,7 @@ const PunterTopMenus = () => {
 
             {/* Profile Button */}
             <Link
-                href={route('user-dashboard.index')}
+                href={route('dashboard.redirect')}
                 className="btn btn-outline-info d-flex align-items-center gap-2"
                 title="View/Edit Profile"
             >

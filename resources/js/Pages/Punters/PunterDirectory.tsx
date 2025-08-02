@@ -66,14 +66,14 @@ const PunterDirectory = ({ punters }: PunterDirectoryProps) => {
 
                                         <p className="flex-grow-1 small text-light mb-3">{punter.bio || 'No bio provided.'}</p>
 
-                                        <div className="d-flex justify-content-between mb-3">
+                                        <div className="d-flex flex-wrap justify-content-between mb-3">
                                             <span className="badge bg-warning text-dark d-flex align-items-center gap-1">
                                                 <UserPlus size={14} /> {punter.subscriber_count ?? 0} Subs
                                             </span>
-                                            <span className="badge bg-brand-dark text-white d-flex align-items-center gap-1">
+                                            <span className="badge bg-ash text-white d-flex align-items-center gap-1">
                                                 <Ticket size={14} /> {punter.bets_count ?? 0} Bet(s)
                                             </span>
-                                            <span className="badge bg-purple d-flex align-items-center gap-1">
+                                            <span className="badge bg-green d-flex align-items-center gap-1">
                                                 <PercentCircle size={14} /> {punter.avg_win_rate ?? 'N/A'}% Wins
                                             </span>
                                         </div>

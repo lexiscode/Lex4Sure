@@ -28,6 +28,10 @@ body {
     background-color: var(--brand-dark);
 }
 
+.bg-green {
+    background-color: green;
+}
+
 .bg-purple {
     color: var(--brand-purple);
 }
@@ -35,11 +39,15 @@ body {
 .bg-dark {
     background-color: #111 !important;
 }
+
+.bg-ash {
+    background-color: #2d2a2a !important;
+}
+
 .alert-brand-yellow {
     background-color: var(--brand-yellow);
     color: var(--brand-dark);
 }
-
 
 .bet-calculator .gradient-header {
   background: linear-gradient(90deg, var(--brand-purple), var(--brand-pink));

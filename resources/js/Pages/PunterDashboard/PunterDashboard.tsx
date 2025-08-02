@@ -142,6 +142,16 @@ const PunterDashboard = ({ user, balance, referral_code, referral_count, subscri
                 <h1 className="gradient-header fw-bold mb-4">Welcome, {user.username.split(' ')[0]}!👋</h1>
 
                 <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+                    {/* All Punters Button */}
+                    <a
+                        href={route('punters.index')}
+                        className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                        title="All Punders"
+                    >
+                        👤
+                        <span className="d-none d-md-inline">All Punters</span>
+                    </a>
+
                     {/* Logout Button */}
                     <button
                         onClick={() => post(route('logout'))}

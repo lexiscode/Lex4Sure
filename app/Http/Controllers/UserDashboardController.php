@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Bet;
 use Inertia\Inertia;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Traits\HandlesSubscriptionStatus;
@@ -16,28 +17,50 @@ class UserDashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-        // Subscriber’s Balance (normal user who subscribes to punters)
-        $balance = $user->payments()->sum('amount') - $user->userToPunterSubscriptions()->sum('amount');
 
+        $balance = $user->payments()->sum('amount') - $user->userToPunterSubscriptions()->sum('amount');
         $subscriptionData = $this->getSubscriptionStatusAndExpiry($user);
 
         // Get all punter IDs the user is subscribed to
         $punterIds = $user->userToPunterSubscriptions()->pluck('punter_id');
-        $bets = Bet::with('punter')
-            ->whereIn('punter_id', $punterIds)
-            ->latest()
-            ->take(10)
-            ->get()
-            ->map(function ($bet) {
-                return [
-                    'id' => $bet->id,
-                    'home_team' => $bet->home_team,
-                    'away_team' => $bet->away_team,
-                    'league_title' => $bet->league_title,
-                    'date_time' => $bet->date_time,
-                    'punter_username' => $bet->punter?->username,
-                ];
-            });
+        // Group bets by punter
+        $groupedBets = collect();
+        
+        foreach ($punterIds as $punterId) {
+            $bets = Bet::with('punter')
+                ->where('punter_id', $punterId)
+                ->latest()
+                ->take(5) // Fetch a few bets per punter to give room for interleaving
+                ->get()
+                ->map(function ($bet) {
+                    return [
+                        'id' => $bet->id,
+                        'home_team' => $bet->home_team,
+                        'away_team' => $bet->away_team,
+                        'league_title' => $bet->league_title,
+                        'date_time' => $bet->date_time,
+                        'punter_username' => $bet->punter?->username,
+                    ];
+                });
+
+            $groupedBets->push($bets->values());
+        }
+
+        // Round-robin interleaving
+        $interleavedBets = collect();
+        $maxRounds = $groupedBets->map->count()->max();
+
+        for ($i = 0; $i < $maxRounds; $i++) {
+            foreach ($groupedBets as $bets) {
+                if (isset($bets[$i])) {
+                    $interleavedBets->push($bets[$i]);
+
+                    if ($interleavedBets->count() === 10) {
+                        break 2; // Stop when 10 combined bets are collected
+                    }
+                }
+            }
+        }
 
         return Inertia::render('UserDashboard/UserDashboard', [
             'user' => [
@@ -55,7 +78,7 @@ class UserDashboardController extends Controller
             'referral_count' => $user->referrals()->count(),
             'subscription_status' => $subscriptionData['status'],
             'subscription_expiry' => $subscriptionData['expiry'],
-            'bets' => $bets,
+            'bets' => $interleavedBets,
         ]);
     }
 

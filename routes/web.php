@@ -11,6 +11,7 @@ use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\CashoutDecisionController;
 use App\Http\Controllers\PunterDashboardController;
+use App\Http\Controllers\DashboardRedirectController;
 use App\Http\Controllers\FlexibleDutchModeController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\BetModeSubscriptionController;
@@ -82,6 +83,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/subscribe-to-punter', [UserToPunterSubscriptionController::class, 'store'])->name('subscribe-to-punter');
 
     Route::get('/user-dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
+    Route::get('/dashboard-redirect', [DashboardRedirectController::class, 'redirect'])->name('dashboard.redirect');
 
     Route::post('/user/profile/update', [UserDashboardController::class, 'profileUpdate'])->name('user-profile.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
