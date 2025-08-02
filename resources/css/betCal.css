@@ -28,6 +28,10 @@ body {
     background-color: var(--brand-dark);
 }
 
+.bg-purple {
+    color: var(--brand-purple);
+}
+
 .bg-dark {
     background-color: #111 !important;
 }

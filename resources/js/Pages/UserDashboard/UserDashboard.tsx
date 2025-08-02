@@ -7,27 +7,38 @@ import { Tooltip } from 'bootstrap';
 import CountdownTimer from '@/Components/CountdownTimer';
 import { toast } from 'react-toastify';
 import SocialIcons from '@/Components/SocialIcons';
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import Slider from "react-slick";
 
 interface UserDashboardProps {
-  user: {
-    id: number;
-    username: string;
-    first_name: string;
-    last_name: string;
-    email: string;
-    password: string;
-    account_holder?: string;
-    account_number?: string;
-    bank_name?: string;
-  };
-  balance: number;
-  referral_code: string;
-  referral_count: number;
-  subscription_status: boolean;
-  subscription_expiry?: string;
+    user: {
+        id: number;
+        username: string;
+        first_name: string;
+        last_name: string;
+        email: string;
+        password: string;
+        account_holder?: string;
+        account_number?: string;
+        bank_name?: string;
+    };
+    balance: number;
+    referral_code: string;
+    referral_count: number;
+    subscription_status: boolean;
+    subscription_expiry?: string;
+    bets: {
+        id: number;
+        home_team: string;
+        away_team: string;
+        league_title: string;
+        date_time: string;
+        punter_username: string;
+    }[];
 }
 
-const UserDashboard = ({ user, balance, referral_code, referral_count, subscription_status, subscription_expiry }: UserDashboardProps) => {
+const UserDashboard = ({ user, balance, referral_code, referral_count, subscription_status, subscription_expiry, bets }: UserDashboardProps) => {
     const [showProfileModal, setShowProfileModal] = useState(false);
     const [showTopupModal, setShowTopupModal] = useState(false);
     const [showWithdrawModal, setShowWithdrawModal] = useState(false);
@@ -35,8 +46,6 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
 
     const [showOldPassword, setShowOldPassword] = useState(false);
     const [showNewPassword, setShowNewPassword] = useState(false);
-
-    const [showSubscribeModal, setShowSubscribeModal] = useState(false);
 
     const { data, setData, post, processing, errors } = useForm({
         username: user.username,
@@ -90,18 +99,6 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
         post(route('withdraw.request'), { preserveScroll: true });
     };
 
-    const plans = [
-        { name: 'Daily', key: 'daily', price: 100 },
-        { name: 'Weekly', key: 'weekly', price: 500 },
-        { name: 'Monthly', key: 'monthly', price: 2000 },
-    ];
-    const handleSubscribe = (plan: string, e: React.FormEvent) => {
-        e.preventDefault();
-        router.post(route('subscribe'), { plan }, {
-            preserveScroll: true,
-            onSuccess: () => setShowSubscribeModal(false),
-        });
-    };
 
     const linkRef = useRef<HTMLDivElement>(null);
     const referralLink = `https://lex4ure.com/?ref=${referral_code}`;
@@ -132,6 +129,18 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
         }
     }, [flash]);
 
+    // Slick carousel settings
+    const sliderSettings = {
+        dots: true,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        arrows: true,
+        autoplay: true,
+        autoplaySpeed: 4000,
+    };
+
     return (
         <InnerLayout>
             <Head title="Dashboard" />
@@ -142,6 +151,18 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
                 <h1 className="gradient-header fw-bold mb-4">Welcome, {user.username.split(' ')[0]}!👋</h1>
 
                 <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
+                    {/* All Punters Button */}
+                    <a
+                        href={route('punters.index')}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                        title="All Punders"
+                    >
+                        👤
+                        <span className="d-none d-md-inline">Punters</span>
+                    </a>
+
                     {/* Logout Button */}
                     <button
                         onClick={() => post(route('logout'))}
@@ -175,28 +196,56 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
                         data-bs-toggle="tooltip"
                         title="Click to copy"
                     >
-                        <code className="text-warning">{referralLink}</code>
+                        <code className="text-white">{referralLink}</code>
                     </div>
                 </div>
 
-                <div className="d-flex justify-content-center gap-3">
-                    <div>
-                        {subscription_status ? (
-                            <Link href={route('both-odds-profit.index')} className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
-                                🎯 Enter Bet Modes
-                            </Link>
-                        ) : (
-                            <button className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4" onClick={() => setShowSubscribeModal(true)}>
-                                🎯 Enter Bet Modes
-                            </button>
-                        )}
-                    </div>
-                    <div>
-                        <Link href='#' className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
-                            🔁 Go to Bet Exchange
-                        </Link>
-                    </div>
+                <div className="d-flex mb-5 justify-content-center">
+                    {bets.length > 0 && (
+                        <div className="w-100 px-3 mb-5" style={{ maxWidth: '1000px' }}>
+                        <h5 className="text-success text-center mb-4">
+                            🔥Latest Bets from Your Subscribed Punters🔥
+                        </h5>
+                        <Slider {...sliderSettings}>
+                            {Array.from({ length: Math.ceil(bets.length / 2) }, (_, i) => {
+                            const pair = bets.slice(i * 2, i * 2 + 2);
+                            return (
+                                <div key={i}>
+                                <div className="d-flex gap-4 justify-content-center">
+                                    {pair.map((bet) => (
+                                    <div
+                                        key={bet.id}
+                                        className="flex-fill p-3 rounded-4 shadow-sm"
+                                        style={{
+                                        background: 'linear-gradient(145deg, #1e1e2f, #2c2c3e)',
+                                        border: '1px solid #805ad5',
+                                        color: '#fff',
+                                        minWidth: 0,
+                                        }}
+                                    >
+                                        <div className="d-flex justify-content-between align-items-center mb-2">
+                                        <span className="badge bg-purple text-white">{bet.league_title}</span>
+                                        <small>🕒 {new Date(bet.date_time).toLocaleString()}</small>
+                                        </div>
+
+                                        <div className="fs-6">
+                                        <strong>{bet.home_team}</strong> vs <strong>{bet.away_team}</strong>
+                                        </div>
+
+                                        <div className="mt-2">
+                                        <small className="text-warning">Posted by: <strong>{bet.punter_username}</strong></small>
+                                        </div>
+                                    </div>
+                                    ))}
+                                </div>
+                                </div>
+                            );
+                            })}
+                        </Slider>
+                        </div>
+                    )}
                 </div>
+
 
                 {/* Social Media Icons */}
                 <div className="d-flex gap-3 justify-content-center mt-5">
@@ -366,31 +415,6 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
                                 <button type="button" className="btn btn-secondary" onClick={() => setShowTopupModal(false)}>Close</button>
                             </div>
                         </form>
-                    </div>
-                    </div>
-                </div>
-            )}
-
-            {showSubscribeModal && (
-                <div className="modal show d-block">
-                    <div className="modal-dialog">
-                    <div className="modal-content">
-                        <div className="modal-header">
-                        <h5 className="modal-title">Choose Subscription Plan</h5>
-                        <button type="button" className="btn-close" onClick={() => setShowSubscribeModal(false)}></button>
-                        </div>
-                        <div className="modal-body">
-                            <p className="text-center text-danger small mt-1">Sorry! You don't have an active subscription!</p>
-                            {plans.map(plan => (
-                                <div key={plan.key} className="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
-                                <div>
-                                    <strong>{plan.name} Plan</strong>
-                                    <div>₦{plan.price.toLocaleString()}</div>
-                                </div>
-                                <button className="btn btn-brand" onClick={(e) => handleSubscribe(plan.key, e)}>Subscribe Now</button>
-                                </div>
-                            ))}
-                        </div>
                     </div>
                     </div>
                 </div>
