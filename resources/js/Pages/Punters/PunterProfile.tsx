@@ -4,7 +4,6 @@ import { Punter } from '@/types';
 import '../../../css/betCal.css';
 import InnerLayout from '@/Layouts/InnerLayout';
 import { toast } from 'react-toastify';
-import CountdownTimer from '@/Components/CountdownTimer';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';

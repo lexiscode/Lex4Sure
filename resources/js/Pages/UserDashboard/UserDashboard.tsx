@@ -154,13 +154,11 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
                     {/* All Punters Button */}
                     <a
                         href={route('punters.index')}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
                         title="All Punders"
                     >
                         👤
-                        <span className="d-none d-md-inline">Punters</span>
+                        <span className="d-none d-md-inline">All Punters</span>
                     </a>
 
                     {/* Logout Button */}

@@ -21,7 +21,7 @@ class PunterController extends Controller
                 'bets'
             ])
             ->with('punterProfile')
-            ->paginate(30)
+            ->paginate(16)
             ->through(function ($punter) {
                 return [
                     'id' => $punter->id,
@@ -81,7 +81,7 @@ class PunterController extends Controller
                 ];
             });
 
-        $subscriptionData = $this->getSubscriptionStatusAndExpiry(Auth::user());
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(Auth::user(), $punter->id);
 
         return Inertia::render('Punters/PunterProfile', [
             'punter' => [

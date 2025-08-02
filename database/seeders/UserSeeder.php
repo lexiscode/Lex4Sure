@@ -51,5 +51,21 @@ class UserSeeder extends Seeder
             'bio' => 'Professional football analyst!'
         ]);
 
+        // Seed 39 more punters to make a total of 40
+        for ($i = 2; $i <= 40; $i++) {
+            $punter = User::create([
+                'username' => 'punter' . $i,
+                'first_name' => 'Punter' . $i,
+                'last_name' => 'Test',
+                'role' => 'punter',
+                'email' => 'punter' . $i . '@gmail.com',
+                'password' => Hash::make('Unlockme123'),
+            ]);
+            $punter->punterProfile()->create([
+                'avatar_url' => 'avatars/default.png',
+                'bio' => 'Professional football analyst!'
+            ]);
+        }
+
     }
 }
