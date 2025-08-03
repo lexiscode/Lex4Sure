@@ -323,6 +323,74 @@ body {
   font-size: 3rem;
   line-height: 1;
 }
+
 .brand-highlight {
-  color: #ffcc00;
+  color: #ffc107;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  transition: 0.3s ease-in-out;
+}
+
+.shadow-sm {
+  box-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.05) !important;
+}
+
+
+.punter-banner-section {
+  background: linear-gradient(135deg, #1f1f1f, #0d0d0d);
+  border-radius: 2rem;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.15);
+  background-image: url('https://t4.ftcdn.net/jpg/11/40/63/81/360_F_1140638174_2w9p5R4bozaL0DBfuqgAPxjF4OZgpjC9.jpg'); /* optional abstract background */
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.punter-banner-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* dark overlay */
+  z-index: 1;
+}
+
+.punter-banner-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+
+.play-button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ffc107;
+  color: #000;
+  border: none;
+  font-size: 1.5rem;
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.5);
+  transition: all 0.3s ease;
+}
+
+.play-button:hover {
+  background: #ffca2c;
+  color: #000;
+  transform: scale(1.1);
+}
+
+.dice-icon {
+  font-size: 0.5em;
+  margin-left: -1.2rem;
+  vertical-align: top;
+  transition: transform 0.3s ease;
+}
+
+.dice-icon:hover {
+  transform: rotate(20deg) scale(1.2); /* Optional hover effect */
 }

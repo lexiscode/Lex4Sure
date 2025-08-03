@@ -8,6 +8,8 @@ use Inertia\Inertia;
 use Inertia\Response;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Cache;
+use Carbon\Carbon;
+
 
 class HomeController extends Controller
 {
@@ -37,11 +39,73 @@ class HomeController extends Controller
                     'punter_avatar' => $bet->punter->punterProfile->avatar_url ?? asset('default-avatar.png'),
                 ];
             });
+
+        $startOfWeek = Carbon::now()->startOfWeek();
+        $endOfWeek = Carbon::now()->endOfWeek();
+        $topPunters = User::whereHas('bets', function ($query) use ($startOfWeek, $endOfWeek) {
+                $query->whereBetween('created_at', [$startOfWeek, $endOfWeek]);
+            })
+            ->with(['bets' => function ($query) use ($startOfWeek, $endOfWeek) {
+                        $query->whereBetween('created_at', [$startOfWeek, $endOfWeek]);
+                    },
+                    'punterProfile', 'subscribers' => function ($query) {
+                        $query->where('is_active', true);
+                    },
+            ])
+            ->get()
+            ->map(function ($user) {
+                $totalBets = $user->bets->count();
+                $wonBets = $user->bets->where('result', 'win')->count();
+                $weeklyWinRate = $totalBets > 0 ? round(($wonBets / $totalBets) * 100, 2) : 0;
+
+                // Define a "score" formula (e.g. give more reward to active punters)
+                $score = 0;
+                if ($totalBets >= 14) {
+                    // Active punter – use normal win rate
+                    $score = $weeklyWinRate;
+                } else {
+                    // Inactive punter – penalize slightly
+                    $score = $weeklyWinRate * ($totalBets / 14);
+                }
+
+                return [
+                    'id' => $user->id,
+                    'username' => $user->username,
+                    'avatar_url' => $user->punterProfile->avatar_url,
+                    'subscribers_count' => $user->subscribers->count(),
+                    'weekly_win_rate' =>  $weeklyWinRate,
+                    'total_bets' => $totalBets,
+                    'score' => round($score, 2),
+                ];
+            });
+            // 🔽 Ranking + Tie Label Logic goes here
+            $rankedPunters = $topPunters->sortByDesc('score')->take(10)->values();
+
+            $currentRank = 1;
+            $previousScore = null;
+            $rankedWithTieLabel = [];
+
+            foreach ($rankedPunters as $index => $punter) {
+                $isTie = false;
+
+                if ($previousScore !== null && $punter['score'] === $previousScore) {
+                    $isTie = true;
+                } else {
+                    $currentRank = $index + 1;
+                }
+                $rankedWithTieLabel[] = array_merge($punter, [
+                    'rank' => $currentRank,
+                    'is_tie' => $isTie,
+                ]);
+                $previousScore = $punter['score'];
+            }
+
         return Inertia::render('Home/Home', [
             'status' => session('status'),
             'registeredUsersCount' => $registeredUsersCount,
             'onlineUsersCount' => $onlineUsersCount,
             'winningBets' => $winningBets,
+            'topPunters' => $rankedWithTieLabel,
         ]);
     }
 }

@@ -101,10 +101,7 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
         return $this->hasMany(Payment::class);
     }
 
-    public function punterProfile()
-    {
-        return $this->hasOne(PunterProfile::class);
-    }
+
 
     public function sendPasswordResetNotification($token)
     {
@@ -124,6 +121,11 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     public function isRegularUser()
     {
         return $this->role === 'user';
+    }
+
+    public function punterProfile()
+    {
+        return $this->hasOne(PunterProfile::class);
     }
 
     // As subscriber, you can subscribe to multiple punters
