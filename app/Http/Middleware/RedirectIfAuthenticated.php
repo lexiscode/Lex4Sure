@@ -21,7 +21,11 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                return redirect(RouteServiceProvider::HOME);
+                $user = Auth::user();
+                if ($user->role === 'punter') {
+                    return to_route('punter-dashboard.index');
+                }
+                return to_route('user-dashboard.index');
             }
         }
 

@@ -3,10 +3,18 @@ import { Head, Link, useForm, router, usePage } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import '../../../css/betCal.css';
 import { LogOut } from 'lucide-react';
-import { Tooltip } from 'bootstrap';
+import { Tooltip as AliasTooltip } from 'bootstrap';
 import CountdownTimer from '@/Components/CountdownTimer';
 import { toast } from 'react-toastify';
 import SocialIcons from '@/Components/SocialIcons';
+import { Bet } from '@/types';
+import { formatCurrency } from '@/Helpers/currency';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+
+interface ChartPoint {
+  date: string;
+  value: number;
+}
 
 interface PunterDashboardProps {
   user: {
@@ -25,9 +33,20 @@ interface PunterDashboardProps {
   referral_count: number;
   subscription_status: boolean;
   subscription_expiry?: string;
+  total_subscribers: number;
+  total_weekly_gross_profit: number;
+  total_weekly_profit: number;
+  total_weekly_revenue: number;
+  total_monthly_gross_profit: number;
+  total_monthly_profit: number;
+  total_monthly_revenue: number;
+  total_bets: number;
+  bets: Bet[];
+  win_rate_history: ChartPoint[];
+  subscription_trends: ChartPoint[];
 }
 
-const PunterDashboard = ({ user, balance, referral_code, referral_count, subscription_status, subscription_expiry }: PunterDashboardProps) => {
+const PunterDashboard = ({ user, bets, balance, referral_code, referral_count, subscription_status, subscription_expiry, total_subscribers, total_weekly_gross_profit, total_weekly_profit, total_weekly_revenue, total_bets, total_monthly_gross_profit, total_monthly_profit, total_monthly_revenue, win_rate_history, subscription_trends }: PunterDashboardProps) => {
     const [showProfileModal, setShowProfileModal] = useState(false);
     const [showTopupModal, setShowTopupModal] = useState(false);
     const [showWithdrawModal, setShowWithdrawModal] = useState(false);
@@ -107,7 +126,7 @@ const PunterDashboard = ({ user, balance, referral_code, referral_count, subscri
     const referralLink = `https://lex4ure.com/?ref=${referral_code}`;
     const showTooltip = (ref: React.RefObject<HTMLDivElement>, message: string) => {
         if (!ref.current) return;
-        const tooltip = new Tooltip(ref.current, {
+        const tooltip = new AliasTooltip(ref.current, {
         title: message,
         placement: 'top',
         trigger: 'manual',
@@ -132,6 +151,24 @@ const PunterDashboard = ({ user, balance, referral_code, referral_count, subscri
         }
     }, [flash]);
 
+    // rechart
+    const ChartSection = ({ data, title, color }) => (
+        <div className="col-md-6">
+            <div className="bg-dark rounded-4 p-4">
+            <h5 className="text-center mb-3">{title}</h5>
+            <ResponsiveContainer width="100%" height={250}>
+                <LineChart data={data}>
+                <CartesianGrid stroke="#444" />
+                <XAxis dataKey="date" stroke="#ccc" />
+                <YAxis stroke="#ccc" />
+                <Tooltip />
+                <Line type="monotone" dataKey="value" stroke={color} strokeWidth={2} />
+                </LineChart>
+            </ResponsiveContainer>
+            </div>
+        </div>
+    );
+
     return (
         <InnerLayout>
             <Head title="Dashboard" />
@@ -142,15 +179,16 @@ const PunterDashboard = ({ user, balance, referral_code, referral_count, subscri
                 <h1 className="gradient-header fw-bold mb-4">Welcome, {user.username.split(' ')[0]}!👋</h1>
 
                 <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
-                    {/* All Punters Button */}
-                    <a
-                        href={route('punters.index')}
-                        className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
-                        title="All Punders"
-                    >
-                        👤
-                        <span className="d-none d-md-inline">All Punters</span>
-                    </a>
+                    {/* Bet Mode Button */}
+                    {subscription_status ? (
+                        <Link href={route('both-odds-profit.index')} className="btn btn-outline-info d-flex align-items-center gap-2 px-3 py-2">
+                            🎯 Enter Bet Modes
+                        </Link>
+                    ) : (
+                        <button className="btn btn-outline-info d-flex align-items-center gap-2 px-3 py-2" onClick={() => setShowSubscribeModal(true)}>
+                            🎯 Enter Bet Modes
+                        </button>
+                    )}
 
                     {/* Logout Button */}
                     <button
@@ -189,24 +227,128 @@ const PunterDashboard = ({ user, balance, referral_code, referral_count, subscri
                     </div>
                 </div>
 
-                <div className="d-flex justify-content-center gap-3">
-                    <div>
-                        {subscription_status ? (
-                            <Link href={route('both-odds-profit.index')} className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
-                                🎯 Enter Bet Modes
-                            </Link>
-                        ) : (
-                            <button className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4" onClick={() => setShowSubscribeModal(true)}>
-                                🎯 Enter Bet Modes
-                            </button>
-                        )}
+                {/* Analytics Overview */}
+                <section className="container mb-5">
+                    <h2 className="text-center gradient-header mb-4">📊 Analytics Overview</h2>
+                    <div className="row g-4">
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-ash rounded-4 p-4 text-center">
+                            <h5 className="text-white">Current Subscribers</h5>
+                            <div className="fs-3 fw-bold text-warning">{total_subscribers}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Week's Revenue</h5>
+                            <div className="fs-3 fw-bold text-info">₦{total_weekly_revenue.toLocaleString()}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Week's Profit</h5>
+                            <div className="fs-3 fw-bold text-success">₦{total_weekly_profit.toLocaleString()}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Week's Gross Profit</h5>
+                            <div className="fs-3 fw-bold text-success">₦{total_weekly_gross_profit.toLocaleString()}</div>
+                        </div>
+                        </div>
                     </div>
-                    <div>
-                        <Link href='#' className="btn btn-brand w-90 py-4 px-3 rounded-4 fs-4">
-                            🔁 Go to Bet Exchange
+                    <div className="row g-4 py-2">
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-ash rounded-4 p-4 text-center">
+                            <h5 className="text-white">Total Bets</h5>
+                            <div className="fs-3 fw-bold text-warning">{total_bets}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Month's Revenue</h5>
+                            <div className="fs-3 fw-bold text-info">₦{total_monthly_revenue.toLocaleString()}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Month's Profit</h5>
+                            <div className="fs-3 fw-bold text-success">₦{total_monthly_profit.toLocaleString()}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Month's Gross Profit</h5>
+                            <div className="fs-3 fw-bold text-success">₦{total_monthly_gross_profit.toLocaleString()}</div>
+                        </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Win Rate & Subscription Historical Charts */}
+                <section className="container mb-5">
+                    <h2 className="text-center gradient-header mb-4">📉 Historical Trends</h2>
+                    <div className="row g-4">
+                        <ChartSection title="Win Rates Over 30 Days" data={win_rate_history} color="#28a745" />
+                        <ChartSection title="Subscription Trend Over 30 Days" data={subscription_trends} color="#ffc107" />
+                    </div>
+                </section>
+
+                {/* Your Bets This Week */}
+                <section className="container mb-5">
+                    <h2 className="text-center gradient-header mb-4">📝 Your Recent Bets</h2>
+
+                    <div id="betsCarousel" className="carousel slide" data-bs-ride="carousel">
+                        <div className="carousel-inner">
+
+                            {Array.from({ length: Math.ceil(bets.length / 3) }, (_, i) => (
+                                <div key={i} className={`carousel-item ${i === 0 ? 'active' : ''}`}>
+                                    <div className="row g-3 justify-content-center">
+                                        {bets.slice(i * 3, i * 3 + 3).map((bet) => (
+                                            <div key={bet.id} className="col-sm-6 col-md-3">
+                                                <div className="card bg-dark text-light p-3 rounded-4 h-100">
+                                                    <h5 className="text-uppercase fw-bold text-warning py-3">
+                                                        {bet.home_team} vs {bet.away_team}
+                                                    </h5>
+                                                    <p className="text-uppercase fw-bold text-info py-2">
+                                                        {bet.league_title}
+                                                    </p>
+                                                    {bet.bet_stakes.map((stake: any) => (
+                                                        <p key={stake.id}>
+                                                            <span className="small text-white">
+                                                                {stake.bet_type}: ₦{formatCurrency(stake.stake)} @ {stake.odd}
+                                                            </span>
+                                                        </p>
+                                                    ))}
+                                                    <p className="text-white small">🕓 {bet.date_time}</p>
+                                                    <p className={`small ${bet.result === 'win' ? 'text-success fw-bold text-uppercase' : 'text-danger fw-bold text-uppercase'}`}>
+                                                        {bet.result}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+
+                        </div>
+
+                        {/* Carousel controls */}
+                        <button className="carousel-control-prev" type="button" data-bs-target="#betsCarousel" data-bs-slide="prev">
+                            <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span className="visually-hidden">Previous</span>
+                        </button>
+                        <button className="carousel-control-next" type="button" data-bs-target="#betsCarousel" data-bs-slide="next">
+                            <span className="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span className="visually-hidden">Next</span>
+                        </button>
+                    </div>
+
+                    <div className="text-center mt-3">
+                        <Link href={route('home')} className="btn btn-outline-warning rounded-pill px-4">
+                            View All Bets
                         </Link>
                     </div>
-                </div>
+                </section>
 
                 {/* Social Media Icons */}
                 <div className="d-flex gap-3 justify-content-center mt-5">
@@ -381,13 +523,14 @@ const PunterDashboard = ({ user, balance, referral_code, referral_count, subscri
                 </div>
             )}
 
+            {/* Bet Mode Subscription Modal */}
             {showSubscribeModal && (
                 <div className="modal show d-block">
                     <div className="modal-dialog">
                     <div className="modal-content">
                         <div className="modal-header">
                         <h5 className="modal-title">Choose Subscription Plan</h5>
-                        <button type="button" className="btn-close" onClick={() => setShowSubscribeModal(false)}></button>
+                        <button type="button" className="btn-close btn-close-white" onClick={() => setShowSubscribeModal(false)}></button>
                         </div>
                         <div className="modal-body">
                             <p className="text-center text-danger small mt-1">Sorry! You don't have an active subscription!</p>

@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Throwable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 
@@ -32,9 +33,11 @@ class Handler extends ExceptionHandler
     public function render($request, Throwable $exception)
     {
         if ($exception instanceof AuthorizationException) {
-            return response()->json([
-                'status' => 'You are not authorized to access this feature.'
-            ], 403);
+                $user = Auth::user();
+            if ($user->role === 'punter') {
+                return to_route('punter-dashboard.index');
+            }
+            return to_route('user-dashboard.index');
         }
 
         return parent::render($request, $exception);

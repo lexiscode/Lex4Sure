@@ -26,6 +26,71 @@ class PunterDashboardController extends Controller
 
         $subscriptionData = $this->getSubscriptionStatusAndExpiry($user);
 
+        $weeklyBets = $user->bets->where('created_at', '>=', now()->subDays(7));
+        $monthlyBets = $user->bets->where('created_at', '>=', now()->subMonth());
+        $weeklyRevenue = $weeklyBets->sum('gross_profit') - $weeklyBets->sum('profit');
+        $monthlyRevenue = $monthlyBets->sum('gross_profit') - $monthlyBets->sum('profit');
+
+        $bets = $user->bets()->where('created_at', '>=', now()->subDays(7))
+            ->latest()
+            ->with('betStakes')
+            ->get()
+            ->map(function ($bet) {
+                $stakes = $bet->betStakes;
+                $totalStake = $stakes->sum('stake');
+
+                return [
+                    'id' => $bet->id,
+                    'home_team' => $bet->home_team,
+                    'away_team' => $bet->away_team,
+                    'league_title' => $bet->league_title,
+                    'date_time' => $bet->date_time,
+                    'result' => $bet->result,
+                    'total_stake' => $totalStake,
+                    'gross_profit' => $bet->gross_profit,
+                    'bet_stakes' => $stakes->map(function ($stake) {
+                        return [
+                            'id' => $stake->id,
+                            'bet_type' => $stake->bet_type,
+                            'stake' => $stake->stake,
+                            'odd' => $stake->odd,
+                        ];
+                    }),
+                ];
+            });
+
+        // Computing win rates history b/w last 30 days
+        $winRateHistory = collect([]);
+        $startDate = now()->subDays(30);
+        $endDate = now();
+        for ($date = $startDate; $date->lte($endDate); $date->addDay()) {
+            $dailyBets = $user->bets()->whereDate('created_at', $date->toDateString());
+            $total = $dailyBets->count();
+            $wins = $dailyBets->where('result', 'win')->count();
+
+            $rate = $total > 0 ? round(($wins / $total) * 100, 2) : 0;
+
+            $winRateHistory->push([
+                'date' => $date->format('Y-m-d'),
+                'value' => $rate,
+            ]);
+        }
+
+        // Computing subscription history b/w last 30 days
+        $subscriptionTrends = collect([]);
+        $startDate = now()->subDays(30);
+        $endDate = now();
+        for ($date = $startDate; $date->lte($endDate); $date->addDay()) {
+            $dailySubscriptions = $user->subscribers()
+                ->whereDate('created_at', $date->toDateString())
+                ->count();
+
+            $subscriptionTrends->push([
+                'date' => $date->format('Y-m-d'),
+                'value' => $dailySubscriptions,
+            ]);
+        }
+
         return Inertia::render('PunterDashboard/PunterDashboard', [
             'user' => [
                 'id' => $user->id,
@@ -36,14 +101,25 @@ class PunterDashboardController extends Controller
                 'account_holder' => $user->account_holder ?? '',
                 'account_number' => $user->account_number ?? '',
                 'bank_name' => $user->bank_name ?? '',
+
             ],
             'balance' => $balance ?? 0,
             'referral_code' => $user->referral_code ?? '',
             'referral_count' => $user->referrals()->count(),
             'subscription_status' => $subscriptionData['status'],
             'subscription_expiry' => $subscriptionData['expiry'],
+            'total_bets' => $user->bets->count(),
+            'total_subscribers' => $user->subscribers->count(),
+            'total_weekly_gross_profit' => $weeklyBets->sum('gross_profit'),
+            'total_weekly_profit' => $weeklyBets->sum('profit'),
+            'total_weekly_revenue' => $weeklyRevenue,
+            'total_monthly_gross_profit' => $monthlyBets->sum('gross_profit'),
+            'total_monthly_profit' => $monthlyBets->sum('profit'),
+            'total_monthly_revenue' => $monthlyRevenue,
+            'bets' => $bets,
+            'win_rate_history' => $winRateHistory,
+            'subscription_trends' => $subscriptionTrends,
         ]);
-
     }
 
     public function profileUpdate(PunterProfileUpdateRequest $request)

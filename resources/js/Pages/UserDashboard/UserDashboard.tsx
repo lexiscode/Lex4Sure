@@ -7,6 +7,8 @@ import { Tooltip } from 'bootstrap';
 import CountdownTimer from '@/Components/CountdownTimer';
 import { toast } from 'react-toastify';
 import SocialIcons from '@/Components/SocialIcons';
+import { Bet } from '@/types';
+import { formatCurrency } from '@/Helpers/currency';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Slider from "react-slick";
@@ -28,14 +30,7 @@ interface UserDashboardProps {
     referral_count: number;
     subscription_status: boolean;
     subscription_expiry?: string;
-    bets: {
-        id: number;
-        home_team: string;
-        away_team: string;
-        league_title: string;
-        date_time: string;
-        punter_username: string;
-    }[];
+    bets: Bet[];
 }
 
 const UserDashboard = ({ user, balance, referral_code, referral_count, subscription_status, subscription_expiry, bets }: UserDashboardProps) => {
@@ -199,48 +194,69 @@ const UserDashboard = ({ user, balance, referral_code, referral_count, subscript
                 </div>
 
                 <div className="d-flex mb-5 justify-content-center">
+                    {/* Latest Bets from Your Subscribed Punters */}
                     {bets.length > 0 && (
-                        <div className="w-100 px-3 mb-5" style={{ maxWidth: '1000px' }}>
-                        <h5 className="text-success text-center mb-4">
-                            🔥Latest Bets from Your Subscribed Punters🔥
-                        </h5>
-                        <Slider {...sliderSettings}>
-                            {Array.from({ length: Math.ceil(bets.length / 2) }, (_, i) => {
-                            const pair = bets.slice(i * 2, i * 2 + 2);
-                            return (
-                                <div key={i}>
-                                <div className="d-flex gap-4 justify-content-center">
-                                    {pair.map((bet) => (
-                                    <div
-                                        key={bet.id}
-                                        className="flex-fill p-3 rounded-4 shadow-sm"
-                                        style={{
-                                        background: 'linear-gradient(145deg, #1e1e2f, #2c2c3e)',
-                                        border: '1px solid #805ad5',
-                                        color: '#fff',
-                                        minWidth: 0,
-                                        }}
-                                    >
-                                        <div className="d-flex justify-content-between align-items-center mb-2">
-                                        <span className="badge bg-purple text-white">{bet.league_title}</span>
-                                        <small>🕒 {new Date(bet.date_time).toLocaleString()}</small>
-                                        </div>
+                        <section className="container mb-5">
+                            <h5 className="text-center text-uppercase gradient-header mb-4">
+                                🔥Latest Bets from Your Subscribed Punters🔥
+                            </h5>
 
-                                        <div className="fs-6">
-                                        <strong>{bet.home_team}</strong> vs <strong>{bet.away_team}</strong>
-                                        </div>
+                            <div id="subscribedBetsCarousel" className="carousel slide" data-bs-ride="carousel">
+                                <div className="carousel-inner">
 
-                                        <div className="mt-2">
-                                        <small className="text-warning">Posted by: <strong>{bet.punter_username}</strong></small>
+                                    {Array.from({ length: Math.ceil(bets.length / 2) }, (_, i) => (
+                                        <div key={i} className={`carousel-item ${i === 0 ? 'active' : ''}`}>
+                                            <div className="row g-4 justify-content-center">
+                                                {bets.slice(i * 2, i * 2 + 2).map((bet) => (
+                                                    <div key={bet.id} className="col-md-6">
+                                                        <div
+                                                            className="p-3 rounded-4 shadow-sm h-100"
+                                                            style={{
+                                                                background: 'linear-gradient(145deg, #1e1e2f, #2c2c3e)',
+                                                                border: '1px solid #805ad5',
+                                                                color: '#fff',
+                                                            }}
+                                                        >
+                                                            <div className="d-flex justify-content-between align-items-center mb-2">
+                                                                <span className="badge bg-purple text-white">{bet.league_title}</span>
+                                                                <small>🕒 {new Date(bet.date_time).toLocaleString()}</small>
+                                                            </div>
+
+                                                            <div className="fs-6 mb-2">
+                                                                <strong>{bet.home_team}</strong> vs <strong>{bet.away_team}</strong>
+                                                            </div>
+
+                                                            {bet.bet_stakes.map((stake: any) => (
+                                                                <p key={stake.id}>
+                                                                    <span className="small text-white">
+                                                                        {stake.bet_type}: ₦{formatCurrency(stake.stake)} @ {stake.odd}
+                                                                    </span>
+                                                                </p>
+                                                            ))}
+
+                                                            <div>
+                                                                <small className="text-warning">Posted by: <strong>{bet.punter_username}</strong></small>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
                                         </div>
-                                    </div>
                                     ))}
+
                                 </div>
-                                </div>
-                            );
-                            })}
-                        </Slider>
-                        </div>
+
+                                {/* Carousel controls */}
+                                <button className="carousel-control-prev" type="button" data-bs-target="#subscribedBetsCarousel" data-bs-slide="prev">
+                                    <span className="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span className="visually-hidden">Previous</span>
+                                </button>
+                                <button className="carousel-control-next" type="button" data-bs-target="#subscribedBetsCarousel" data-bs-slide="next">
+                                    <span className="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span className="visually-hidden">Next</span>
+                                </button>
+                            </div>
+                        </section>
                     )}
                 </div>
 

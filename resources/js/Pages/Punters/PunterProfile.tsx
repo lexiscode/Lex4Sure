@@ -10,6 +10,13 @@ import 'slick-carousel/slick/slick-theme.css';
 import { formatCurrency } from '@/Helpers/currency';
 import SocialIcons from '@/Components/SocialIcons';
 import PunterTopMenus from '@/Components/PunterTopMenus';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+
+
+interface ChartPoint {
+  date: string;
+  value: number;
+}
 
 interface PunterProfileProps {
     punter?: Punter;
@@ -23,9 +30,20 @@ interface PunterProfileProps {
     };
     subscription_status: boolean;
     subscription_expiry?: string;
+    total_subscribers: number;
+
+    total_weekly_gross_profit: number;
+    total_weekly_profit: number;
+    total_weekly_revenue: number;
+    total_monthly_gross_profit: number;
+    total_monthly_profit: number;
+    total_monthly_revenue: number;
+    total_bets: number;
+    win_rate_history: ChartPoint[];
+    subscription_trends: ChartPoint[];
 }
 
-const PunterProfile = ({ punter, subscription, auth, subscription_status, subscription_expiry }: PunterProfileProps) => {
+const PunterProfile = ({ punter, subscription, auth, subscription_status, subscription_expiry, total_subscribers, total_weekly_gross_profit, total_weekly_profit, total_weekly_revenue, total_bets, total_monthly_gross_profit, total_monthly_profit, total_monthly_revenue, win_rate_history, subscription_trends }: PunterProfileProps) => {
     const [showSubscribeModal, setShowSubscribeModal] = useState(false);
 
     const plans = [
@@ -66,6 +84,24 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
         arrows: true,
     };
 
+    // rechart
+    const ChartSection = ({ data, title, color }) => (
+        <div className="col-md-6">
+            <div className="bg-dark rounded-4 p-4">
+            <h5 className="text-center mb-3">{title}</h5>
+            <ResponsiveContainer width="100%" height={250}>
+                <LineChart data={data}>
+                <CartesianGrid stroke="#444" />
+                <XAxis dataKey="date" stroke="#ccc" />
+                <YAxis stroke="#ccc" />
+                <Tooltip />
+                <Line type="monotone" dataKey="value" stroke={color} strokeWidth={2} />
+                </LineChart>
+            </ResponsiveContainer>
+            </div>
+        </div>
+    );
+
     return (
         <InnerLayout>
             <Head title={`${punter?.username}'s Profile`} />
@@ -88,9 +124,10 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
             </div>
 
             <div className="container py-5">
+
                 <div className="text-center mb-5">
                     <h1 className="display-5 fw-bold text-white">
-                        <span className="brand-highlight">Lex4ure</span> Odds
+                        <span className="brand-highlight">Lex4ure</span> Marketplace
                     </h1>
                     <p className="text-white fs-5 mt-3">Explore Top-Ranked Punters & Strategic Bet Experts</p>
                 </div>
@@ -193,6 +230,73 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
                         </div>
                     </div>
                 </div>
+
+                {/* Analytics Overview */}
+                <section className="container mb-5 py-5">
+                    <h2 className="text-center gradient-header mb-4">📊 Analytics Overview</h2>
+                    <div className="row g-4">
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-ash rounded-4 p-4 text-center">
+                            <h5 className="text-white">Current Subscribers</h5>
+                            <div className="fs-3 fw-bold text-warning">{total_subscribers}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Week's Revenue</h5>
+                            <div className="fs-3 fw-bold text-info">₦{total_weekly_revenue.toLocaleString()}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Week's Profit</h5>
+                            <div className="fs-3 fw-bold text-success">₦{total_weekly_profit.toLocaleString()}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Week's Gross Profit</h5>
+                            <div className="fs-3 fw-bold text-success">₦{total_weekly_gross_profit.toLocaleString()}</div>
+                        </div>
+                        </div>
+                    </div>
+                    <div className="row g-4 py-2">
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-ash rounded-4 p-4 text-center">
+                            <h5 className="text-white">Total Bets</h5>
+                            <div className="fs-3 fw-bold text-warning">{total_bets}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Month's Revenue</h5>
+                            <div className="fs-3 fw-bold text-info">₦{total_monthly_revenue.toLocaleString()}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Month's Profit</h5>
+                            <div className="fs-3 fw-bold text-success">₦{total_monthly_profit.toLocaleString()}</div>
+                        </div>
+                        </div>
+                        <div className="col-md-3">
+                        <div className="analytics-card bg-dark rounded-4 p-4 text-center">
+                            <h5 className="text-white">This Month's Gross Profit</h5>
+                            <div className="fs-3 fw-bold text-success">₦{total_monthly_gross_profit.toLocaleString()}</div>
+                        </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Win Rate & Subscription Historical Charts */}
+                <section className="container mb-5">
+                    <h2 className="text-center gradient-header mb-4">📉 Historical Trends</h2>
+                    <div className="row g-4">
+                        <ChartSection title="Win Rates Over 30 Days" data={win_rate_history} color="#28a745" />
+                        <ChartSection title="Subscription Trend Over 30 Days" data={subscription_trends} color="#ffc107" />
+                    </div>
+                </section>
+
             </div>
 
             {/* Social Media Icons */}

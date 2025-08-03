@@ -18,21 +18,23 @@ class UserDashboardController extends Controller
     {
         $user = Auth::user();
 
-        $balance = $user->payments()->sum('amount') - $user->userToPunterSubscriptions()->sum('amount');
+        $balance = $user->payments->sum('amount') - $user->userToPunterSubscriptions->sum('amount');
         $subscriptionData = $this->getSubscriptionStatusAndExpiry($user);
 
         // Get all punter IDs the user is subscribed to
         $punterIds = $user->userToPunterSubscriptions()->pluck('punter_id');
         // Group bets by punter
         $groupedBets = collect();
-        
+
         foreach ($punterIds as $punterId) {
             $bets = Bet::with('punter')
                 ->where('punter_id', $punterId)
                 ->latest()
+                ->with('betStakes')
                 ->take(5) // Fetch a few bets per punter to give room for interleaving
                 ->get()
                 ->map(function ($bet) {
+                    $stakes = $bet->betStakes;
                     return [
                         'id' => $bet->id,
                         'home_team' => $bet->home_team,
@@ -40,6 +42,14 @@ class UserDashboardController extends Controller
                         'league_title' => $bet->league_title,
                         'date_time' => $bet->date_time,
                         'punter_username' => $bet->punter?->username,
+                        'bet_stakes' => $stakes->map(function ($stake) {
+                            return [
+                                'id' => $stake->id,
+                                'bet_type' => $stake->bet_type,
+                                'stake' => $stake->stake,
+                                'odd' => $stake->odd,
+                            ];
+                        }),
                     ];
                 });
 

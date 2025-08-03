@@ -545,7 +545,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                         <div className="col-md-4 mb-4">
                             <h5 className="brand-highlight mb-2">Lex4ure</h5>
                             <p className="text-secondary small small">
-                            The #1 social betting platform that helps you follow expert punters, subscribe to winning strategies, and bet smarter with logic.
+                            The #1 betting strategy marketplace and a social prediction platform that helps you follow expert punters, subscribe to winning strategies, and bet smarter with logic.
                             </p>
                             <div className="d-flex justify-content-center justify-content-md-start gap-3">
                             <SocialIcons />

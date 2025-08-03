@@ -53,6 +53,7 @@ export interface BetStake {
 export interface Bet {
     id: number;
     punter_id?: number;
+    punter_username: string;
     home_team: string;
     away_team: string;
     league_title: string;

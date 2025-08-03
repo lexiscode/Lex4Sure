@@ -15,6 +15,8 @@ class PunterController extends Controller
 
     public function index(): Response
     {
+        $this->authorize('subscribers', User::class);
+
         $punters = User::where('role', 'punter')
             ->withCount([
                 'subscribers' => function ($query) {$query->where('is_active', true);},
@@ -45,12 +47,19 @@ class PunterController extends Controller
 
     public function show(string $username)
     {
+        $this->authorize('subscribers', User::class);
+        
         $punter = User::where('username', $username)
             ->where('role', 'punter')
             ->withCount(['subscribers' => function ($query) {
                 $query->where('is_active', true);
             }])
             ->firstOrFail();
+
+        $weeklyBets = $punter->bets->where('created_at', '>=', now()->subDays(7));
+        $monthlyBets = $punter->bets->where('created_at', '>=', now()->subMonth());
+        $weeklyRevenue = $weeklyBets->sum('gross_profit') - $weeklyBets->sum('profit');
+        $monthlyRevenue = $monthlyBets->sum('gross_profit') - $monthlyBets->sum('profit');
 
         $bets = $punter->bets()
             ->latest()
@@ -83,6 +92,38 @@ class PunterController extends Controller
 
         $subscriptionData = $this->getSubscriptionStatusAndExpiry(Auth::user(), $punter->id);
 
+        // Computing win rates history b/w last 30 days
+        $winRateHistory = collect([]);
+        $startDate = now()->subDays(30);
+        $endDate = now();
+        for ($date = $startDate; $date->lte($endDate); $date->addDay()) {
+            $dailyBets = $punter->bets()->whereDate('created_at', $date->toDateString());
+            $total = $dailyBets->count();
+            $wins = $dailyBets->where('result', 'win')->count();
+
+            $rate = $total > 0 ? round(($wins / $total) * 100, 2) : 0;
+
+            $winRateHistory->push([
+                'date' => $date->format('Y-m-d'),
+                'value' => $rate,
+            ]);
+        }
+
+        // Computing subscription history b/w last 30 days
+        $subscriptionTrends = collect([]);
+        $startDate = now()->subDays(30);
+        $endDate = now();
+        for ($date = $startDate; $date->lte($endDate); $date->addDay()) {
+            $dailySubscriptions = $punter->subscribers()
+                ->whereDate('created_at', $date->toDateString())
+                ->count();
+
+            $subscriptionTrends->push([
+                'date' => $date->format('Y-m-d'),
+                'value' => $dailySubscriptions,
+            ]);
+        }
+
         return Inertia::render('Punters/PunterProfile', [
             'punter' => [
                 'id' => $punter->id,
@@ -98,6 +139,17 @@ class PunterController extends Controller
             ],
             'subscription_status' => $subscriptionData['status'],
             'subscription_expiry' => $subscriptionData['expiry'],
+
+            'total_bets' => $punter->bets->count(),
+            'total_subscribers' => $punter->subscribers->count(),
+            'total_weekly_gross_profit' => $weeklyBets->sum('gross_profit'),
+            'total_weekly_profit' => $weeklyBets->sum('profit'),
+            'total_weekly_revenue' => $weeklyRevenue,
+            'total_monthly_gross_profit' => $monthlyBets->sum('gross_profit'),
+            'total_monthly_profit' => $monthlyBets->sum('profit'),
+            'total_monthly_revenue' => $monthlyRevenue,
+            'win_rate_history' => $winRateHistory,
+            'subscription_trends' => $subscriptionTrends,
         ]);
     }
 

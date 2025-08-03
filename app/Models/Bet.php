@@ -17,7 +17,7 @@ final class Bet extends Model
     protected $table = AppPrefixEnum::PUNTER_MODULE->value.'__punter_bets';
 
     protected $fillable = [
-        'punter_id', 'home_team', 'away_team', 'league_title', 'date_time', 'gross_profit', 'result'
+        'punter_id', 'home_team', 'away_team', 'league_title', 'date_time', 'gross_profit', 'profit', 'result'
     ];
 
     protected $relations = [
