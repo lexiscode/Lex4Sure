@@ -6,15 +6,17 @@ use App\Models\User;
 use Inertia\Inertia;
 use Inertia\Response;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Traits\UserToPunterSubscriptionStatus;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class PunterController extends Controller
 {
     use UserToPunterSubscriptionStatus;
 
-    public function index(Request $request): Response
+    public function index(Request $request)
     {
         $sort = $request->get('sort', 'win_rate');
 
@@ -40,7 +42,7 @@ class PunterController extends Controller
                             $query->whereBetween('created_at', [$startOfMonth, $endOfMonth]);
                         },
                     ])
-                    ->get()
+                    ->paginate(20)->withQueryString()
                     ->map(function ($user) {
                         $totalBets = $user->bets->count();
                         $wonBets = $user->bets->where('result', 'win')->count();
@@ -57,7 +59,7 @@ class PunterController extends Controller
                 break;
 
             case 'raw_win_rate':
-                $punters = $puntersQuery->get()
+                $punters = $puntersQuery->paginate(20)->withQueryString()
                 ->filter(function ($punter) {
                     return $punter->bets->where('result', 'win')->count() > 0;
                 })
@@ -71,26 +73,26 @@ class PunterController extends Controller
                 $puntersQuery = $puntersQuery->withCount([
                     'bets as bets_count' => fn($q) => $q->where('created_at', '>=', now()->subDays(7))
                 ]);
-                $punters = $puntersQuery->orderByDesc('bets_count')->get();
+                $punters = $puntersQuery->orderByDesc('bets_count')->paginate(20)->withQueryString();
                 break;
 
             case 'most_bets_monthly':
                 $puntersQuery = $puntersQuery->withCount([
                     'bets as bets_count' => fn($q) => $q->where('created_at', '>=', now()->subMonth())
                 ]);
-                $punters = $puntersQuery->orderByDesc('bets_count')->get();
+                $punters = $puntersQuery->orderByDesc('bets_count')->paginate(20)->withQueryString();
                 break;
 
             case 'most_subscribers':
-                $punters = $puntersQuery->orderByDesc('subscribers_count')->get();
+                $punters = $puntersQuery->orderByDesc('subscribers_count')->paginate(20)->withQueryString();
                 break;
 
             case 'new_punters':
-                $punters = $puntersQuery->orderByDesc('created_at')->get();
+                $punters = $puntersQuery->orderByDesc('created_at')->paginate(20)->withQueryString();
                 break;
 
             default:
-                $punters = $puntersQuery->get()
+                $punters = $puntersQuery->paginate(20)->withQueryString()
                 ->filter(function ($punter) {
                     return $punter->bets->where('result', 'win')->count() > 0;
                 })
@@ -101,29 +103,60 @@ class PunterController extends Controller
                 break;
         }
 
-        // Transform for frontend
-        $punters = collect($punters)->map(function ($punter) {
-            return [
-                'id' => $punter->id,
-                'first_name' => $punter->first_name,
-                'last_name' => $punter->last_name,
-                'username' => $punter->username,
-                'bio' => $punter->punterProfile->bio ?? null,
-                'subscriber_count' => $punter->subscribers_count,
-                'bets_count' => $punter->bets_count,
-                'avg_win_rate' => $punter->calculateWinRate(),
-                'avatar_url' => $punter->punterProfile->avatar_url
-                    ? asset('storage/' . $punter->punterProfile->avatar_url)
-                    : asset('images/default-avatar.png'),
-            ];
-        });
+        // doesn't return pagination collection, works for win rates
+        if ($punters instanceof Collection) {
+            $punters = $punters->map(function ($punter) {
+                return [
+                    'id' => $punter->id,
+                    'first_name' => $punter->first_name,
+                    'last_name' => $punter->last_name,
+                    'username' => $punter->username,
+                    'bio' => $punter->punterProfile->bio ?? null,
+                    'subscriber_count' => $punter->subscribers_count ?? 0,
+                    'bets_count' => $punter->bets_count ?? 0,
+                    'avg_win_rate' => $punter->calculateWinRate(),
+                    'avatar_url' => $punter->punterProfile->avatar_url
+                        ? asset('storage/' . $punter->punterProfile->avatar_url)
+                        : asset('images/default-avatar.png'),
+                ];
+            });
 
-        return Inertia::render('Punters/PunterDirectory', [
-            'punters' => [
-                'data' => $punters,
-                'filter' => $request->query('sort', 'default'),
-            ],
-        ]);
+            return Inertia::render('Punters/PunterDirectory', [
+                'punters' => [
+                    'data' => $punters,
+                    'filter' => $request->query('sort', 'default'),
+                ],
+            ]);
+        }
+
+        // handles for the most bets, most subscribers, new punters, as it returns pagination collection
+        if ($punters instanceof LengthAwarePaginator) {
+            $transformedData = $punters->getCollection()->map(function ($punter) {
+                return [
+                    'id' => $punter->id,
+                    'first_name' => $punter->first_name,
+                    'last_name' => $punter->last_name,
+                    'username' => $punter->username,
+                    'bio' => $punter->punterProfile->bio ?? null,
+                    'subscriber_count' => $punter->subscribers_count ?? 0,
+                    'bets_count' => $punter->bets_count ?? 0,
+                    'avg_win_rate' => $punter->calculateWinRate(),
+                    'avatar_url' => $punter->punterProfile->avatar_url
+                        ? asset('storage/' . $punter->punterProfile->avatar_url)
+                        : asset('images/default-avatar.png'),
+                ];
+            });
+
+            // Replace the collection inside the paginator with the transformed one
+            $punters->setCollection($transformedData);
+
+            return Inertia::render('Punters/PunterDirectory', [
+                'punters' => $punters->toArray() + [
+                    'filter' => $request->query('sort', 'default'),
+                ],
+            ]);
+        }
+
     }
 
     public function show(string $username)

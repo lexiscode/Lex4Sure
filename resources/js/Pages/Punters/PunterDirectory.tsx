@@ -1,11 +1,12 @@
 import { useEffect, useState, FormEventHandler } from 'react';
-import { Head, usePage, Link, useForm } from '@inertiajs/react';
+import { Head, usePage, Link, useForm, router  } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import '../../../css/betCal.css';
 import { UserPlus, PercentCircle, Ticket } from 'lucide-react';
 import { PaginatedPunters } from '@/types';
 import PunterTopMenus from '@/Components/PunterTopMenus';
 import {CustomPageProps} from '@/types/inertia';
+import BackToTop from '@/Components/BackToTop';
 
 
 interface PunterDirectoryProps {
@@ -17,9 +18,12 @@ interface PunterDirectoryProps {
 
 const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
 
-
     const { props } = usePage<CustomPageProps>();
     const isAuthenticated = Boolean(props.auth?.user);
+
+    const [displayedPunters, setDisplayedPunters] = useState(punters.data);
+    const [nextPageUrl, setNextPageUrl] = useState(punters.next_page_url);
+    const [loading, setLoading] = useState(false);
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -64,6 +68,25 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
     const truncateText = (text: string, maxLength: number) => {
         return text.length > maxLength ? text.substring(0, maxLength).trim() + '...' : text;
     };
+
+    const loadMorePunters = () => {
+    if (!nextPageUrl) return;
+
+    setLoading(true);
+
+    router.visit(nextPageUrl, {
+        preserveScroll: true,
+        preserveState: true,
+        only: ['punters'],
+        onSuccess: (page) => {
+            const newPunters = (page as any).props.punters.data;
+            setDisplayedPunters((prev) => [...prev, ...newPunters]);
+            setNextPageUrl((page as any).props.punters.next_page_url);
+        },
+        onFinish: () => setLoading(false),
+    });
+};
+
     return (
         <InnerLayout>
             <Head title="Punters Directory" />
@@ -126,7 +149,7 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
                                         </select>
                                     </div>
 
-                                    {punters.data.map((punter) => (
+                                    {displayedPunters.map((punter) => (
 
                                         <div key={punter.id} className="col-sm-6 col-md-4 col-lg-3">
                                             <div className="card bg-dark text-white h-100 border-0 shadow rounded-4 position-relative hover-card">
@@ -258,11 +281,20 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
                                 </>
                             )}
 
+                            {nextPageUrl && (
+                                <div className="text-center mt-4">
+                                    <button onClick={loadMorePunters} className="btn btn-outline-light" disabled={loading}>
+                                        {loading ? 'Loading...' : 'Show More'}
+                                    </button>
+                                </div>
+                            )}
 
                         </div>
                     </>
                 )}
             </div>
+
+            <BackToTop />
 
             {/* Login Modal */}
             <div className="modal fade" id="loginModal" tabIndex={-1}>
