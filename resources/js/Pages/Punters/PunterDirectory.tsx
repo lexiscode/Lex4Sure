@@ -9,14 +9,14 @@ import {CustomPageProps} from '@/types/inertia';
 
 
 interface PunterDirectoryProps {
-    punters: PaginatedPunters;
+    punters: PaginatedPunters & { filter?: string };
     subscription_expiry?: string;
     errors: Record<string, string[]>;
     status?: string;
 }
 
 const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
-    const { data, next_page_url, prev_page_url } = punters;
+
 
     const { props } = usePage<CustomPageProps>();
     const isAuthenticated = Boolean(props.auth?.user);
@@ -106,12 +106,35 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
                     <p className="text-white fs-5 mt-3">Explore Top-Ranked Punters & Strategic Bet Experts</p>
                 </div>
 
-                {data.length === 0 ? (
+
+                {punters.data.length === 0 ? (
                     <div className="alert alert-info text-center">No punters found.</div>
                 ) : (
                     <>
                     <div className="row g-4">
-                        {data.map((punter) => (
+
+                        <div className="d-flex justify-content-end align-items-center gap-2 mb-4">
+                            <span className="text-white fw-semibold">Filter by:</span>
+                            <select
+                                className="form-select w-auto d-inline-block bg-dark text-white border-secondary"
+                                onChange={(e) => {
+                                const sort = e.target.value;
+                                window.location.href = `${route('punters.index.guest')}?sort=${sort}`;
+                                }}
+                                defaultValue={punters?.filter || 'default'}
+                            >
+                                <option value="default">Default</option>
+                                <option value="top_win_bet_rate">Top Win/Bet Rate</option>
+                                <option value="raw_win_rate">Raw Win Rate</option>
+                                <option value="most_bets_weekly">Most Bets (Weekly)</option>
+                                <option value="most_bets_monthly">Most Bets (Monthly)</option>
+                                <option value="most_subscribers">Most Subscribers</option>
+                                <option value="new_punters">New Punters</option>
+                            </select>
+                        </div>
+
+                        {punters.data.map((punter) => (
+
                             <div key={punter.id} className="col-sm-6 col-md-4 col-lg-3">
                                 <div className="card bg-dark text-white h-100 border-0 shadow rounded-4 position-relative hover-card">
                                     <div className="card-body d-flex flex-column p-4">
@@ -165,23 +188,7 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
                         ))}
                     </div>
 
-                    {/* Pagination Controls */}
-                    <div className="d-flex justify-content-center mt-5">
-                        <nav>
-                            <ul className="pagination">
-                                {prev_page_url && (
-                                    <li className="page-item">
-                                        <Link href={prev_page_url} className="page-link">Previous</Link>
-                                    </li>
-                                )}
-                                {next_page_url && (
-                                    <li className="page-item">
-                                        <Link href={next_page_url} className="page-link">Next</Link>
-                                    </li>
-                                )}
-                            </ul>
-                        </nav>
-                    </div>
+
                     </>
                 )}
             </div>

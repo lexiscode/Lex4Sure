@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Inertia\Inertia;
 use Inertia\Response;
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Traits\UserToPunterSubscriptionStatus;
 
@@ -12,33 +13,115 @@ class PunterController extends Controller
 {
     use UserToPunterSubscriptionStatus;
 
-    public function index(): Response
+    public function index(Request $request): Response
     {
-        $punters = User::where('role', 'punter')
+        $sort = $request->get('sort', 'win_rate');
+
+        $puntersQuery = User::where('role', 'punter')
             ->withCount([
-                'subscribers' => function ($query) {$query->where('is_active', true);},
+                'subscribers' => function ($query) {
+                    $query->where('is_active', true);
+                },
                 'bets'
             ])
-            ->with('punterProfile')
-            ->paginate(16)
-            ->through(function ($punter) {
-                return [
-                    'id' => $punter->id,
-                    'first_name' => $punter->first_name,
-                    'last_name' => $punter->last_name,
-                    'username' => $punter->username,
-                    'bio' => $punter->punterProfile->bio ?? null,
-                    'subscriber_count' => $punter->subscribers_count,
-                    'bets_count' => $punter->bets_count,
-                    'avg_win_rate' => $punter->calculateWinRate(),
-                    'avatar_url' => $punter->punterProfile->avatar_url
-                        ? asset('storage/' . $punter->punterProfile->avatar_url)
-                        : asset('images/default-avatar.png'),
-                ];
-            });
+            ->with('punterProfile');
+
+        // Apply sorting
+        switch ($sort) {
+            case 'top_win_bet_rate':
+                $startOfMonth = now()->startOfMonth();
+                $endOfMonth = now()->endOfMonth();
+                $punters = $puntersQuery->whereHas('bets', function ($query) use ($startOfMonth, $endOfMonth) {
+                        $query->whereBetween('created_at', [$startOfMonth, $endOfMonth]);
+                    })
+                    ->with([
+                        'bets' => function ($query) use ($startOfMonth, $endOfMonth) {
+                            $query->whereBetween('created_at', [$startOfMonth, $endOfMonth]);
+                        },
+                    ])
+                    ->get()
+                    ->map(function ($user) {
+                        $totalBets = $user->bets->count();
+                        $wonBets = $user->bets->where('result', 'win')->count();
+                        $winRate = $totalBets > 0 ? round(($wonBets / $totalBets) * 100, 2) : 0;
+
+                        // Score formula: encourage punters with more bets (min. 60 for full score)
+                        $score = $totalBets >= 60 ? $winRate : $winRate * ($totalBets / 14);
+
+                        $user->score = round($score, 2);
+                        return $user;
+                    })
+                    ->sortByDesc('score')
+                    ->values();
+                break;
+
+            case 'raw_win_rate':
+                $punters = $puntersQuery->get()
+                ->filter(function ($punter) {
+                    return $punter->bets->where('result', 'win')->count() > 0;
+                })
+                ->sortByDesc(function ($punter) {
+                    return $punter->calculateWinRate();
+                })
+                ->values();
+                break;
+
+            case 'most_bets_weekly':
+                $puntersQuery = $puntersQuery->withCount([
+                    'bets as bets_count' => fn($q) => $q->where('created_at', '>=', now()->subDays(7))
+                ]);
+                $punters = $puntersQuery->orderByDesc('bets_count')->get();
+                break;
+
+            case 'most_bets_monthly':
+                $puntersQuery = $puntersQuery->withCount([
+                    'bets as bets_count' => fn($q) => $q->where('created_at', '>=', now()->subMonth())
+                ]);
+                $punters = $puntersQuery->orderByDesc('bets_count')->get();
+                break;
+
+            case 'most_subscribers':
+                $punters = $puntersQuery->orderByDesc('subscribers_count')->get();
+                break;
+
+            case 'new_punters':
+                $punters = $puntersQuery->orderByDesc('created_at')->get();
+                break;
+
+            default:
+                $punters = $puntersQuery->get()
+                ->filter(function ($punter) {
+                    return $punter->bets->where('result', 'win')->count() > 0;
+                })
+                ->sortByDesc(function ($punter) {
+                    return $punter->calculateWinRate();
+                })
+                ->values();
+                break;
+        }
+
+        // Transform for frontend
+        $punters = collect($punters)->map(function ($punter) {
+            return [
+                'id' => $punter->id,
+                'first_name' => $punter->first_name,
+                'last_name' => $punter->last_name,
+                'username' => $punter->username,
+                'bio' => $punter->punterProfile->bio ?? null,
+                'subscriber_count' => $punter->subscribers_count,
+                'bets_count' => $punter->bets_count,
+                'avg_win_rate' => $punter->calculateWinRate(),
+                'avatar_url' => $punter->punterProfile->avatar_url
+                    ? asset('storage/' . $punter->punterProfile->avatar_url)
+                    : asset('images/default-avatar.png'),
+            ];
+        });
 
         return Inertia::render('Punters/PunterDirectory', [
-            'punters' => $punters,
+            'punters' => [
+                'data' => $punters,
+            ],
+            'filter' => $sort,
         ]);
     }
 
