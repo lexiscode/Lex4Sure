@@ -60,6 +60,10 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
         });
     };
 
+    // cuts punters bio texts
+    const truncateText = (text: string, maxLength: number) => {
+        return text.length > maxLength ? text.substring(0, maxLength).trim() + '...' : text;
+    };
     return (
         <InnerLayout>
             <Head title="Punters Directory" />
@@ -90,12 +94,9 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
 
             <div className="container py-5">
                 <div className="text-center mb-5">
-                    <h1 className="display-5 fw-bold text-white">
-                        <span className="brand-highlight">Lex4ure</span> Odds
-                    </h1>
+                    <h1 className="display-4 fw-bold"><span className="brand-highlight">Lex4ure</span><span className="dice-icon">🎲</span> Marketplace</h1>
                     <p className="text-white fs-5 mt-3">Explore Top-Ranked Punters & Strategic Bet Experts</p>
                 </div>
-
 
                 {punters.data.length === 0 ? (
                     <div className="alert alert-info text-center">No punters found.</div>
@@ -144,7 +145,7 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
                                                         </div>
                                                     </div>
 
-                                                    <p className="flex-grow-1 small text-light mb-3">{punter.bio || 'No bio provided.'}</p>
+                                                    <p className="flex-grow-1 small text-light mb-3">{punter.bio ? truncateText(punter.bio, 100) : 'No bio provided.'}</p>
 
                                                     <div className="d-flex flex-wrap justify-content-between mb-3">
                                                         <span className="badge bg-warning text-dark d-flex align-items-center gap-1">
@@ -220,7 +221,7 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
                                                         </div>
                                                     </div>
 
-                                                    <p className="flex-grow-1 small text-light mb-3">{punter.bio || 'No bio provided.'}</p>
+                                                    <p className="flex-grow-1 small text-light mb-3">{punter.bio ? truncateText(punter.bio, 100) : 'No bio provided.'}</p>
 
                                                     <div className="d-flex flex-wrap justify-content-between mb-3">
                                                         <span className="badge bg-warning text-dark d-flex align-items-center gap-1">

@@ -178,9 +178,7 @@ const PunterProfile = ({ punter, errors, status, subscription_status, subscripti
             <div className="container py-5">
 
                 <div className="text-center mb-5">
-                    <h1 className="display-5 fw-bold text-white">
-                        <span className="brand-highlight">Lex4ure</span> Marketplace
-                    </h1>
+                    <h1 className="display-4 fw-bold"><span className="brand-highlight">Lex4ure</span><span className="dice-icon">🎲</span> Marketplace</h1>
                     <p className="text-white fs-5 mt-3">Explore Top-Ranked Punters & Strategic Bet Experts</p>
                 </div>
 
@@ -205,10 +203,10 @@ const PunterProfile = ({ punter, errors, status, subscription_status, subscripti
 
                                         <div className="d-flex gap-4 mt-3 flex-wrap">
                                             <span className="badge bg-brand-yellow px-3 py-2 rounded-pill">
-                                                🧑‍🤝‍🧑 Subscribers: {punter?.subscriber_count}
+                                                🧑‍🤝‍🧑 SUBSCRIBERS: {punter?.subscriber_count}
                                             </span>
-                                            <span className="badge bg-brand-pink px-3 py-2 rounded-pill">
-                                                🎯 Win Rate: {punter?.avg_win_rate}%
+                                            <span className="badge bg-brand-pink text-success px-3 py-2 rounded-pill">
+                                                🎯 WIN RATE: {punter?.avg_win_rate}%
                                             </span>
                                         </div>
                                     </div>
