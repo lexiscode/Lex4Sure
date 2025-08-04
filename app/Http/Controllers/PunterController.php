@@ -7,6 +7,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
 use App\Traits\UserToPunterSubscriptionStatus;
 
 class PunterController extends Controller
@@ -120,8 +121,8 @@ class PunterController extends Controller
         return Inertia::render('Punters/PunterDirectory', [
             'punters' => [
                 'data' => $punters,
+                'filter' => $request->query('sort', 'default'),
             ],
-            'filter' => $sort,
         ]);
     }
 
@@ -168,7 +169,7 @@ class PunterController extends Controller
                 ];
             });
 
-        $subscriptionData = $this->getSubscriptionStatusAndExpiry($punter, $punter->id);
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry(Auth::user(), $punter->id);
 
         // Computing win rates history b/w last 30 days
         $winRateHistory = collect([]);

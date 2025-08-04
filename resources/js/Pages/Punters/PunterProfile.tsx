@@ -154,16 +154,6 @@ const PunterProfile = ({ punter, errors, status, subscription_status, subscripti
             <div className="position-absolute top-0 start-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
                 {isAuthenticated ? (
                     <>
-                        {/* Go Back Button */}
-                        <a
-                            href={route('punters.index')}
-                            rel="noopener noreferrer"
-                            className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
-                            title="Back"
-                        >
-                            🔙
-                            <span className="d-none d-md-inline">Return Back</span>
-                        </a>
                     </>
                 ) : (
                     <>
