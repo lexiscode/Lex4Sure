@@ -33,7 +33,7 @@ class Handler extends ExceptionHandler
     public function render($request, Throwable $exception)
     {
         if ($exception instanceof AuthorizationException) {
-                $user = Auth::user();
+            $user = Auth::user();
             if ($user->role === 'punter') {
                 return to_route('punter-dashboard.index');
             }

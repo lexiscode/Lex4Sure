@@ -123,3 +123,4 @@ export interface RiskCalculationResult {
   riskLevel: 'Safe' | 'Moderate' | 'High';
   dataForChart: { label: string; value: number }[];
 }
+

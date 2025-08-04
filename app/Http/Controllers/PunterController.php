@@ -6,7 +6,6 @@ use App\Models\User;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
 use App\Traits\UserToPunterSubscriptionStatus;
 
 class PunterController extends Controller
@@ -15,8 +14,6 @@ class PunterController extends Controller
 
     public function index(): Response
     {
-        $this->authorize('subscribers', User::class);
-
         $punters = User::where('role', 'punter')
             ->withCount([
                 'subscribers' => function ($query) {$query->where('is_active', true);},
@@ -47,8 +44,6 @@ class PunterController extends Controller
 
     public function show(string $username)
     {
-        $this->authorize('subscribers', User::class);
-        
         $punter = User::where('username', $username)
             ->where('role', 'punter')
             ->withCount(['subscribers' => function ($query) {
@@ -90,7 +85,7 @@ class PunterController extends Controller
                 ];
             });
 
-        $subscriptionData = $this->getSubscriptionStatusAndExpiry(Auth::user(), $punter->id);
+        $subscriptionData = $this->getSubscriptionStatusAndExpiry($punter, $punter->id);
 
         // Computing win rates history b/w last 30 days
         $winRateHistory = collect([]);

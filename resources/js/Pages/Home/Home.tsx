@@ -477,7 +477,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                                     </div>
                                     <div className="text-center mt-3">
                                         <a
-                                        href={route('punters.show', punter.id)}
+                                        href={route('punters.show.guest', punter.username)}
                                         className="btn btn-outline-warning btn-sm rounded-pill px-3"
                                         >
                                         View Profile
@@ -488,6 +488,11 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                             );
                         })}
                         </Slider>
+                        <div className="text-center mt-4">
+                            <Link href={route('punters.index.guest')} className="btn btn-outline-warning rounded-pill px-4">
+                                View All Punters
+                            </Link>
+                        </div>
                     </div>
                 </section>
 

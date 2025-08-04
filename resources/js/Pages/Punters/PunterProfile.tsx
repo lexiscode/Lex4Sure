@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Head, router, usePage } from '@inertiajs/react';
+import React, { useState, useEffect, FormEventHandler } from 'react';
+import { Head, router, usePage, useForm } from '@inertiajs/react';
 import { Punter } from '@/types';
 import '../../../css/betCal.css';
 import InnerLayout from '@/Layouts/InnerLayout';
@@ -11,7 +11,7 @@ import { formatCurrency } from '@/Helpers/currency';
 import SocialIcons from '@/Components/SocialIcons';
 import PunterTopMenus from '@/Components/PunterTopMenus';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-
+import {CustomPageProps} from '@/types/inertia';
 
 interface ChartPoint {
   date: string;
@@ -41,10 +41,55 @@ interface PunterProfileProps {
     total_bets: number;
     win_rate_history: ChartPoint[];
     subscription_trends: ChartPoint[];
+    errors: Record<string, string[]>;
+    status?: string;
 }
 
-const PunterProfile = ({ punter, subscription, auth, subscription_status, subscription_expiry, total_subscribers, total_weekly_gross_profit, total_weekly_profit, total_weekly_revenue, total_bets, total_monthly_gross_profit, total_monthly_profit, total_monthly_revenue, win_rate_history, subscription_trends }: PunterProfileProps) => {
+const PunterProfile = ({ punter, errors, status, subscription_status, subscription_expiry, total_subscribers, total_weekly_gross_profit, total_weekly_profit, total_weekly_revenue, total_bets, total_monthly_gross_profit, total_monthly_profit, total_monthly_revenue, win_rate_history, subscription_trends }: PunterProfileProps) => {
     const [showSubscribeModal, setShowSubscribeModal] = useState(false);
+    const [showGuestSubscribeModal, setGuestShowSubscribeModal] = useState(false);
+
+    const { props } = usePage<CustomPageProps>();
+    const isAuthenticated = Boolean(props.auth?.user);
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [showLoginPassword, setShowLoginPassword] = useState(false);
+
+    const { data: formData, setData, post, processing, reset, data: registerData,
+        setData: setRegisterData,
+        post: registerPost,
+        processing: registerProcessing,
+        processing: loginProcessing,
+        errors: registerErrors,
+        reset: resetRegister,
+    } = useForm({
+        username: '',
+        email: '',
+        password: '',
+        password_confirmation: '',
+    });
+
+    useEffect(() => {
+        return () => {
+            reset('password');
+        };
+    }, [errors]);
+
+    const submit: FormEventHandler = (e) => {
+        e.preventDefault();
+        post(route('login'));
+    };
+
+    const handleRegisterSubmit: FormEventHandler = (e) => {
+        e.preventDefault();
+        registerPost(route('register'), {
+            onSuccess: () => {
+                resetRegister();
+                window.location.href = route('user-dashboard.index');
+            },
+        });
+    };
 
     const plans = [
         { name: 'Daily', key: 'daily', price: 200 },
@@ -107,16 +152,33 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
             <Head title={`${punter?.username}'s Profile`} />
 
             <div className="position-absolute top-0 start-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
-                {/* Go Back Button */}
-                <a
-                    href={route('punters.index')}
-                    rel="noopener noreferrer"
-                    className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
-                    title="Back"
-                >
-                    🔙
-                    <span className="d-none d-md-inline">Return Back</span>
-                </a>
+                {isAuthenticated ? (
+                    <>
+                        {/* Go Back Button */}
+                        <a
+                            href={route('punters.index')}
+                            rel="noopener noreferrer"
+                            className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                            title="Back"
+                        >
+                            🔙
+                            <span className="d-none d-md-inline">Return Back</span>
+                        </a>
+                    </>
+                ) : (
+                    <>
+                        {/* Homepage */}
+                        <a
+                            href={route('home')}
+                            rel="noopener noreferrer"
+                            className="btn btn-outline-warning d-flex align-items-center gap-2 px-3 py-2"
+                            title="Back"
+                        >
+                            🏚
+                            <span className="d-none d-md-inline">Home</span>
+                        </a>
+                    </>
+                )}
             </div>
 
             <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
@@ -218,12 +280,26 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
                                     </div>
                                 ) : (
                                     <div className="text-center mt-5">
-                                        <button
-                                            className="btn btn-brand px-4 py-2"
-                                            onClick={() => setShowSubscribeModal(true)}
-                                        >
-                                            Follow / Subscribe
-                                        </button>
+
+                                        {isAuthenticated ? (
+                                            <>
+                                                <button
+                                                    className="btn btn-brand px-4 py-2"
+                                                    onClick={() => setShowSubscribeModal(true)}
+                                                >
+                                                    Follow / Subscribe
+                                                </button>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <button
+                                                    className="btn btn-brand px-4 py-2"
+                                                    onClick={() => setGuestShowSubscribeModal(true)}
+                                                >
+                                                    Follow / Subscribe
+                                                </button>
+                                            </>
+                                        )}
                                     </div>
                                 )}
                             </div>
@@ -331,6 +407,186 @@ const PunterProfile = ({ punter, subscription, auth, subscription_status, subscr
                     </div>
                 </div>
             )}
+
+            {/* Guest Subscription Modal */}
+            {showGuestSubscribeModal && (
+                <div className="modal show d-block" style={{ backgroundColor: 'rgba(0, 0, 0, 0.8)' }}>
+                    <div className="modal-dialog modal-dialog-centered">
+                        <div className="modal-content bg-dark text-white border border-brand-pink">
+                            <div className="modal-header border-0">
+                                <h5 className="modal-title text-brand-yellow">Choose Subscription Plan</h5>
+                                <button type="button" className="btn-close btn-close-white" onClick={() => setGuestShowSubscribeModal(false)}></button>
+                            </div>
+                            <div className="modal-body">
+                                <p className="text-center text-danger small">Please login first to subscribe and unlock {punter?.username}'s premium bet posts.</p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Login Modal */}
+            <div className="modal fade" id="loginModal" tabIndex={-1}>
+                <div className="modal-dialog">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                            <h5 className="modal-title">Login</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div className="modal-body">
+                            <form onSubmit={submit} className="w-full">
+                                <div className="mb-3">
+                                    <label className="form-label">Email</label>
+                                    <input
+                                        id="email"
+                                        type="email"
+                                        name="email"
+                                        value={formData.email}
+                                        placeholder="Enter email address"
+                                        className={` ${errors?.email ? 'is-valid form-control' : 'form-control custom-input'}`}
+                                        autoComplete="username"
+                                        onChange={(e) => setData('email', e.target.value)}
+                                    />
+                                    {errors?.email && (<p className="text-danger small mt-1">{errors.email}</p>)}
+                                </div>
+                                <div className="mb-5">
+                                    <label className="form-label">Password</label>
+                                    <div className="input-group">
+                                        <input
+                                            id="password"
+                                            type={showLoginPassword ? 'text' : 'password'}
+                                            name="password"
+                                            value={formData.password}
+                                            placeholder="Enter password"
+                                            className={`form-control custom-input ${errors?.password ? 'is-valid' : ''}`}
+                                            autoComplete="current-password"
+                                            onChange={(e) => setData('password', e.target.value)}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-secondary"
+                                            onClick={() => setShowLoginPassword(!showLoginPassword)}
+                                            tabIndex={-1}
+                                        >
+                                            <i className={`bi ${showLoginPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                        </button>
+                                    </div>
+                                    {errors?.password && (<p className="text-danger small mt-1">{errors.password}</p>)}
+                                </div>
+
+                                <button type="submit" className="btn btn-brand w-100" disabled={loginProcessing}>
+                                    {loginProcessing ? 'Logging in...' : 'Login'}
+                                </button>
+
+                                <div className="mt-2 text-center">
+                                    <a
+                                        href='#'
+                                        className="text-decoration-none text-warning-emphasis small"
+                                    >
+                                        Forgot Password?
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Register Modal */}
+            <div className="modal fade" id="registerModal" tabIndex={-1}>
+                <div className="modal-dialog">
+                    <div className="modal-content">
+                        <div className="modal-header">
+                            <h5 className="modal-title">Register</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div className="modal-body">
+
+                            <form onSubmit={handleRegisterSubmit}>
+                                <div className="mb-3">
+                                    <label className="form-label">Username</label>
+                                    <input
+                                        type="text"
+                                        name="username"
+                                        value={registerData.username}
+                                        onChange={(e) => setRegisterData('username', e.target.value)}
+                                        className={`form-control custom-input ${registerErrors.username ? 'is-invalid' : ''}`}
+                                    />
+                                    {registerErrors.username && <div className="text-danger small mt-1">{registerErrors.username}</div>}
+                                </div>
+
+                                <div className="mb-3">
+                                    <label className="form-label">Email</label>
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        value={registerData.email}
+                                        onChange={(e) => setRegisterData('email', e.target.value)}
+                                        className={`form-control custom-input ${registerErrors.email ? 'is-invalid' : ''}`}
+                                    />
+                                    {registerErrors.email && <div className="text-danger small mt-1">{registerErrors.email}</div>}
+                                </div>
+
+                                <div className="mb-3">
+                                    <label className="form-label">Password</label>
+                                    <div className="input-group">
+                                        <input
+                                            type={showPassword ? 'text' : 'password'}
+                                            name="password"
+                                            value={registerData.password}
+                                            onChange={(e) => setRegisterData('password', e.target.value)}
+                                            className={`form-control custom-input ${registerErrors.password ? 'is-valid' : ''}`}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-secondary"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            tabIndex={-1}
+                                        >
+                                            <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                        </button>
+                                    </div>
+                                    {registerErrors.password && (
+                                        <div className="text-danger small mt-1">{registerErrors.password}</div>
+                                    )}
+                                </div>
+
+                                <div className="mb-5">
+                                    <label className="form-label">Confirm Password</label>
+                                    <div className="input-group">
+                                        <input
+                                            type={showConfirmPassword ? 'text' : 'password'}
+                                            name="password_confirmation"
+                                            value={registerData.password_confirmation}
+                                            onChange={(e) => setRegisterData('password_confirmation', e.target.value)}
+                                            className={`form-control custom-input ${registerErrors.password_confirmation ? 'is-valid' : ''}`}
+                                        />
+                                        <button
+                                            type="button"
+                                            className="btn btn-outline-secondary"
+                                            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                            tabIndex={-1}
+                                        >
+                                            <i className={`bi ${showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                                        </button>
+                                    </div>
+                                    {registerErrors.password_confirmation && (
+                                        <div className="text-danger small mt-1">{registerErrors.password_confirmation}</div>
+                                    )}
+                                </div>
+
+                                <button type="submit" className="btn btn-brand w-100" disabled={registerProcessing}>
+                                    {registerProcessing ? 'Registering...' : 'Register'}
+                                </button>
+                            </form>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </InnerLayout>
     );
 };

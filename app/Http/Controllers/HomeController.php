@@ -99,7 +99,7 @@ class HomeController extends Controller
                 ]);
                 $previousScore = $punter['score'];
             }
-
+ 
         return Inertia::render('Home/Home', [
             'status' => session('status'),
             'registeredUsersCount' => $registeredUsersCount,

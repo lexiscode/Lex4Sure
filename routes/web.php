@@ -10,6 +10,7 @@ use App\Http\Controllers\StopLossModeController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\CashoutDecisionController;
+use App\Http\Controllers\GuestViewPunterController;
 use App\Http\Controllers\PunterDashboardController;
 use App\Http\Controllers\DashboardRedirectController;
 use App\Http\Controllers\FlexibleDutchModeController;
@@ -35,6 +36,9 @@ Route::middleware('guest')->group(function () {
     Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])->name('forgot-password.store');
     Route::get('reset-password/{token}', [PasswordResetController::class, 'create'])->name('password.reset');
     Route::post('reset-password', [PasswordResetController::class, 'store'])->name('reset-password.store');
+
+    Route::get('/guest/punters', [PunterController::class, 'index'])->name('punters.index.guest');
+    Route::get('/guest/punters/{username}', [PunterController::class, 'show'])->name('punters.show.guest');
 
 });
 
