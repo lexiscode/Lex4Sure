@@ -391,6 +391,22 @@ body {
   transition: transform 0.3s ease;
 }
 
+.dice-icon-footer {
+  font-size: 0.5em;
+  margin-left: 0.01rem;
+  vertical-align: top;
+  transition: transform 0.3s ease;
+}
+
 .dice-icon:hover {
   transform: rotate(20deg) scale(1.2); /* Optional hover effect */
+}
+
+.accordion-button::after {
+  filter: invert(1); /* white caret icon */
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rgba(255, 193, 7, 0.1); /* subtle yellow when expanded */
+  color: #ffc107;
 }

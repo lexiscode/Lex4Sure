@@ -7,6 +7,7 @@ use App\Models\User;
 use Inertia\Inertia;
 use Inertia\Response;
 use App\Http\Controllers\Controller;
+use App\Models\Faq;
 use Illuminate\Support\Facades\Cache;
 use Carbon\Carbon;
 
@@ -20,6 +21,8 @@ class HomeController extends Controller
     {
         $registeredUsersCount = User::count() + 1250;
         $onlineUsersCount = Cache::get('online_users_count', 0);
+
+        $faqs =  Faq::all();
 
         // Fetch random winning bets with punter's username
         $winningBets = Bet::where('result', 'win')
@@ -99,13 +102,14 @@ class HomeController extends Controller
                 ]);
                 $previousScore = $punter['score'];
             }
- 
+
         return Inertia::render('Home/Home', [
             'status' => session('status'),
             'registeredUsersCount' => $registeredUsersCount,
             'onlineUsersCount' => $onlineUsersCount,
             'winningBets' => $winningBets,
             'topPunters' => $rankedWithTieLabel,
+            'faqs' => $faqs,
         ]);
     }
 }

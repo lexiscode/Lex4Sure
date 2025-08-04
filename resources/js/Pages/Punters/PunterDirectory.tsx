@@ -16,7 +16,7 @@ interface PunterDirectoryProps {
 }
 
 const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
-    const { data, current_page, last_page, next_page_url, prev_page_url } = punters;
+    const { data, next_page_url, prev_page_url } = punters;
 
     const { props } = usePage<CustomPageProps>();
     const isAuthenticated = Boolean(props.auth?.user);

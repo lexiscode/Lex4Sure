@@ -9,7 +9,7 @@ import "slick-carousel/slick/slick-theme.css";
 import '../../../css/betCal.css';
 
 
-const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningBets, topPunters }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number, winningBets: any[], topPunters: any[] }) => {
+const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningBets, topPunters, faqs }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number, winningBets: any[], topPunters: any[], faqs: any[], }) => {
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -393,9 +393,9 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                         Join our elite community of verified tipsters and monetize your winning strategies.
                         We’re always looking for smart, consistent punters.
                         </p>
-                        <a href="/apply-punter" className="btn btn-warning btn-lg px-4 py-2 rounded-pill shadow-sm">
+                        <button className="btn btn-warning btn-lg px-4 py-2 rounded-pill shadow-sm" data-bs-toggle="modal" data-bs-target="#punterApplicationModal">
                         Apply Now
-                        </a>
+                        </button>
                     </div>
                 </section>
 
@@ -539,6 +539,44 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                     </div>
                 </section>
 
+                {/* FAQ */}
+                <section className="bg-dark text-light py-5">
+                    <div className="container">
+                        <div className="text-center mb-5">
+                        <h2 className="display-6 fw-bold text-warning">Frequently Asked Questions</h2>
+                        <p className="lead text-white">
+                            Got questions? We’ve got answers. Learn more about how Lex4ure works.
+                        </p>
+                        </div>
+
+                        <div className="accordion accordion-flush" id="faqAccordion">
+                        {faqs.map((faq, index) => (
+                            <div className="accordion-item bg-dark border border-secondary rounded-3 mb-3" key={index}>
+                            <h2 className="accordion-header">
+                                <button
+                                className="accordion-button collapsed bg-dark text-light fw-semibold"
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target={`#faq-${index}`}
+                                aria-expanded="false"
+                                aria-controls={`faq-${index}`}
+                                >
+                                {faq.question}
+                                </button>
+                            </h2>
+                            <div
+                                id={`faq-${index}`}
+                                className="accordion-collapse collapse"
+                                data-bs-parent="#faqAccordion"
+                            >
+                                <div className="accordion-body text-secondary">{faq.answer}</div>
+                            </div>
+                            </div>
+                        ))}
+                        </div>
+                    </div>
+                </section>
+
                 {/* Beta Ribbon */}
                 <div className="beta-ribbon">BETA</div>
 
@@ -548,7 +586,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                         <div className="row text-center text-md-start">
                         {/* Logo & Description */}
                         <div className="col-md-4 mb-4">
-                            <h5 className="brand-highlight mb-2">Lex4ure</h5>
+                            <h5 className="mb-2 fw-bold"><span className="brand-highlight">Lex4ure</span><span className="dice-icon-footer">🎲</span> Marketplace</h5>
                             <p className="text-secondary small small">
                             The #1 betting strategy marketplace and a social prediction platform that helps you follow expert punters, subscribe to winning strategies, and bet smarter with logic.
                             </p>
@@ -773,6 +811,61 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                                 <iframe src="https://www.youtube.com/embed/r3KbCiFaBF8" allowFullScreen></iframe>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Punter Application Modal */}
+            <div className="modal fade" id="punterApplicationModal" tabIndex={-1} aria-labelledby="punterApplicationModalLabel" aria-hidden="true">
+                <div className="modal-dialog modal-lg modal-dialog-centered">
+                    <div className="modal-content bg-dark text-white rounded-4 shadow-lg border border-warning">
+                    <div className="modal-header border-0">
+                        <h5 className="modal-title" id="punterApplicationModalLabel">📝 Apply to Become a Punter</h5>
+                        <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div className="modal-body px-4">
+                        <form>
+                        <div className="row g-3">
+                            <div className="col-md-6">
+                            <label className="form-label">Full Name</label>
+                            <input type="text" className="form-control bg-secondary text-white border-0" placeholder="e.g. John Steve" required />
+                            </div>
+                            <div className="col-md-6">
+                            <label className="form-label">Preferred Username</label>
+                            <input type="text" className="form-control bg-secondary text-white border-0" placeholder="e.g. betking001" required />
+                            </div>
+                            <div className="col-md-6">
+                            <label className="form-label">Email Address</label>
+                            <input type="email" className="form-control bg-secondary text-white border-0" placeholder="e.g. you@example.com" required />
+                            </div>
+                            <div className="col-md-6">
+                            <label className="form-label">Have you used this email to register on Lex4Sure?</label>
+                            <select className="form-select bg-secondary text-white border-0" required>
+                                <option value="">-- Select --</option>
+                                <option value="yes">Yes, it's my user email</option>
+                                <option value="no">No, it's new</option>
+                            </select>
+                            </div>
+                            <div className="col-md-12">
+                            <label className="form-label">If yes, provide a different email to use for punter account (optional)</label>
+                            <input type="email" className="form-control bg-secondary text-white border-0" placeholder="Alternative Email (Optional)" />
+                            </div>
+
+                            <div className="col-md-12">
+                            <label className="form-label">Tell us briefly why you want to be a punter</label>
+                            <textarea className="form-control bg-secondary text-white border-0" rows={3} placeholder="Your motivation or experience..." />
+                            </div>
+
+                            <div className="col-md-12 text-danger small fst-italic mt-2">
+                            <strong>Note:</strong> Applying is "completely free", but if selected, you’ll need to subscribe to a Punter Bet Mode Plan to unlock premium tools and give your followers safer betting strategies, because we care about your followers too.
+                            </div>
+                        </div>
+
+                        <div className="text-center mt-4">
+                            <button type="submit" className="btn btn-warning px-4 py-2 rounded-pill shadow-sm">Submit Application</button>
+                        </div>
+                        </form>
+                    </div>
                     </div>
                 </div>
             </div>
