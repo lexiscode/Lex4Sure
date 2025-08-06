@@ -45,7 +45,7 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (data.capital && data.low_odd && data.high_odd) {
-            post(route('both-odds-profit.calculate'), { preserveScroll: true });
+            post(route('dual-profit-mode.calculate'), { preserveScroll: true });
         }
     };
 

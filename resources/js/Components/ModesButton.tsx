@@ -7,7 +7,7 @@ const TopRightMenus = () => {
                 <Link href={route('safe-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
                     🛡️ Safe Mode
                 </Link>
-                <Link href={route('both-odds-profit.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                <Link href={route('dual-profit-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
                     💸 Dual-Profit Mode
                 </Link>
                 <Link href={route('stop-loss-mode.index')} className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
