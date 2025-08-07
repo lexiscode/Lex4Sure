@@ -36,7 +36,7 @@ final class BetModeSubscriptionController extends Controller
             'amount' => $requiredAmount,
         ]);
 
-        return redirect()->route('both-odds-profit.index')->with('status', 'Subscribed successfully!');
+        return redirect()->route('dual-profit-mode.index')->with('status', 'Subscribed successfully!');
     }
 
 }

@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Inertia\Inertia;
-use Inertia\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use App\Http\Controllers\Controller;
@@ -89,6 +88,32 @@ class PunterController extends Controller
 
             case 'new_punters':
                 $punters = $puntersQuery->orderByDesc('created_at')->paginate(20)->withQueryString();
+                break;
+
+            case 'weekly_longest_streak':
+                $startOfWeek = now()->startOfWeek();
+                $endOfWeek = now()->endOfWeek();
+
+                $punters = $puntersQuery
+                    ->whereHas('bets', function ($query) use ($startOfWeek, $endOfWeek) {
+                        $query->whereBetween('created_at', [$startOfWeek, $endOfWeek]);
+                    })
+                    ->with([
+                        'bets' => function ($query) use ($startOfWeek, $endOfWeek) {
+                            $query->whereBetween('created_at', [$startOfWeek, $endOfWeek]);
+                        },
+                    ])
+                    ->get()
+                    ->filter(function ($user) {
+                        $bets = $user->bets;
+                        $total = $bets->count();
+                        $wins = $bets->where('result', 'win')->count();
+                        return $total > 0 && $total === $wins; // 100% win rate
+                    })
+                    ->sortByDesc(function ($user) {
+                        return $user->bets->count(); // order by number of bets
+                    })
+                    ->values();
                 break;
 
             default:

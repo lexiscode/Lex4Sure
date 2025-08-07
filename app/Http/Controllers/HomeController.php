@@ -43,6 +43,7 @@ class HomeController extends Controller
                 ];
             });
 
+        // Top punters for the week
         $startOfWeek = Carbon::now()->startOfWeek();
         $endOfWeek = Carbon::now()->endOfWeek();
         $topPunters = User::whereHas('bets', function ($query) use ($startOfWeek, $endOfWeek) {
@@ -81,7 +82,7 @@ class HomeController extends Controller
                     'score' => round($score, 2),
                 ];
             });
-            // 🔽 Ranking + Tie Label Logic goes here
+            // Ranking + Tie Label Logic goes here
             $rankedPunters = $topPunters->sortByDesc('score')->take(10)->values();
 
             $currentRank = 1;
@@ -103,6 +104,64 @@ class HomeController extends Controller
                 $previousScore = $punter['score'];
             }
 
+        // Longest streak punters (100% win rate, ordered by highest number of bets)
+        $startOfWeek = Carbon::now()->startOfWeek();
+        $endOfWeek = Carbon::now()->endOfWeek();
+        $longestStreakBase = User::whereHas('bets', function ($query) use ($startOfWeek, $endOfWeek) {
+                $query->whereBetween('created_at', [$startOfWeek, $endOfWeek]);
+            })
+            ->with([
+                'bets' => function ($query) use ($startOfWeek, $endOfWeek) {
+                    $query->whereBetween('created_at', [$startOfWeek, $endOfWeek]);
+                },
+                'punterProfile',
+                'subscribers' => function ($query) {
+                    $query->where('is_active', true);
+                }
+            ])
+            ->get()
+            ->filter(function ($user) {
+                $bets = $user->bets;
+                $total = $bets->count();
+                $wins = $bets->where('result', 'win')->count();
+
+                return $total > 0 && $total === $wins;
+            })
+            ->sortByDesc(function ($user) {
+                return $user->bets->count();
+            })
+            ->take(10)
+            ->values();
+
+        // Apply rank and is_tie logic
+        $longestStreakPunters = [];
+        $currentRank = 1;
+        $previousBets = null;
+
+        foreach ($longestStreakBase as $index => $user) {
+            $totalBets = $user->bets->count();
+            $isTie = false;
+
+            if (!is_null($previousBets) && $totalBets === $previousBets) {
+                $isTie = true;
+            } else {
+                $currentRank = $index + 1;
+            }
+
+            $longestStreakPunters[] = [
+                'id' => $user->id,
+                'username' => $user->username,
+                'avatar_url' => $user->punterProfile->avatar_url ?? asset('default-avatar.png'),
+                'subscribers_count' => $user->subscribers->count(),
+                'weekly_win_rate' => 100,
+                'total_bets' => $totalBets,
+                'rank' => $currentRank,
+                'is_tie' => $isTie,
+            ];
+
+            $previousBets = $totalBets;
+        }
+
         return Inertia::render('Home/Home', [
             'status' => session('status'),
             'registeredUsersCount' => $registeredUsersCount,
@@ -110,6 +169,7 @@ class HomeController extends Controller
             'winningBets' => $winningBets,
             'topPunters' => $rankedWithTieLabel,
             'faqs' => $faqs,
+            'longestStreakPunters' => $longestStreakPunters,
         ]);
     }
 }

@@ -9,11 +9,12 @@ import "slick-carousel/slick/slick-theme.css";
 import '../../../css/betCal.css';
 
 
-const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningBets, topPunters, faqs }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number, winningBets: any[], topPunters: any[], faqs: any[], }) => {
+const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningBets, topPunters, faqs, longestStreakPunters }: { status?: string, errors: Record<string, string[]>, registeredUsersCount: number, onlineUsersCount: number, winningBets: any[], topPunters: any[], faqs: any[], longestStreakPunters:any[] }) => {
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [showLoginPassword, setShowLoginPassword] = useState(false);
+    const [is18Confirmed, setIs18Confirmed] = useState(false);
 
     const { data, setData, post, processing, reset, data: registerData,
         setData: setRegisterData,
@@ -488,6 +489,98 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                             );
                         })}
                         </Slider>
+                    </div>
+                </section>
+
+                {/* Longest Streak Carousel */}
+                <section className="py-5 bg-black text-white border-top border-secondary">
+                    <div className="container">
+                        <h2 className="text-center text-uppercase fw-bold mb-5">Longest Streak <span className="brand-highlight">This Week</span></h2>
+                        <Slider
+                        dots={true}
+                        infinite={true}
+                        speed={500}
+                        slidesToShow={4}
+                        slidesToScroll={1}
+                        autoplay={true}
+                        autoplaySpeed={4000}
+                        responsive={[
+                            {
+                            breakpoint: 992,
+                            settings: {
+                                slidesToShow: 2,
+                            },
+                            },
+                            {
+                            breakpoint: 576,
+                            settings: {
+                                slidesToShow: 1,
+                            },
+                            },
+                        ]}
+                        >
+                        {longestStreakPunters.map((punter, index) => {
+                            const crownColors = ['#ffd700', '#c0c0c0', '#cd7f32'];
+                            const showCrown = index < 3;
+                            return (
+                            <div key={punter.id} className="px-3">
+                                <div className="card bg-dark text-white h-100 shadow-lg border-0 rounded-4 p-3 position-relative hover-card">
+                                    {showCrown && (
+                                        <div className="position-absolute top-0 end-0 p-2">
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="28"
+                                            height="28"
+                                            fill={crownColors[index]}
+                                            className="bi bi-award-fill"
+                                            viewBox="0 0 16 16"
+                                        >
+                                            <path d="M9.669.864 8 0 6.331.864 5.803 2.67 4 3.215l1.458 1.567-.164 2.32L8 6.417l2.706.685-.164-2.32L12 3.215 10.197 2.67 9.669.864zM4.58 9.93a5.982 5.982 0 0 0 2.615.847L8 14.5l.805-3.723a5.982 5.982 0 0 0 2.615-.847l2.6 2.6-.708 3.007L10.97 14.25l-2.97 1.037-2.97-1.037-1.342 1.286-.708-3.007 2.6-2.6z" />
+                                        </svg>
+                                        </div>
+                                    )}
+                                    <div className="text-center">
+                                        <img
+                                        src={getAvatarUrl(punter.avatar_url)}
+                                        alt={punter.username}
+                                        className="rounded-circle mb-3 border border-3 border-warning"
+                                        style={{ width: '80px', height: '80px', objectFit: 'cover' }}
+                                        />
+                                        <h5 className="fw-bold mb-1">{punter.username}</h5>
+                                        {punter.is_tie ? (
+                                            <span className="badge bg-warning text-dark mb-2">Tie with #{(index - 1) + 1}</span>
+                                        ) : (
+                                            <span className="badge bg-primary mb-2">#{punter.rank}</span>
+                                        )}
+                                        <p className="text-white small mb-2">#{index + 1} Match Analyst</p>
+                                    </div>
+                                    <div className="d-flex justify-content-between align-items-center px-2 mt-3">
+                                        <div className="text-center">
+                                            <small className="text-white">Win Rate</small>
+                                            <div className="fs-5 fw-bold text-success">{punter.weekly_win_rate}%</div>
+                                        </div>
+                                        <div className="text-center">
+                                            <small className="text-white">Bets</small>
+                                            <div className="fs-5 fw-bold text-info">{punter.total_bets}</div>
+                                        </div>
+                                        <div className="text-center">
+                                            <small className="text-white">Subscribers</small>
+                                            <div className="fs-5 fw-bold text-warning">{punter.subscribers_count}</div>
+                                        </div>
+                                    </div>
+                                    <div className="text-center mt-3">
+                                        <a
+                                        href={route('punters.show.guest', punter.username)}
+                                        className="btn btn-outline-warning btn-sm rounded-pill px-3"
+                                        >
+                                        View Profile
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            );
+                        })}
+                        </Slider>
                         <div className="text-center mt-4">
                             <Link href={route('punters.index.guest')} className="btn btn-outline-warning rounded-pill px-4">
                                 View All Punters
@@ -709,7 +802,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                 <div className="modal-dialog">
                     <div className="modal-content">
                         <div className="modal-header">
-                            <h5 className="modal-title">Register</h5>
+                            <h5 className="modal-title">Create An Account</h5>
                             <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                         </div>
                         <div className="modal-body">
@@ -763,7 +856,7 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                                     )}
                                 </div>
 
-                                <div className="mb-5">
+                                <div className="mb-3">
                                     <label className="form-label">Confirm Password</label>
                                     <div className="input-group">
                                         <input
@@ -787,11 +880,23 @@ const Home = ({ status, errors, registeredUsersCount, onlineUsersCount, winningB
                                     )}
                                 </div>
 
-                                <button type="submit" className="btn btn-brand w-100" disabled={registerProcessing}>
+                                <div className="form-check mb-5">
+                                    <input
+                                        className="form-check-input"
+                                        type="checkbox"
+                                        id="ageCheckbox"
+                                        checked={is18Confirmed}
+                                        onChange={(e) => setIs18Confirmed(e.target.checked)}
+                                    />
+                                    <label className="form-check-label" htmlFor="ageCheckbox">
+                                        I confirm that I am 18 years or older
+                                    </label>
+                                </div>
+
+                                <button type="submit" className="btn btn-brand w-100" disabled={registerProcessing || !is18Confirmed}>
                                     {registerProcessing ? 'Registering...' : 'Register'}
                                 </button>
                             </form>
-
 
                         </div>
                     </div>

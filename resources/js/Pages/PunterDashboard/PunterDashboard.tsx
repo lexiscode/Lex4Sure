@@ -181,7 +181,7 @@ const PunterDashboard = ({ user, bets, balance, referral_code, referral_count, s
                 <div className="position-absolute top-0 end-0 p-4 z-3 d-flex align-items-center gap-3 flex-wrap">
                     {/* Bet Mode Button */}
                     {subscription_status ? (
-                        <Link href={route('both-odds-profit.index')} className="btn btn-outline-info d-flex align-items-center gap-2 px-3 py-2">
+                        <Link href={route('dual-profit-mode.index')} className="btn btn-outline-info d-flex align-items-center gap-2 px-3 py-2">
                             🎯 Enter Bet Modes
                         </Link>
                     ) : (

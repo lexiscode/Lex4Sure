@@ -218,6 +218,7 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
                                             <option value="default">Default</option>
                                             <option value="top_win_bet_rate">Top Win/Bet Rate</option>
                                             <option value="raw_win_rate">Raw Win Rate</option>
+                                            <option value="weekly_longest_streak">Longest Streak (Weekly)</option>
                                             <option value="most_bets_weekly">Most Bets (Weekly)</option>
                                             <option value="most_bets_monthly">Most Bets (Monthly)</option>
                                             <option value="most_subscribers">Most Subscribers</option>
