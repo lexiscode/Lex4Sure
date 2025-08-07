@@ -10,7 +10,7 @@ import BackToTop from '@/Components/BackToTop';
 
 
 interface PunterDirectoryProps {
-    punters: PaginatedPunters & { filter?: string };
+    punters: PaginatedPunters & { filter?: string; query?: string; };
     subscription_expiry?: string;
     errors: Record<string, string[]>;
     status?: string;
@@ -28,6 +28,8 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [showLoginPassword, setShowLoginPassword] = useState(false);
+
+    const [searchQuery, setSearchQuery] = useState(punters?.query ?? '');
 
     const { data: formData, setData, post, processing, reset, data: registerData,
         setData: setRegisterData,
@@ -129,24 +131,51 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
 
                             {isAuthenticated ? (
                                 <>
-                                    <div className="d-flex justify-content-end align-items-center gap-2 mb-4">
-                                        <span className="text-white fw-semibold">Filter by:</span>
-                                        <select
-                                            className="form-select w-auto d-inline-block bg-dark text-white border-secondary"
-                                            onChange={(e) => {
-                                            const sort = e.target.value;
-                                            window.location.href = `${route('punters.index')}?sort=${sort}`;
+                                    <div className="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 mb-4">
+                                        {/* Search Form */}
+                                        <form
+                                            onSubmit={(e) => {
+                                                e.preventDefault();
+                                                router.get(route('punters.search'), { q: searchQuery }, {
+                                                    preserveScroll: true,
+                                                    only: ['punters'],
+                                                });
                                             }}
-                                            value={punters?.filter || 'default'}
+                                            className="d-flex align-items-center gap-2 w-auto justify-content-center"
                                         >
-                                            <option value="default">Default</option>
-                                            <option value="top_win_bet_rate">Top Win/Bet Rate</option>
-                                            <option value="raw_win_rate">Raw Win Rate</option>
-                                            <option value="most_bets_weekly">Most Bets (Weekly)</option>
-                                            <option value="most_bets_monthly">Most Bets (Monthly)</option>
-                                            <option value="most_subscribers">Most Subscribers</option>
-                                            <option value="new_punters">New Punters</option>
-                                        </select>
+                                            <input
+                                                type="text"
+                                                className="form-control custom-input border-secondary rounded-pill px-4 py-2"
+                                                placeholder="🔍 Search by (user)name..."
+                                                value={searchQuery}
+                                                onChange={(e) => setSearchQuery(e.target.value)}
+                                            />
+                                            <button type="submit" className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                                                Search
+                                            </button>
+                                        </form>
+
+                                        {/* Filter Dropdown */}
+                                        <div className="d-flex align-items-center gap-2">
+                                            <span className="text-white fw-semibold">Filter by:</span>
+                                            <select
+                                                className="form-select w-auto d-inline-block bg-dark text-white border-secondary"
+                                                onChange={(e) => {
+                                                    const sort = e.target.value;
+                                                    window.location.href = `${route('punters.index.guest')}?sort=${sort}`;
+                                                }}
+                                                defaultValue={punters?.filter || 'default'}
+                                            >
+                                                <option value="default">Default</option>
+                                                <option value="top_win_bet_rate">Top Win/Bet Rate</option>
+                                                <option value="raw_win_rate">Raw Win Rate</option>
+                                                <option value="weekly_longest_streak">Longest Streak (Weekly)</option>
+                                                <option value="most_bets_weekly">Most Bets (Weekly)</option>
+                                                <option value="most_bets_monthly">Most Bets (Monthly)</option>
+                                                <option value="most_subscribers">Most Subscribers</option>
+                                                <option value="new_punters">New Punters</option>
+                                            </select>
+                                        </div>
                                     </div>
 
                                     {displayedPunters.map((punter) => (
@@ -205,25 +234,51 @@ const PunterDirectory = ({ punters, errors, status }: PunterDirectoryProps) => {
                                 </>
                             ) : (
                                 <>
-                                    <div className="d-flex justify-content-end align-items-center gap-2 mb-4">
-                                        <span className="text-white fw-semibold">Filter by:</span>
-                                        <select
-                                            className="form-select w-auto d-inline-block bg-dark text-white border-secondary"
-                                            onChange={(e) => {
-                                            const sort = e.target.value;
-                                            window.location.href = `${route('punters.index.guest')}?sort=${sort}`;
+                                    <div className="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 mb-4">
+                                        {/* Search Form */}
+                                        <form
+                                            onSubmit={(e) => {
+                                                e.preventDefault();
+                                                router.get(route('punters.search.guest'), { q: searchQuery }, {
+                                                    preserveScroll: true,
+                                                    only: ['punters'],
+                                                });
                                             }}
-                                            defaultValue={punters?.filter || 'default'}
+                                            className="d-flex align-items-center gap-2 w-auto justify-content-center"
                                         >
-                                            <option value="default">Default</option>
-                                            <option value="top_win_bet_rate">Top Win/Bet Rate</option>
-                                            <option value="raw_win_rate">Raw Win Rate</option>
-                                            <option value="weekly_longest_streak">Longest Streak (Weekly)</option>
-                                            <option value="most_bets_weekly">Most Bets (Weekly)</option>
-                                            <option value="most_bets_monthly">Most Bets (Monthly)</option>
-                                            <option value="most_subscribers">Most Subscribers</option>
-                                            <option value="new_punters">New Punters</option>
-                                        </select>
+                                            <input
+                                                type="text"
+                                                className="form-control custom-input border-secondary rounded-pill px-4 py-2"
+                                                placeholder="🔍 Search by (user)name..."
+                                                value={searchQuery}
+                                                onChange={(e) => setSearchQuery(e.target.value)}
+                                            />
+                                            <button type="submit" className="btn btn-brand px-4 py-2 rounded-pill fw-bold">
+                                                Search
+                                            </button>
+                                        </form>
+
+                                        {/* Filter Dropdown */}
+                                        <div className="d-flex align-items-center gap-2">
+                                            <span className="text-white fw-semibold">Filter by:</span>
+                                            <select
+                                                className="form-select w-auto d-inline-block bg-dark text-white border-secondary"
+                                                onChange={(e) => {
+                                                    const sort = e.target.value;
+                                                    window.location.href = `${route('punters.index.guest')}?sort=${sort}`;
+                                                }}
+                                                defaultValue={punters?.filter || 'default'}
+                                            >
+                                                <option value="default">Default</option>
+                                                <option value="top_win_bet_rate">Top Win/Bet Rate</option>
+                                                <option value="raw_win_rate">Raw Win Rate</option>
+                                                <option value="weekly_longest_streak">Longest Streak (Weekly)</option>
+                                                <option value="most_bets_weekly">Most Bets (Weekly)</option>
+                                                <option value="most_bets_monthly">Most Bets (Monthly)</option>
+                                                <option value="most_subscribers">Most Subscribers</option>
+                                                <option value="new_punters">New Punters</option>
+                                            </select>
+                                        </div>
                                     </div>
 
                                     {punters.data.map((punter) => (

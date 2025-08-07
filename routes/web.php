@@ -38,6 +38,7 @@ Route::middleware('guest')->group(function () {
     Route::post('reset-password', [PasswordResetController::class, 'store'])->name('reset-password.store');
 
     Route::get('/guest/punters', [PunterController::class, 'index'])->name('punters.index.guest');
+    Route::get('/guest/punters/search', [PunterController::class, 'search'])->name('punters.search.guest');
     Route::get('/guest/punters/{username}', [PunterController::class, 'show'])->name('punters.show.guest');
 
 });
@@ -83,6 +84,7 @@ Route::middleware(['auth', 'role:punter'])->group(function () {
 Route::middleware('auth')->group(function () {
 
     Route::get('/punters', [PunterController::class, 'index'])->name('punters.index');
+    Route::get('/punters/search', [PunterController::class, 'search'])->name('punters.search');
     Route::get('/punters/{username}', [PunterController::class, 'show'])->name('punters.show');
     Route::post('/subscribe-to-punter', [UserToPunterSubscriptionController::class, 'store'])->name('subscribe-to-punter');
 

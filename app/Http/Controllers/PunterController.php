@@ -184,6 +184,55 @@ class PunterController extends Controller
 
     }
 
+    public function search(Request $request)
+    {
+        $query = $request->input('q');
+
+        $punters = User::where('role', 'punter')
+            ->withCount([
+                'subscribers' => function ($q) {
+                    $q->where('is_active', true);
+                },
+                'bets',
+            ])
+            ->with('punterProfile', 'bets')
+            ->when($query, function ($q) use ($query) {
+                $q->where(function ($sub) use ($query) {
+                    $sub->where('username', 'like', "%{$query}%")
+                        ->orWhere('first_name', 'like', "%{$query}%")
+                        ->orWhere('last_name', 'like', "%{$query}%");
+                });
+            })
+            ->paginate(20)
+            ->withQueryString();
+
+        // Transform the paginated result
+        $transformed = $punters->getCollection()->map(function ($punter) {
+            return [
+                'id' => $punter->id,
+                'first_name' => $punter->first_name,
+                'last_name' => $punter->last_name,
+                'username' => $punter->username,
+                'bio' => $punter->punterProfile->bio ?? null,
+                'subscriber_count' => $punter->subscribers_count ?? 0,
+                'bets_count' => $punter->bets_count ?? 0,
+                'avg_win_rate' => $punter->calculateWinRate(),
+                'avatar_url' => $punter->punterProfile->avatar_url
+                    ? asset('storage/' . $punter->punterProfile->avatar_url)
+                    : asset('images/default-avatar.png'),
+            ];
+        });
+
+        // Replace original collection with transformed one
+        $punters->setCollection($transformed);
+
+        return Inertia::render('Punters/PunterDirectory', [
+            'punters' => $punters->toArray() + [
+                'query' => $query,
+            ],
+        ]);
+    }
+
     public function show(string $username)
     {
         $punter = User::where('username', $username)
