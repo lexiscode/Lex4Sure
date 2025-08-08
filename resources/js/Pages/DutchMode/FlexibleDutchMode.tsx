@@ -18,9 +18,10 @@ import { toast } from 'react-toastify';
 interface FlexibleDutchModeProps {
     results?: DutchModeResults;
     subscription_expiry?: string;
+    expected_win: string[];
 }
 
-const FlexibleDutchMode = ({ results, subscription_expiry }: FlexibleDutchModeProps) => {
+const FlexibleDutchMode = ({ results, subscription_expiry, expected_win }: FlexibleDutchModeProps) => {
     const shareRef = useRef<HTMLDivElement>(null);
     const [showPlaceBetModal, setShowPlaceBetModal] = useState(false);
 
@@ -33,7 +34,7 @@ const FlexibleDutchMode = ({ results, subscription_expiry }: FlexibleDutchModePr
         league_title: '',
         date_time: '',
         bet_stakes: [
-            { stake: '', bet_type: '', odd: '' }
+            { stake: '', bet_type: '', odd: '', expected_win: '', stoploss: '' }
         ],
     });
 
@@ -105,7 +106,7 @@ const FlexibleDutchMode = ({ results, subscription_expiry }: FlexibleDutchModePr
 
     const issValid = data.home_team && data.away_team && data.date_time && data.bet_stakes.length > 0;
     const addBetStake = () => {
-        setData('bet_stakes', [...data.bet_stakes, { stake: '', bet_type: '', odd: '' }]);
+        setData('bet_stakes', [...data.bet_stakes, { stake: '', bet_type: '', odd: '', expected_win: '', stoploss: '' }]);
     };
     const removeBetStake = (index: number) => {
         const updated = [...data.bet_stakes];
@@ -145,7 +146,7 @@ const FlexibleDutchMode = ({ results, subscription_expiry }: FlexibleDutchModePr
             </div>
 
             <div className="container py-5 bet-calculator">
-                <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lex4ure</span> Odds</h1>
+                <h1 className="mb-3 fw-bold display-4 text-center"><span className="brand-highlight">Lex4ure</span> Modes</h1>
                 <h5 className="text-center mb-5">(Capital-Retention Dutch Mode)</h5>
 
                 <div className="d-flex justify-content-center">
@@ -255,6 +256,7 @@ const FlexibleDutchMode = ({ results, subscription_expiry }: FlexibleDutchModePr
 
                                     {data.bet_stakes.map((stake, index) => (
                                         <div className="row g-3 mb-3" key={index}>
+
                                             <div className="col-md-4">
                                                 <label className="form-label">Stake (₦)</label>
                                                 <input
@@ -267,6 +269,7 @@ const FlexibleDutchMode = ({ results, subscription_expiry }: FlexibleDutchModePr
                                                     <div className="text-danger small mt-1">{errors[`bet_stakes.${index}.stake`]}</div>
                                                 )}
                                             </div>
+
                                             <div className="col-md-4">
                                                 <label className="form-label">Bet Type</label>
                                                 <input
@@ -280,7 +283,8 @@ const FlexibleDutchMode = ({ results, subscription_expiry }: FlexibleDutchModePr
                                                     <div className="text-danger small mt-1">{errors[`bet_stakes.${index}.bet_type`]}</div>
                                                 )}
                                             </div>
-                                            <div className="col-md-3">
+
+                                            <div className="col-md-4">
                                                 <label className="form-label">Odd</label>
                                                 <input
                                                     type="number"
@@ -292,8 +296,47 @@ const FlexibleDutchMode = ({ results, subscription_expiry }: FlexibleDutchModePr
                                                     <div className="text-danger small mt-1">{errors[`bet_stakes.${index}.odd`]}</div>
                                                 )}
                                             </div>
-                                            <div className="col-md-1 d-flex align-items-end">
-                                                <button type="button" className="btn btn-danger btn-sm" onClick={() => removeBetStake(index)}>🗑</button>
+
+                                            <div className="col-md-4">
+                                                <label className="form-label">Expected Win (Optional)</label>
+                                                <select
+                                                    className="form-control custom-input"
+                                                    value={stake.expected_win}
+                                                    onChange={e => updateBetStake(index, 'expected_win', e.target.value)}
+                                                >
+                                                    <option value="">Select expected win</option>
+                                                    {expected_win.map((win, idx) => (
+                                                        <option key={idx} value={win}>
+                                                            {win}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                                {errors[`bet_stakes.${index}.expected_win`] && (
+                                                    <div className="text-danger small mt-1">{errors[`bet_stakes.${index}.expected_win`]}</div>
+                                                )}
+                                            </div>
+
+                                            <div className="col-md-4">
+                                                <label className="form-label">Stop-loss (Optional)</label>
+                                                <input
+                                                    type="number"
+                                                    className="form-control custom-input"
+                                                    value={stake.stoploss}
+                                                    onChange={e => updateBetStake(index, 'stoploss', e.target.value)}
+                                                />
+                                                {errors[`bet_stakes.${index}.stoploss`] && (
+                                                    <div className="text-danger small mt-1">{errors[`bet_stakes.${index}.stoploss`]}</div>
+                                                )}
+                                            </div>
+
+                                            <div className="col-md-4 d-flex align-items-end">
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-danger btn-sm ms-auto"
+                                                    onClick={() => removeBetStake(index)}
+                                                >
+                                                    🗑
+                                                </button>
                                             </div>
                                         </div>
                                     ))}

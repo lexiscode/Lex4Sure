@@ -16,7 +16,7 @@ final class BetStake extends Model
     protected $table = AppPrefixEnum::PUNTER_MODULE->value.'__punter_bet_stakes';
 
     protected $fillable = [
-        'bet_id', 'stake', 'bet_type', 'odd'
+        'bet_id', 'stake', 'bet_type', 'odd', 'expected_win', 'stoploss'
     ];
 
     protected $relations = [

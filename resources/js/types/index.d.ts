@@ -48,6 +48,8 @@ export interface BetStake {
     stake: number;
     bet_type: string;
     odd: number;
+    expected_win: string[];
+    stoploss: string;
 }
 
 export interface Bet {

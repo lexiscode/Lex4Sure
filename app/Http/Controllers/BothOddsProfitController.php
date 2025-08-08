@@ -3,19 +3,24 @@
 namespace App\Http\Controllers;
 
 use Inertia\Inertia;
+use App\Actions\BetService;
 use App\Traits\HandlesSubscriptionStatus;
 use App\Http\Requests\BothOddsProfitRequest;
 
-class BothOddsProfitController extends Controller
+final class BothOddsProfitController extends Controller
 {
     use HandlesSubscriptionStatus;
+
+    public function __construct(
+        private readonly BetService $betService
+    ) {}
 
     public function index()
     {
         $subscriptionData = $this->getSubscriptionStatusAndExpiry(auth()->user());
-        return Inertia::render('BothOddsProfit/BothOddsProfit', [
+        return Inertia::render('BothOddsProfit/BothOddsProfit', array_merge([
             'subscription_expiry' => $subscriptionData['expiry'],
-        ]);
+        ], $this->betService->optionsForForm()));
     }
 
     public function calculate(BothOddsProfitRequest $request)

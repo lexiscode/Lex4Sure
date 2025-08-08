@@ -11,6 +11,7 @@ use App\Http\Requests\BetRequest;
 use Illuminate\Support\Facades\DB;
 use App\Repositories\BetRepository;
 use App\Actions\PaginatorServiceInterface;
+use App\Enums\ExpectedWinEnum;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 
@@ -29,7 +30,7 @@ final readonly class BetService
 
     /**
      * @throws Exception
-     */
+    */
     public function store(BetRequest $request): void
     {
         DB::transaction(function () use ($request): void {
@@ -45,6 +46,13 @@ final readonly class BetService
                 $this->handleBetStakes($bet, $betStakes);
             }
         });
+    }
+
+    public function optionsForForm(): array
+    {
+        return [
+            'expected_win' => ExpectedWinEnum::values(),
+        ];
     }
 
     /**
@@ -100,6 +108,8 @@ final readonly class BetService
                 'stake' => $betStake['stake'],
                 'bet_type' => $betStake['bet_type'],
                 'odd' => $betStake['odd'],
+                'expected_win' => $betStake['expected_win'],
+                'stoploss' => $betStake['stoploss'],
             ]);
         }
     }
