@@ -113,6 +113,17 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
                 <h5 className="text-center mb-5">(Safe Mode)</h5>
 
                 <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">
+                    <div className="d-flex justify-content-center mb-3">
+                        <button
+                            type="button"
+                            className="btn btn-link p-0 text-info fs-4"
+                            data-bs-toggle="modal"
+                            data-bs-target="#saveModeInfoModal"
+                            title="What is Safe Mode?"
+                        >
+                            <i className="bi bi-info-circle-fill"></i>
+                        </button>
+                    </div>
                     <SafeModeFields
                         data={data}
                         setData={setData}
@@ -256,7 +267,76 @@ const SafeMode = ({ results, subscription_expiry }: SafeModeProps) => {
                         </div>
                     </div>
                 </div>
+
+
+
             )}
+
+            {/* Info Guide Modal */}
+            <div
+                className="modal fade"
+                id="saveModeInfoModal"
+                tabIndex={-1}
+                aria-labelledby="saveModeInfoModalLabel"
+                aria-hidden="true"
+            >
+                <div className="modal-dialog modal-lg modal-dialog-centered">
+                    <div className="modal-content bg-dark text-white border-secondary">
+                        <div className="modal-header">
+                            <h5 className="modal-title fw-bold" id="saveModeInfoModalLabel">Safe Mode Guide</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div className="modal-body">
+                            <p>
+                                Safe Mode is designed to <b>protect your capital</b> when betting on two outcomes - especially when one outcome feels more likely, but the other has a significantly higher odd. It allows you to <b>minimize your loss</b> if the unexpected happens.
+                            </p>
+
+                            <table className="table table-bordered table-dark table-striped mt-4">
+                                <thead>
+                                    <tr>
+                                        <th>Outcome</th>
+                                        <th>Odds Set</th>
+                                        <th>Capital</th>
+                                        <th>Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td className="text-success fw-bold">✅ Guaranteed Profit</td>
+                                        <td>(1.50, 40.00), (2.00, 50.00)</td>
+                                        <td>₦10,000</td>
+                                        <td>Gap OK, stakes valid.</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-danger fw-bold">❌ Odds Gap Too Tight</td>
+                                        <td>(1.50, 30.00), (2.00, 34.00)</td>
+                                        <td>₦10,000</td>
+                                        <td>Gap &lt; 35</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div className="mt-4">
+                                <h6 className="fw-bold">✅ Use This Mode When:</h6>
+                                <ul>
+                                    <li>You’re highly confident in one outcome, but the other pays big.</li>
+                                    <li>You are betting with a fixed capital and want to control risk.</li>
+                                    <li>You want to exploit large odd gaps.</li>
+                                    <li>You prefer lower risk betting system.</li>
+                                    <li>You tired of unexpected losses.</li>
+                                </ul>
+
+                                <h6 className="fw-bold mt-3">🚫 Avoid This Mode When:</h6>
+                                <ul>
+                                    <li>The odds gap is too small (less than 35). It becomes mathematically unprofitable.</li>
+                                    <li>You are trying to chase high risk single bets. This is a <b>safety-first strategy</b>, not a bettors shortcut.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </InnerLayout>
     );
 };

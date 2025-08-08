@@ -120,7 +120,7 @@ const StopLossModeFields = ({
                     onChange={(e) => setData('max_stop_loss', e.target.value)}
                 />
                 {results?.stop_loss_min && results?.stop_loss_max && (
-                    <div className="form-text text-muted small">
+                    <div className="form-text text-danger small">
                         Acceptable range: ₦{formatCurrency(results.stop_loss_min)} – ₦{formatCurrency(results.stop_loss_max)}
                     </div>
                 )}

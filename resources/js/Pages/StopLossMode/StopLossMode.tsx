@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import { useForm, Head, usePage } from '@inertiajs/react';
-import { User } from 'lucide-react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import CountdownTimer from '@/Components/CountdownTimer';
 import StopLossResultBreakdown from '@/Components/StopLossResultBreakdown';
@@ -115,6 +114,17 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
                 <h5 className="text-center mb-5">(Stop-Loss Mode)</h5>
 
                 <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">
+                    <div className="d-flex justify-content-center mb-3">
+                        <button
+                            type="button"
+                            className="btn btn-link p-0 text-info fs-4"
+                            data-bs-toggle="modal"
+                            data-bs-target="#stoplossModeInfoModal"
+                            title="What is Stoploss Mode?"
+                        >
+                            <i className="bi bi-info-circle-fill"></i>
+                        </button>
+                    </div>
                     <StopLossModeFields
                         data={data}
                         setData={setData}
@@ -260,6 +270,92 @@ const StopLossMode = ({ results, subscription_expiry }: StopLossModeProps) => {
                     </div>
                 </div>
             )}
+
+            {/* Info Guide Modal */}
+            <div
+                className="modal fade"
+                id="stoplossModeInfoModal"
+                tabIndex={-1}
+                aria-labelledby="stoplossModeInfoModal"
+                aria-hidden="true"
+            >
+                <div className="modal-dialog modal-lg modal-dialog-centered">
+                    <div className="modal-content bg-dark text-white border-secondary">
+                        <div className="modal-header">
+                            <h5 className="modal-title fw-bold" id="stoplossModeInfoModal">Safe Mode Guide</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div className="modal-body">
+                            <p>
+                                Stop-Loss Mode is designed for users who want to bet <b>confidently on one outcome</b>, while still protecting themselves from a <b>massive loss</b> if the unexpected happens.
+                                It gives you a smart stake split that <b>maximizes profit</b> on your expected pick while <b>capping your potential loss</b> to a custom stop-loss limit.
+                            </p>
+
+                            <table className="table table-bordered table-dark table-striped mt-4">
+                                <thead>
+                                    <tr>
+                                        <th>Outcome</th>
+                                        <th>Odds Set</th>
+                                        <th>Expected Win</th>
+                                        <th>Stop-loss</th>
+                                        <th>Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td className="text-success fw-bold">✅ Guaranteed Profit</td>
+                                        <td>(2.00, 40.00), (3.00, 15.00)</td>
+                                        <td>low / high</td>
+                                        <td>range given</td>
+                                        <td>Profit &gt; Stoploss</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-danger fw-bold">❌ Unfavorable Combo</td>
+                                        <td>(1.50, 6.00), (2.00, 7.00)</td>
+                                        <td>low</td>
+                                        <td>no range given</td>
+                                        <td>Profit &lt; Stoploss</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-success fw-bold">✅ Valid Combo</td>
+                                        <td>(1.50, 6.00), (2.00, 7.00)</td>
+                                        <td>high</td>
+                                        <td>range given</td>
+                                        <td>Profit &gt; Stoploss</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-success fw-bold">❌ No Profit on Expected</td>
+                                        <td>(1.40, 2.00), (1.80, 2.20)</td>
+                                        <td>low / high</td>
+                                        <td>no range given</td>
+                                        <td>Profit &lt;= 0 or Stake split becomes -ve</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div className="mt-4">
+                                <h6 className="fw-bold">✅ Use This Mode When:</h6>
+                                <ul>
+                                    <li>You strongly believe one outcome will win.</li>
+                                    <li>You want to control the worst-case scenario.</li>
+                                    <li>You want to maximize expected profit while covering your risk.</li>
+                                    <li>You're betting on a favorite but not fully ignoring the underdogs.</li>
+                                    <li>You're emotionally or financially risk-aware.</li>
+                                </ul>
+
+                                <h6 className="fw-bold mt-3">🚫 Avoid This Mode When:</h6>
+                                <ul>
+                                    <li>You <b>don't care</b> about your capital or minimizing loss.</li>
+                                    <li>The odds are <b>too close</b> and don't give enough return.</li>
+                                    <li>You set a stoploss that's too high than the given range, it will invalidate the logic.</li>
+                                    <li>You're not betting based on analysis and just betting wildly.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </InnerLayout>
     );
 };

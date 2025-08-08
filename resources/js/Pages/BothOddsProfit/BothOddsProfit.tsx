@@ -96,6 +96,19 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
 
                 {/* This component handles the form fields section*/}
                 <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box">
+
+                    <div className="d-flex justify-content-center mb-3">
+                        <button
+                            type="button"
+                            className="btn btn-link p-0 text-info fs-4"
+                            data-bs-toggle="modal"
+                            data-bs-target="#dualProfitInfoModal"
+                            title="What is Dual-Profit Mode?"
+                        >
+                            <i className="bi bi-info-circle-fill"></i>
+                        </button>
+                    </div>
+
                     <DualFormFields
                         data={data}
                         setData={setData}
@@ -244,6 +257,79 @@ const BothOddsProfit = ({ results, subscription_expiry  }: BothOddsProfitProps) 
                     </div>
                 </div>
             )}
+
+            {/* Info Guide Modal */}
+            <div
+                className="modal fade"
+                id="dualProfitInfoModal"
+                tabIndex={-1}
+                aria-labelledby="dualProfitInfoModalLabel"
+                aria-hidden="true"
+            >
+                <div className="modal-dialog modal-lg modal-dialog-centered">
+                    <div className="modal-content bg-dark text-white border-secondary">
+                        <div className="modal-header">
+                            <h5 className="modal-title fw-bold" id="dualProfitInfoModalLabel">Dual-Profit Mode Guide</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div className="modal-body">
+                            <p>
+                                <strong>Dual-Profit (or Both Odds Profit)</strong> mode is designed for smart bettors who want to <u>guarantee profit</u> no matter which of two outcomes wins - by balancing their stake across both odds in a strategic way.
+                            </p>
+
+                            <table className="table table-bordered table-dark table-striped mt-4">
+                                <thead>
+                                    <tr>
+                                        <th>Outcome</th>
+                                        <th>Odds Set</th>
+                                        <th>Capital</th>
+                                        <th>Reason</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td className="text-success fw-bold">✅ Guaranteed Profit</td>
+                                        <td>(2.00, 5.00), (3.00, 10.00)</td>
+                                        <td>₦10,000</td>
+                                        <td>Dual profit logic valid</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-danger fw-bold">❌ No Overlap (Loss Risk)</td>
+                                        <td>(1.80, 2.00), (1.50, 1.85)</td>
+                                        <td>₦10,000</td>
+                                        <td>No guaranteed profit</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-danger fw-bold">❌ Extreme Gap</td>
+                                        <td>(1.50, 200.00), (2.00, 500.00)</td>
+                                        <td>₦10,000</td>
+                                        <td>Rejected due to unstable range</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div className="mt-4">
+                                <h6 className="fw-bold">✅ Use This Mode When:</h6>
+                                <ul>
+                                    <li>You’ve found two outcomes with a <strong>decent odds gap</strong> (e.g. 2.00 vs 5.00)</li>
+                                    <li>You want <strong>safe, low-risk, guaranteed profit</strong></li>
+                                    <li>You have <strong>moderate capital</strong> and want predictable results</li>
+                                    <li>You’ve spotted a <strong>bookmaker’s mispricing</strong></li>
+                                    <li>You just care about <strong>profit</strong> - not who wins</li>
+                                </ul>
+
+                                <h6 className="fw-bold mt-3">🚫 Avoid This Mode When:</h6>
+                                <ul>
+                                    <li>The odds are <strong>too close</strong> (e.g. 1.70 vs 1.90)</li>
+                                    <li>The odds have an <strong>extreme gap</strong> (e.g. 2.00 vs 500.00)</li>
+                                    <li>You’re aiming for <strong>high-risk, high-reward</strong> bets</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </InnerLayout>
 
     );

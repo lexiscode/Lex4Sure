@@ -152,6 +152,17 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
 
                 <div className="d-flex justify-content-center">
                     <form onSubmit={handleSubmit} className="shadow-sm p-4 result-box" style={{ maxWidth: '900px', width: '100%' }}>
+                        <div className="d-flex justify-content-center mb-3">
+                            <button
+                                type="button"
+                                className="btn btn-link p-0 text-info fs-4"
+                                data-bs-toggle="modal"
+                                data-bs-target="#dutchModeInfoModal"
+                                title="What is Dutch Mode?"
+                            >
+                                <i className="bi bi-info-circle-fill"></i>
+                            </button>
+                        </div>
                         <DutchModeFields
                             data={data}
                             setData={setData}
@@ -307,6 +318,83 @@ const DutchMode = ({ results, subscription_expiry }: DutchModeProps) => {
                     </div>
                 </div>
             )}
+
+            {/* Info Guide Modal */}
+            <div
+                className="modal fade"
+                id="dutchModeInfoModal"
+                tabIndex={-1}
+                aria-labelledby="dutchModeInfoModal"
+                aria-hidden="true"
+            >
+                <div className="modal-dialog modal-lg modal-dialog-centered">
+                    <div className="modal-content bg-dark text-white border-secondary">
+                        <div className="modal-header">
+                            <h5 className="modal-title fw-bold" id="dutchModeInfoModal">Dutch Mode Guide</h5>
+                            <button type="button" className="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div className="modal-body">
+                            <p>
+                                Dutching Mode is ideal when you're trying to <b>spread your risk across multiple possible outcomes</b> while ensuring a <b>guaranteed, equal profit</b> - no matter which outcome wins.
+                            </p>
+
+                            <table className="table table-bordered table-dark table-striped mt-4">
+                                <thead>
+                                    <tr>
+                                        <th>Outcome</th>
+                                        <th>2 Odds Set</th>
+                                        <th>3 Odds Set</th>
+                                        <th>4 Odds Set</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td className="text-success fw-bold">✅ Equal Profits Generated</td>
+                                        <td>(2.10, 3.90)</td>
+                                        <td>(2.00, 3.50, 5.00)</td>
+                                        <td>(3.00, 4.00, 5.00, 6.00), (2.80, 3.60, 5.00, 7.50), (2.70, 3.50, 5.50, 9.00)</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-danger fw-bold">❌ Unfavorable Combo</td>
+                                        <td>(1.50, 2.0)</td>
+                                        <td>(1.40, 2.20, 3.00)</td>
+                                        <td>(2.10, 3.40, 4.20, 6.50)</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-danger fw-bold">❌ Payout variance too high</td>
+                                        <td>(1.60, 5.00)</td>
+                                        <td>(1.50, 2.10, 5.80)</td>
+                                        <td>(1.40, 3.40, 6.20, 9.50)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div className="mt-4">
+                                <h6 className="fw-bold">✅ Use This Mode When:</h6>
+                                <ul>
+                                    <li>You believe more than one outcome has a chance, and you want to cover them.</li>
+                                    <li>You want equal profit or at least your capital back, no matter the result.</li>
+                                    <li>You are not 100% sure which will win.</li>
+                                    <li>All odds are equal or greater than 2.00</li>
+                                    <li>You have decent capital to spread.</li>
+                                    <li>You want to avoid relying on just one outcome.</li>
+                                </ul>
+
+                                <h6 className="fw-bold mt-3">🚫 Avoid This Mode When:</h6>
+                                <ul>
+                                    <li>You have very small capital.</li>
+                                    <li>You are certain of just one outcome winning (other bet modes would be better instead).</li>
+                                    <li>The payout varies too much.</li>
+                                </ul>
+                                <p>
+                                    <b>NOTE:</b> If you are on the flexible dutch mode, there's no profit at all, only capital is protected, and it advices you the bet capital to use from your main capital.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </InnerLayout>
     );
 };
