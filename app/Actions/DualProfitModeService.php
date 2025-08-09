@@ -16,7 +16,7 @@ final readonly class DualProfitModeService
 
         $lowOdd = $subscriberInput['low_odd'] ?? $punterSettings['low_odd'] ?? null;
         $highOdd = $subscriberInput['high_odd'] ?? $punterSettings['high_odd'] ?? null;
-        $capital = $subscriberInput['capital'] ?? $punterSettings['punter_capital'] ?? 0;
+        $capital = $subscriberInput['capital'] ?? $punterSettings['capital'] ?? 0;
 
         $minX = $capital / $lowOdd;
         $maxX = $capital - ($capital / $highOdd);

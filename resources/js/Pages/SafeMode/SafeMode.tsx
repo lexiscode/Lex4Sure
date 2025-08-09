@@ -1,5 +1,5 @@
 import React, {useState, useEffect} from 'react';
-import { useForm, Head, Link, usePage } from '@inertiajs/react';
+import { useForm, Head, Link, usePage, router } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import CountdownTimer from '@/Components/CountdownTimer';
 import StopLossResultBreakdown from '@/Components/StopLossResultBreakdown';
@@ -25,6 +25,8 @@ const SafeMode = ({ results, subscription_expiry, expected_win }: SafeModeProps)
     const [localErrors, setLocalErrors] = React.useState<Partial<typeof data>>({});
 
     const [showPlaceBetModal, setShowPlaceBetModal] = useState(false);
+    const [shareLink, setShareLink] = useState<string | null>(null);
+    const [shareExpiry, setShareExpiry] = useState<string | null>(null);
 
     const { data, setData, post, errors } = useForm({
         capital: '',
@@ -87,6 +89,28 @@ const SafeMode = ({ results, subscription_expiry, expected_win }: SafeModeProps)
         post(route('bets.store'), {
             preserveScroll: true,
             onSuccess: () => setShowPlaceBetModal(false),
+        });
+    };
+
+    const handleGenerateShare = () => {
+        router.post(route('shared-bets.store'), {
+            bet_mode: 'safe_mode',
+            settings: {
+                capital: data.capital,
+                low_odd: data.low_odd,
+                high_odd: data.high_odd,
+                expected_to_win: data.expected_to_win,
+                max_stop_loss: data.max_stop_loss,
+            }
+        }, {
+            preserveScroll: true,
+            onSuccess: (page: any) => {
+                if (page.props.flash?.share_link) {
+                    setShareLink(page.props.flash.share_link);
+                    setShareExpiry(page.props.flash.expires_at);
+                    toast.success('Share link generated!');
+                }
+            }
         });
     };
 
@@ -166,6 +190,29 @@ const SafeMode = ({ results, subscription_expiry, expected_win }: SafeModeProps)
                         🔥 All Bets
                     </Link>
                 </div>
+
+
+                <div className="d-flex justify-content-center text-center pb-5 gap-3 mt-3 flex-wrap">
+                    <button className="btn btn-outline-success" onClick={() => setShowPlaceBetModal(true)}>🔖 Place Bet</button>
+
+                    <button type="button" className="btn btn-outline-primary" onClick={handleGenerateShare}>
+                        📤 Generate Share Link
+                    </button>
+
+                    <Link href={route('safe-mode.index')} className="btn btn-outline-light">
+                        🔥 All Bets
+                    </Link>
+                </div>
+
+                {/* If share link is generated, show it */}
+                {shareLink && (
+                    <div className="alert alert-info mt-2 mb-5 text-center">
+                        Share this link (expires {new Date(shareExpiry!).toLocaleString()}):
+                        <br />
+                        <a href={shareLink} target="_blank" rel="noopener noreferrer">{shareLink}</a>
+                    </div>
+                )}
+
 
                 {/* Social Media Icons */}
                 <div className="d-flex gap-3 justify-content-center">

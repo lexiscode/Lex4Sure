@@ -18,13 +18,13 @@ interface FormFieldsProps {
         high_odd: string;
     }>;
     validate: (field: string, value: string) => void;
-    originalOdds: {
-        low: number;
-        high: number;
+        originalOdds: {
+            low: number;
+            high: number;
     };
 }
 
-const DualFormFields = ({ data, setData, errors, localErrors, validate, originalOdds }: FormFieldsProps) => {
+const DualFormFields = ({ data, setData, errors, localErrors, validate, }: FormFieldsProps) => {
 
     return (
         <div className="row g-4">

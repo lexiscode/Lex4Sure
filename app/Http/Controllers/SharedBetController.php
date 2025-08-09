@@ -6,6 +6,7 @@ use Inertia\Inertia;
 use App\Models\SharedBet;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
+use App\Actions\SafeModeService;
 use Illuminate\Support\Facades\Auth;
 use App\Actions\DualProfitModeService;
 
@@ -16,11 +17,7 @@ class SharedBetController extends Controller
     public function store(Request $request)
     {
         $user = Auth::user();
-
-        $request->validate([
-            'bet_mode' => 'required|string',
-            'settings' => 'required|array',
-        ]);
+        $request->validate(['bet_mode' => ['required', 'string'], 'settings' => ['required', 'array']]);
 
         $uuid = (string) Str::uuid();
 
@@ -122,7 +119,7 @@ class SharedBetController extends Controller
                 break;
 
             case 'safe_mode':
-                $result = app()->make(SafeModeController::class)->calculate($shared->settings_json, $payload);
+                $result = app()->make(SafeModeService::class)->calculate($shared->settings_json, $payload);
                 break;
 
             case 'stoploss_mode':

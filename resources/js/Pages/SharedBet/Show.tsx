@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Head, useForm } from '@inertiajs/react';
+import React from 'react';
+import { Head } from '@inertiajs/react';
 import InnerLayout from '@/Layouts/InnerLayout';
 import DualProfitShared from './DualProfitModeShared/DualProfitMode';
+import SafeModeShared from './SafeModeShared/SafeMode';
 
 interface SharedBetProps {
   sharedBet: {
@@ -29,8 +30,8 @@ const SharedBetShow: React.FC<SharedBetProps> = ({ sharedBet, result }) => {
           <DualProfitShared sharedBet={sharedBet} initialResult={result} />
         )}
 
-        {sharedBet.bet_mode === 'dutch_mode' && (
-          <div>/* TODO: render DutchModeShared component */</div>
+        {sharedBet.bet_mode === 'safe_mode' && (
+          <SafeModeShared sharedBet={sharedBet} initialResult={result} />
         )}
       </div>
 
