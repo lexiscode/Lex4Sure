@@ -14,6 +14,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('subscriptions:deactivate-expired')->everyTenMinutes();
         $schedule->command('user-to-punter-subscriptions:deactivate-expired')->everyTenMinutes();
+        $schedule->command('shared-bets:clear-expired')->monthlyOn(1, '00:00');
     }
 
     /**
