@@ -186,14 +186,6 @@ const SafeMode = ({ results, subscription_expiry, expected_win }: SafeModeProps)
 
                 <div className="d-flex justify-content-center text-center pb-5 gap-3 mt-3 flex-wrap">
                     <button className="btn btn-outline-success" onClick={() => setShowPlaceBetModal(true)}>🔖 Place Bet</button>
-                    <Link href={route('flexible-dutch-mode.index')} className="btn btn-outline-light">
-                        🔥 All Bets
-                    </Link>
-                </div>
-
-
-                <div className="d-flex justify-content-center text-center pb-5 gap-3 mt-3 flex-wrap">
-                    <button className="btn btn-outline-success" onClick={() => setShowPlaceBetModal(true)}>🔖 Place Bet</button>
 
                     <button type="button" className="btn btn-outline-primary" onClick={handleGenerateShare}>
                         📤 Generate Share Link

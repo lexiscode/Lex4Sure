@@ -1,50 +1,47 @@
 import React from 'react';
 import { Head, Link } from '@inertiajs/react';
 import { AlertCircle } from 'lucide-react';
-
+import '../../../css/betCal.css';
 
 export default function Expired({ message }) {
     return (
-        <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-100">
+        <div className="d-flex align-items-center justify-content-center min-vh-100 bg-brand-dark">
             <Head title="Link Expired" />
 
-            <div className="bg-white shadow-2xl rounded-2xl p-10 max-w-lg w-full text-center animate-fadeIn">
-
-                <div className="flex justify-center mb-6">
-                    <div className="bg-purple-100 p-4 rounded-full">
-                        <AlertCircle className="text-purple-600 w-10 h-10" />
+            <div className="card shadow-lg border-0 rounded-4 p-4 text-center" style={{ maxWidth: '500px', backgroundColor: '#1b1833' }}>
+                <div className="mb-4">
+                    <div className="mx-auto d-flex align-items-center justify-content-center rounded-circle border border-brand-yellow" style={{ width: '80px', height: '80px' }}>
+                        <AlertCircle size={40} className="text-brand-yellow" />
                     </div>
                 </div>
 
-                <h1 className="text-2xl font-bold text-gray-900 mb-2">{message}</h1>
-                <p className="text-gray-600 mb-8">
-                    This shared bet link has expired. Contact the punter to get a fresh link.
+                <h1 className="fw-bold text-white">{message}</h1>
+                <p className="text-white mt-3">
+                    This shared bet link has expired. Please contact the punter for a new one.
                 </p>
 
                 <Link
                     href="/user-dashboard"
-                    className="inline-block px-6 py-3 bg-purple-600 text-dark text-lg font-medium rounded-lg shadow-md hover:bg-purple-700 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
+                    className="btn btn-lg mt-4 px-4 py-2 fw-semibold"
+                    style={{
+                        background: 'linear-gradient(90deg, var(--brand-purple), var(--brand-pink))',
+                        color: 'white',
+                        border: 'none',
+                        boxShadow: '0 4px 10px rgba(0,0,0,0.3)'
+                    }}
                 >
                     Go to Dashboard
                 </Link>
 
-                <p className="mt-6 text-sm text-gray-500">
-                    Need help? <a href="/support" className="text-purple-600 hover:underline">Contact Support</a>
-                </p>
+                <div className="mt-4">
+                    <small className="text-white">
+                        Need help?{' '}
+                        <a href="/support" className="text-brand-yellow fw-bold text-decoration-none">
+                            Contact Support
+                        </a>
+                    </small>
+                </div>
             </div>
-
-            {/* Simple animation */}
-            <style>
-                {`
-                    @keyframes fadeIn {
-                        from { opacity: 0; transform: translateY(10px); }
-                        to { opacity: 1; transform: translateY(0); }
-                    }
-                    .animate-fadeIn {
-                        animation: fadeIn 0.4s ease-out forwards;
-                    }
-                `}
-            </style>
         </div>
     );
 }
