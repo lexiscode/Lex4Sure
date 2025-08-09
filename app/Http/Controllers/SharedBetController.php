@@ -44,7 +44,9 @@ class SharedBetController extends Controller
 
         // check expiry
         if ($shared->expires_at && now()->greaterThan($shared->expires_at)) {
-            abort(410, 'This share link has expired.');
+            return Inertia::render('SharedBet/Expired', [
+                'message' => 'This share link has expired.'
+            ]);
         }
 
         // check subscription - ensure viewer is subscribed to punter
