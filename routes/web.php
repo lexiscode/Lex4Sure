@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PunterController;
 use App\Http\Controllers\SafeModeController;
 use App\Http\Controllers\DutchModeController;
+use App\Http\Controllers\SharedBetController;
 use App\Http\Controllers\StopLossModeController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
@@ -87,6 +88,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/punters/search', [PunterController::class, 'search'])->name('punters.search');
     Route::get('/punters/{username}', [PunterController::class, 'show'])->name('punters.show');
     Route::post('/subscribe-to-punter', [UserToPunterSubscriptionController::class, 'store'])->name('subscribe-to-punter');
+
+    Route::post('/shared-bets', [SharedBetController::class, 'store'])->name('shared-bets.store');
+    Route::get('/shared-bets/{uuid}', [SharedBetController::class, 'show'])->name('shared-bets.show');
+    Route::post('/shared-bets/{uuid}/calculate', [SharedBetController::class, 'calculate'])->name('shared-bets.calculate');
+    Route::get('/shared-bets/{uuid}/calculate', function (string $uuid) {return redirect()->route('shared-bets.show', ['uuid' => $uuid]);});
 
     Route::get('/user-dashboard', [UserDashboardController::class, 'index'])->name('user-dashboard.index');
     Route::get('/dashboard-redirect', [DashboardRedirectController::class, 'redirect'])->name('dashboard.redirect');

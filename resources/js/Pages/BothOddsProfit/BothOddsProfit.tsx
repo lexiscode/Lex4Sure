@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useForm, Head, usePage, Link } from '@inertiajs/react';
+import { useForm, Head, usePage, Link, router } from '@inertiajs/react';
 import { BetResult } from '@/types';
 import InnerLayout from '../../Layouts/InnerLayout';
 import '../../../css/betCal.css';
@@ -24,6 +24,8 @@ const BothOddsProfit = ({ results, subscription_expiry, expected_win  }: BothOdd
     const [localErrors, setLocalErrors] = React.useState<Partial<typeof data>>({});
 
     const [showPlaceBetModal, setShowPlaceBetModal] = useState(false);
+    const [shareLink, setShareLink] = useState<string | null>(null);
+    const [shareExpiry, setShareExpiry] = useState<string | null>(null);
 
     const { data, setData, post, errors } = useForm({
         capital: '',
@@ -71,6 +73,31 @@ const BothOddsProfit = ({ results, subscription_expiry, expected_win  }: BothOdd
         post(route('bets.store'), {
             preserveScroll: true,
             onSuccess: () => setShowPlaceBetModal(false),
+        });
+    };
+
+    const handleGenerateShare = () => {
+        router.post(route('shared-bets.store'), {
+            bet_mode: 'dual_profit_mode',
+            settings: {
+                capital: data.capital,
+                low_odd: data.low_odd,
+                high_odd: data.high_odd,
+                home_team: data.home_team,
+                away_team: data.away_team,
+                league_title: data.league_title,
+                date_time: data.date_time,
+                bet_stakes: data.bet_stakes
+            }
+        }, {
+            preserveScroll: true,
+            onSuccess: (page: any) => {
+                if (page.props.flash?.share_link) {
+                    setShareLink(page.props.flash.share_link);
+                    setShareExpiry(page.props.flash.expires_at);
+                    toast.success('Share link generated!');
+                }
+            }
         });
     };
 
@@ -152,10 +179,25 @@ const BothOddsProfit = ({ results, subscription_expiry, expected_win  }: BothOdd
 
                 <div className="d-flex justify-content-center text-center pb-5 gap-3 mt-3 flex-wrap">
                     <button className="btn btn-outline-success" onClick={() => setShowPlaceBetModal(true)}>🔖 Place Bet</button>
+
+                    <button type="button" className="btn btn-outline-primary" onClick={handleGenerateShare}>
+                        📤 Generate Share Link
+                    </button>
+
                     <Link href={route('flexible-dutch-mode.index')} className="btn btn-outline-light">
                         🔥 All Bets
                     </Link>
                 </div>
+
+                {/* If share link is generated, show it */}
+                {shareLink && (
+                    <div className="alert alert-info mt-2 mb-5 text-center">
+                        Share this link (expires {new Date(shareExpiry!).toLocaleString()}):
+                        <br />
+                        <a href={shareLink} target="_blank" rel="noopener noreferrer">{shareLink}</a>
+                    </div>
+                )}
+
 
                 {/* Social Media Icons */}
                 <div className="d-flex gap-3 justify-content-center">

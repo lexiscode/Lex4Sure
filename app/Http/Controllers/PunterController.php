@@ -118,13 +118,13 @@ class PunterController extends Controller
 
             default:
                 $punters = $puntersQuery->paginate(20)->withQueryString()
-                ->filter(function ($punter) {
-                    return $punter->bets->where('result', 'win')->count() > 0;
-                })
-                ->sortByDesc(function ($punter) {
-                    return $punter->calculateWinRate();
-                })
-                ->values();
+                    ->filter(function ($punter) {
+                        return $punter->bets->where('result', 'win')->count() > 0;
+                    })
+                    ->sortByDesc(function ($punter) {
+                        return $punter->calculateWinRate();
+                    })
+                    ->values();
                 break;
         }
 

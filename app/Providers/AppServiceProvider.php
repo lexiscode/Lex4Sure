@@ -31,6 +31,8 @@ class AppServiceProvider extends ServiceProvider
                     'status' => Session::get('status'),
                     'message' => Session::get('message'),
                     'type' => Session::get('type', 'success'), // default to success
+                    'share_link' => Session::get('share_link'),
+                    'expires_at' => Session::get('expires_at'),
                 ];
             },
         ]);
