@@ -2,7 +2,7 @@ SETUP GUIDE:
 
 - Copy `.env.example` into `.env` 
 
-- Create a database manually inside PhpMyAdmin, name it `lex4sure`, then import the .sql file into the database, the file is located in this root of this project repository.
+- Create a database manually inside PhpMyAdmin, name it `lex4ure`, then import the .sql file into the database, the file is located in this root of this project repository.
 
 - Run `composer install`
 
