@@ -12,5 +12,6 @@ enum BetResultEnum: string
 
     case WIN = 'win';
     case LOSE = 'lose';
+    case RECOVERY = 'recovery';
     case PENDING = 'pending';
 }

@@ -28,8 +28,36 @@ class PunterDashboardController extends Controller
 
         $weeklyBets = $user->bets->where('created_at', '>=', now()->subDays(7));
         $monthlyBets = $user->bets->where('created_at', '>=', now()->subMonth());
-        $weeklyRevenue = $weeklyBets->sum('gross_profit') - $weeklyBets->sum('profit');
-        $monthlyRevenue = $monthlyBets->sum('gross_profit') - $monthlyBets->sum('profit');
+
+        $weeklyRevenue = $user->bets()
+            ->where('created_at', '>=', now()->subDays(7))
+            ->with('betStakes')
+            ->get()
+            ->sum(function ($bet) {
+                return $bet->betStakes->sum(function ($stake) use ($bet) {
+                    return match ($bet->result) {
+                        'win'      => $stake->stake,
+                        'lose'     => -$stake->stake,
+                        'recovery' => +($stake->stake - $stake->stoploss),
+                        default    => 0, // pending or anything else
+                    };
+                });
+            });
+
+        $monthlyRevenue = $user->bets()
+            ->where('created_at', '>=', now()->subMonth())
+            ->with('betStakes')
+            ->get()
+            ->sum(function ($bet) {
+                return $bet->betStakes->sum(function ($stake) use ($bet) {
+                    return match ($bet->result) {
+                        'win'      => $stake->stake,
+                        'lose'     => -$stake->stake,
+                        'recovery' => +($stake->stake - $stake->stoploss),
+                        default    => 0,
+                    };
+                });
+            });
 
         $bets = $user->bets()->where('created_at', '>=', now()->subDays(7))
             ->latest()

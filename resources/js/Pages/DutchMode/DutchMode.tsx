@@ -270,6 +270,7 @@ const DutchMode = ({ results, subscription_expiry, expected_win }: DutchModeProp
                                             <div className="col-md-4">
                                                 <label className="form-label">Stake (₦)</label>
                                                 <input
+                                                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                                                     type="number"
                                                     className="form-control custom-input"
                                                     value={stake.stake}
@@ -297,6 +298,7 @@ const DutchMode = ({ results, subscription_expiry, expected_win }: DutchModeProp
                                             <div className="col-md-4">
                                                 <label className="form-label">Odd</label>
                                                 <input
+                                                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                                                     type="number"
                                                     className="form-control custom-input"
                                                     value={stake.odd}
@@ -329,6 +331,7 @@ const DutchMode = ({ results, subscription_expiry, expected_win }: DutchModeProp
                                             <div className="col-md-4">
                                                 <label className="form-label">Stop-loss (Optional)</label>
                                                 <input
+                                                    onWheel={(e) => e.target instanceof HTMLElement && e.target.blur()}
                                                     type="number"
                                                     className="form-control custom-input"
                                                     value={stake.stoploss}
