@@ -13,3 +13,5 @@ SETUP GUIDE:
 - Open another terminal and run `php -S localhost:8000 -t public`
 
 - Visit `http://localhost:8000`
+
+NB: All punters passwords are the same 'Unlockme123', only their emails are different.
