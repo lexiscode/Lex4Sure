@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('account_holder')->nullable();
             $table->unsignedBigInteger('account_number')->nullable();
             $table->string('bank_name')->nullable();
-            $table->string('referral_code')->unique()->nullable();
+            $table->string('referral_code', 36)->unique()->change()->nullable();
             $table->unsignedBigInteger('referred_by')->nullable()->index();
             $table->foreign('referred_by')->references('id')->on(User::getTableName())->nullOnDelete();
             $table->timestamp('email_verified_at')->nullable();

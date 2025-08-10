@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Str;
 use App\Enums\AppPrefixEnum;
 use App\Traits\HasTableName;
 use Laravel\Sanctum\HasApiTokens;
@@ -12,8 +13,8 @@ use App\Notifications\ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
 
 /**
  * @property int $id
@@ -82,7 +83,8 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     protected static function booted()
     {
         static::creating(function ($user) {
-            $user->referral_code = $user->username;
+            // Generate a unique UUID for referral code
+            $user->referral_code = (string) Str::uuid();
         });
     }
 
