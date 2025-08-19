@@ -23,7 +23,7 @@ class PunterProfileUpdateRequest extends FormRequest
             'last_name'  => ['required', 'string', 'max:255'],
             'email'      => ['required', 'email', 'max:255', Rule::unique(User::getTableName(), 'email')->ignore($userId)],
             'old_password' => ['nullable', 'string'],
-            'password' => ['nullable', 'string', 'min:6'],
+            'password' => ['nullable', 'string', 'min:8', 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]+$/'],
             'account_holder' => ['nullable', 'string', 'max:255'],
             'account_number' => ['nullable', 'integer', 'min:10'],
             'bank_name' => ['nullable', 'string', 'max:255'],

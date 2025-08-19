@@ -7,6 +7,7 @@ use Inertia\Inertia;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\RedirectResponse;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisteredUserRequest;
@@ -33,21 +34,23 @@ class AuthenticatedSessionController extends Controller
     {
         $validatedData = $request->validated();
 
-        $user = User::create($validatedData);
+        return DB::transaction(function () use ($validatedData) {
+            $user = User::create($validatedData);
 
-        if (session()->has('referrer')) {
-            $refCode = session('referrer');
-            $referrer = User::where('referral_code', $refCode)->first();
+            if (session()->has('referrer')) {
+                $refCode = session('referrer');
+                $referrer = User::where('referral_code', $refCode)->first();
 
-            if ($referrer) {
-                $user->referred_by = $referrer->id;
-                $user->save();
+                if ($referrer) {
+                    $user->referred_by = $referrer->id;
+                    $user->save();
+                }
+                session()->forget('referrer');
             }
-            session()->forget('referrer');
-        }
-        Auth::login($user);
+            Auth::login($user);
 
-        return to_route('user-dashboard.index')->with('status', 'Registration successful!');
+            return to_route('user-dashboard.index')->with('status', 'Registration successful!');
+        });
     }
 
     /**

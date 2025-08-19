@@ -39,6 +39,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\HandleInertiaRequests::class,
             \App\Http\Middleware\TrackOnlineUsers::class,
             \App\Http\Middleware\StoreReferralCode::class,
+            \App\Http\Middleware\SecurityHeaders::class,
         ],
 
         'api' => [

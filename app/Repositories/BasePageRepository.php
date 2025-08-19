@@ -55,7 +55,13 @@ abstract class BasePageRepository
                 return;
             }
 
-            $query->whereBetween(DB::raw("DATE($column)"), $value);
+            // Validate column name to prevent SQL injection
+            $allowedColumns = ['created_at', 'updated_at', 'date', 'expires_at'];
+            if (!in_array($column, $allowedColumns, true)) {
+                throw new RuntimeException("Column '{$column}' is not allowed for date range filtering");
+            }
+
+            $query->whereBetween(DB::raw("DATE(`{$column}`)"), $value);
         });
     }
 }
