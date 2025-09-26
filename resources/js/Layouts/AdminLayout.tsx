@@ -1,0 +1,212 @@
+import React, { useState } from 'react';
+import { Link, router } from '@inertiajs/react';
+import '../../css/betCal.css';
+import {
+    LayoutDashboard,
+    Users,
+    DollarSign,
+    BarChart3,
+    Settings,
+    LogOut,
+    Menu,
+    Shield,
+    Bell,
+    Search
+} from 'lucide-react';
+
+interface AdminLayoutProps {
+    children: React.ReactNode;
+    admin?: {
+        id: number;
+        name: string;
+        email: string;
+    };
+}
+
+const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
+    const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+    const handleLogout = () => {
+        router.post(route('admin.logout'));
+    };
+
+    const navigation = [
+        {
+            name: 'Dashboard',
+            href: route('admin.dashboard'),
+            icon: LayoutDashboard,
+            current: true
+        },
+        {
+            name: 'Users',
+            href: '#',
+            icon: Users,
+            current: false
+        },
+        {
+            name: 'Payments',
+            href: '#',
+            icon: DollarSign,
+            current: false
+        },
+        {
+            name: 'Analytics',
+            href: '#',
+            icon: BarChart3,
+            current: false
+        },
+        {
+            name: 'Settings',
+            href: '#',
+            icon: Settings,
+            current: false
+        }
+    ];
+
+    return (
+        <div className="min-vh-100 bg-brand-dark">
+            {/* Sidebar */}
+            <div className={`position-fixed top-0 start-0 h-100 bg-dark border-end border-secondary transition-all ${
+                sidebarCollapsed ? 'sidebar-collapsed' : 'sidebar-expanded'
+            }`} style={{
+                width: sidebarCollapsed ? '80px' : '280px',
+                zIndex: 1000,
+                transition: 'width 0.3s ease'
+            }}>
+
+                {/* Logo */}
+                <div className="p-4 border-bottom border-secondary">
+                    <div className="d-flex align-items-center">
+                        <Shield size={32} className="text-brand-yellow" />
+                        {!sidebarCollapsed && (
+                            <div className="ms-3">
+                                <h5 className="text-white mb-0 fw-bold">Admin Panel</h5>
+                                <small className="text-brand-yellow">Lex4Sure</small>
+                            </div>
+                        )}
+                    </div>
+                </div>
+
+                {/* Navigation */}
+                <nav className="p-3">
+                    <ul className="list-unstyled">
+                        {navigation.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                                <li key={item.name} className="mb-2">
+                                    <Link
+                                        href={item.href}
+                                        className={`d-flex align-items-center p-3 rounded text-decoration-none transition-all ${
+                                            item.current
+                                                ? 'bg-brand-purple text-white'
+                                                : 'text-white-50 hover-card'
+                                        }`}
+                                    >
+                                        <Icon size={20} />
+                                        {!sidebarCollapsed && (
+                                            <span className="ms-3">{item.name}</span>
+                                        )}
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </nav>
+
+                {/* User Profile */}
+                {admin && (
+                    <div className="position-absolute bottom-0 w-100 p-3 border-top border-secondary">
+                        <div className="d-flex align-items-center">
+                            <div className="bg-brand-yellow rounded-circle d-flex align-items-center justify-content-center"
+                                 style={{ width: '40px', height: '40px' }}>
+                                <span className="fw-bold text-brand-dark">
+                                    {admin.name.charAt(0).toUpperCase()}
+                                </span>
+                            </div>
+                            {!sidebarCollapsed && (
+                                <div className="ms-3 flex-grow-1">
+                                    <div className="text-white fw-semibold">{admin.name}</div>
+                                    <div className="text-white-50 small">{admin.email}</div>
+                                </div>
+                            )}
+                        </div>
+                        {!sidebarCollapsed && (
+                            <button
+                                onClick={handleLogout}
+                                className="btn btn-outline-danger btn-sm w-100 mt-3"
+                            >
+                                <LogOut size={16} className="me-2" />
+                                Logout
+                            </button>
+                        )}
+                    </div>
+                )}
+            </div>
+
+            {/* Main Content */}
+            <div className={`transition-all ${
+                sidebarCollapsed ? 'main-content-collapsed' : 'main-content-expanded'
+            }`} style={{
+                marginLeft: sidebarCollapsed ? '80px' : '280px',
+                transition: 'margin-left 0.3s ease'
+            }}>
+
+                {/* Top Navigation */}
+                <header className="bg-ash border-bottom border-secondary p-3 sticky-top">
+                    <div className="d-flex align-items-center justify-content-between">
+                        <div className="d-flex align-items-center">
+                            <button
+                                onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+                                className="btn btn-outline-secondary me-3"
+                            >
+                                <Menu size={20} />
+                            </button>
+                            <h4 className="text-white mb-0">Admin Dashboard</h4>
+                        </div>
+
+                        <div className="d-flex align-items-center gap-3">
+                            {/* Search */}
+                            <div className="position-relative">
+                                <Search size={16} className="position-absolute top-50 start-0 translate-middle-y ms-3 text-white-50" />
+                                <input
+                                    type="search"
+                                    className="form-control custom-input ps-5"
+                                    placeholder="Search..."
+                                    style={{ width: '300px' }}
+                                />
+                            </div>
+
+                            {/* Notifications */}
+                            <button className="btn btn-outline-secondary position-relative">
+                                <Bell size={20} />
+                                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                    3
+                                </span>
+                            </button>
+
+                            {/* Admin Info */}
+                            {admin && (
+                                <div className="d-flex align-items-center">
+                                    <div className="bg-brand-yellow rounded-circle d-flex align-items-center justify-content-center me-2"
+                                         style={{ width: '32px', height: '32px' }}>
+                                        <span className="fw-bold text-brand-dark small">
+                                            {admin.name.charAt(0).toUpperCase()}
+                                        </span>
+                                    </div>
+                                    <span className="text-white">{admin.name}</span>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </header>
+
+                {/* Page Content */}
+                <main className="p-4">
+                    {children}
+                </main>
+            </div>
+        </div>
+    );
+};
+
+export default AdminLayout;

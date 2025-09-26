@@ -14,11 +14,11 @@ class Admin
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-
     public function handle(Request $request, Closure $next): Response
     {
-        if(!Auth::guard('admin')->check())
-            return redirect()->route('admin.login')->with('error', 'Please login first.');
+        if (! Auth::guard('admin')->check()) {
+            return redirect()->route('admin.login.index')->with('error', 'Please login first.');
+        }
 
         return $next($request);
     }

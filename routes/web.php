@@ -119,7 +119,3 @@ Route::middleware(['auth', 'active.userToPuntersubscription'])->group(function (
     // only subscribed users can access the punter's shared link data page
 });
 
-// Page Not Found
-Route::fallback(function(){
-    return view('404');
-});
