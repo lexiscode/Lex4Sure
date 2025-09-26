@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { useForm, Head, Link } from '@inertiajs/react';
+import React, { useState, useEffect } from 'react';
+import { useForm, Head, Link, usePage } from '@inertiajs/react';
 import '../../../css/betCal.css';
 import { ArrowLeft, Shield, Key } from 'lucide-react';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 interface Props {
     token: string;
@@ -18,6 +20,14 @@ const AdminResetPassword: React.FC<Props> = ({ token, email }) => {
         password: '',
         password_confirmation: '',
     });
+
+    // Toast notifications
+    const { flash } = usePage().props as any;
+    useEffect(() => {
+        if (flash?.status) {
+            toast[flash?.type || 'info'](flash.status);
+        }
+    }, [flash]);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -179,6 +189,19 @@ const AdminResetPassword: React.FC<Props> = ({ token, email }) => {
                     </div>
                 </div>
             </div>
+
+            {/* Toast Container */}
+            <ToastContainer
+                position="top-right"
+                autoClose={3000}
+                hideProgressBar={true}
+                newestOnTop
+                closeOnClick
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="dark"
+            />
         </>
     );
 };

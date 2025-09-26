@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { Link, router } from '@inertiajs/react';
+import React, { useState, useEffect } from 'react';
+import { Link, router, usePage } from '@inertiajs/react';
 import '../../css/betCal.css';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import {
     LayoutDashboard,
     Users,
@@ -25,6 +27,14 @@ interface AdminLayoutProps {
 
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+    // Toast notifications (optional - mainly for logout success messages)
+    const { flash } = usePage().props as any;
+    useEffect(() => {
+        if (flash?.status) {
+            toast[flash?.type || 'info'](flash.status);
+        }
+    }, [flash]);
 
     const handleLogout = () => {
         router.post(route('admin.logout'));
@@ -205,6 +215,19 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
                     {children}
                 </main>
             </div>
+
+            {/* Toast Container */}
+            <ToastContainer
+                position="top-right"
+                autoClose={3000}
+                hideProgressBar={true}
+                newestOnTop
+                closeOnClick
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="dark"
+            />
         </div>
     );
 };

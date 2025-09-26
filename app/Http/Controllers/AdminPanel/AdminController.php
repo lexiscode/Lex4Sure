@@ -33,7 +33,10 @@ class AdminController extends Controller
         $request->authenticate();
         $request->session()->regenerate();
 
-        return redirect()->intended(route('admin.dashboard'));
+        return redirect()->intended(route('admin.dashboard'))->with([
+            'status' => 'Welcome back! You have successfully logged in to the admin panel.',
+            'type' => 'success'
+        ]);
     }
 
     /**
@@ -56,7 +59,10 @@ class AdminController extends Controller
         );
 
         if ($status === Password::RESET_LINK_SENT) {
-            return back()->with('status', __($status));
+            return back()->with([
+                'status' => 'Password reset link has been sent to your email address.',
+                'type' => 'success'
+            ]);
         }
 
         throw ValidationException::withMessages([
@@ -100,7 +106,10 @@ class AdminController extends Controller
         );
 
         if ($status === Password::PASSWORD_RESET) {
-            return redirect()->route('admin.login.index')->with('status', __($status));
+            return redirect()->route('admin.login.index')->with([
+                'status' => 'Your password has been successfully reset. You can now log in with your new password.',
+                'type' => 'success'
+            ]);
         }
 
         throw ValidationException::withMessages([
@@ -118,6 +127,9 @@ class AdminController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('admin.login.index')->with('status', "You've been logged out!");
+        return redirect()->route('admin.login.index')->with([
+            'status' => "You've been successfully logged out from the admin panel.",
+            'type' => 'success'
+        ]);
     }
 }
