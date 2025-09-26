@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react';
-import { Head, usePage } from '@inertiajs/react';
+import React from 'react';
+import { Head } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import '../../../css/betCal.css';
-import { toast } from 'react-toastify';
 import {
     Users,
     DollarSign,
@@ -80,14 +79,6 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     chartData,
     systemHealth
 }) => {
-
-    // Toast notifications
-    const { flash } = usePage().props as any;
-    useEffect(() => {
-        if (flash?.status) {
-            toast[flash?.type || 'info'](flash.status);
-        }
-    }, [flash]);
 
     const formatCurrency = (amount: number) => {
         return new Intl.NumberFormat('en-NG', {
