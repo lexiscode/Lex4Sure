@@ -3,6 +3,7 @@ import { Link, router, usePage } from '@inertiajs/react';
 import '../../css/betCal.css';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { ThemeProvider, useTheme } from '@/Contexts/ThemeContext';
 import {
     LayoutDashboard,
     Users,
@@ -13,7 +14,9 @@ import {
     Menu,
     Shield,
     Bell,
-    Search
+    Search,
+    Sun,
+    Moon
 } from 'lucide-react';
 
 interface AdminLayoutProps {
@@ -25,8 +28,9 @@ interface AdminLayoutProps {
     };
 }
 
-const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
+const AdminLayoutContent: React.FC<AdminLayoutProps> = ({ children, admin }) => {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+    const { theme, toggleTheme } = useTheme();
 
     // Toast notifications (optional - mainly for logout success messages)
     const { flash } = usePage().props as any;
@@ -38,6 +42,20 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
 
     const handleLogout = () => {
         router.post(route('admin.logout'));
+    };
+
+    // Theme-based classes
+    const getThemeClasses = (baseClasses: string) => {
+        if (theme === 'light') {
+            return baseClasses
+                .replace(/bg-brand-dark/g, 'bg-light')
+                .replace(/bg-dark/g, 'bg-white')
+                .replace(/bg-ash/g, 'bg-light')
+                .replace(/text-white/g, 'text-dark')
+                .replace(/text-white-50/g, 'text-muted')
+                .replace(/border-secondary/g, 'border-light');
+        }
+        return baseClasses;
     };
 
     const navigation = [
@@ -74,9 +92,9 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
     ];
 
     return (
-        <div className="min-vh-100 bg-brand-dark">
+        <div className={getThemeClasses("min-vh-100 bg-brand-dark")} style={{ transition: 'all 0.3s ease' }}>
             {/* Sidebar */}
-            <div className={`position-fixed top-0 start-0 h-100 bg-dark border-end border-secondary transition-all ${
+            <div className={`position-fixed top-0 start-0 h-100 ${getThemeClasses("bg-dark border-end border-secondary")} transition-all ${
                 sidebarCollapsed ? 'sidebar-collapsed' : 'sidebar-expanded'
             }`} style={{
                 width: sidebarCollapsed ? '80px' : '280px',
@@ -85,12 +103,12 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
             }}>
 
                 {/* Logo */}
-                <div className="p-4 border-bottom border-secondary">
+                <div className={getThemeClasses("p-4 border-bottom border-secondary")}>
                     <div className="d-flex align-items-center">
                         <Shield size={32} className="text-brand-yellow" />
                         {!sidebarCollapsed && (
                             <div className="ms-3">
-                                <h5 className="text-white mb-0 fw-bold">Admin Panel</h5>
+                                <h5 className={getThemeClasses("text-white mb-0 fw-bold")}>Admin Panel</h5>
                                 <small className="text-brand-yellow">Lex4Sure</small>
                             </div>
                         )}
@@ -109,7 +127,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
                                         className={`d-flex align-items-center p-3 rounded text-decoration-none transition-all ${
                                             item.current
                                                 ? 'bg-brand-purple text-white'
-                                                : 'text-white-50 hover-card'
+                                                : getThemeClasses('text-white-50 hover-card')
                                         }`}
                                     >
                                         <Icon size={20} />
@@ -162,7 +180,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
             }}>
 
                 {/* Top Navigation */}
-                <header className="bg-ash border-bottom border-secondary p-3 sticky-top">
+                <header className={getThemeClasses("bg-ash border-bottom border-secondary p-3 sticky-top")}>
                     <div className="d-flex align-items-center justify-content-between">
                         <div className="d-flex align-items-center">
                             <button
@@ -171,7 +189,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
                             >
                                 <Menu size={20} />
                             </button>
-                            <h4 className="text-white mb-0">Admin Dashboard</h4>
+                            <h4 className={getThemeClasses("text-white mb-0")}>Admin Dashboard</h4>
                         </div>
 
                         <div className="d-flex align-items-center gap-3">
@@ -191,6 +209,18 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
                                 <Bell size={20} />
                                 <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
                                     3
+                                </span>
+                            </button>
+
+                            {/* Theme Toggle */}
+                            <button
+                                onClick={toggleTheme}
+                                className="btn btn-outline-secondary position-relative theme-toggle-btn"
+                                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                            >
+                                {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                                <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-brand-yellow text-dark small">
+                                    {theme === 'dark' ? 'L' : 'D'}
                                 </span>
                             </button>
 
@@ -229,6 +259,16 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
                 theme="dark"
             />
         </div>
+    );
+};
+
+const AdminLayout: React.FC<AdminLayoutProps> = ({ children, admin }) => {
+    return (
+        <ThemeProvider>
+            <AdminLayoutContent admin={admin}>
+                {children}
+            </AdminLayoutContent>
+        </ThemeProvider>
     );
 };
 
