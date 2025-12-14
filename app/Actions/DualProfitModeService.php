@@ -2,7 +2,7 @@
 
 namespace App\Actions;
 
-final readonly class DualProfitModeService
+final class DualProfitModeService
 {
     /**
      * Calculate results for dual-profit mode

@@ -1,12 +1,14 @@
-Create for me an Admin seeder (for admin guard) with 5 different admin user data to be seeded
+When i was inside the flexible dutch mode, http://localhost/flexible-dutch-mode/calculate, i inputted these values in the form fields.
 
-Then, create for me, an admin login page (/admin/login), work on both the backend and frontend functionalities, that is, the route (admin.php), controller and react + typescript (js/Pages/AdminPanel) view.
+capital: 50000
+outcome odd #1: 1.51
+outcome odd #2: 4
+outcome odd #3: 6.1
 
-Then create for me Forgot Password and Reset Password functionalities too for admin guard, both the frontend and backend features. Created the routes already in admin.php.
+Output: ❌ Not a suitable odd combination. No capital guaranteed.
 
-Then create for me an admin dashboard panel (/admin/dashboard), whenever admins successfully login in.
+QUESTION: Is there a way to implement something like a suggested odds mixture suggestions that can work depending on the odds input combinations inserted in the form fields, incase the mixture the user inserted isn't profitable.
+
+Or even if the combination suggested can also have a stop-loss 
 
 
-Please ensure all these UI pages needs are very sleek as usual,  in a much attractive and professional look, that can increase conversation rate.
-
-Ensure the admin panel UI looks very modern and sleek and professional interface. Ensure the stylings makes use of Bootstrap 5 + React Bootstrap. Also look through resources/css/betCal.css root brand color for this platform too. Use Bootstrap icons where necessary.
