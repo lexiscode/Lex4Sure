@@ -254,6 +254,84 @@ body {
   }
 }
 
+/* Theme Transitions */
+.theme-light {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --border-color: #dee2e6;
+}
+
+.theme-dark {
+    --bg-primary: var(--brand-dark);
+    --bg-secondary: #111;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.5);
+    --border-color: #495057;
+}
+
+/* Light theme overrides for dashboard elements */
+.theme-light .bg-dark {
+    background-color: #ffffff !important;
+}
+
+.theme-light .bg-ash {
+    background-color: #f8f9fa !important;
+}
+
+.theme-light .text-white {
+    color: #212529 !important;
+}
+
+.theme-light .text-white-50 {
+    color: #6c757d !important;
+}
+
+.theme-light .border-secondary {
+    border-color: #dee2e6 !important;
+}
+
+.theme-light .table-dark {
+    --bs-table-bg: #ffffff;
+    --bs-table-striped-bg: #f8f9fa;
+    --bs-table-hover-bg: #e9ecef;
+    --bs-table-color: #212529;
+    color: #212529;
+}
+
+.theme-light .table-dark th,
+.theme-light .table-dark td {
+    border-color: #dee2e6;
+}
+
+/* Smooth transitions for theme changes */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Theme toggle button animation */
+.theme-toggle-btn {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-toggle-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.theme-toggle-btn:hover::before {
+    left: 100%;
+}
+
 /* BETA Ribbon */
 .beta-ribbon {
   position: fixed;

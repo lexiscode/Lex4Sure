@@ -11,7 +11,6 @@ use App\Http\Controllers\StopLossModeController;
 use App\Http\Controllers\UserDashboardController;
 use App\Http\Controllers\BothOddsProfitController;
 use App\Http\Controllers\CashoutDecisionController;
-use App\Http\Controllers\GuestViewPunterController;
 use App\Http\Controllers\PunterDashboardController;
 use App\Http\Controllers\DashboardRedirectController;
 use App\Http\Controllers\FlexibleDutchModeController;
@@ -119,3 +118,4 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::middleware(['auth', 'active.userToPuntersubscription'])->group(function () {
     // only subscribed users can access the punter's shared link data page
 });
+
