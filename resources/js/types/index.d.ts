@@ -107,6 +107,56 @@ export interface DutchModeResults {
     variance?: number;
     total_staked: number;
     unallocated: number;
+    suggestions?: FlexibleDutchSuggestionData;
+}
+
+export interface FlexibleDutchSuggestionData {
+    can_suggest: boolean;
+    original_odds: number[];
+    capital: number;
+    total_staked: number;
+    inverse_sum: number;
+}
+
+export interface OddSuggestion {
+    strategy: 'scale_all' | 'adjust_individual' | 'adjust_individual_lowest' | 'stop_loss_integration';
+    viable: boolean;
+    suggestedOdds: number[];
+    originalOdds: number[];
+    explanation: string;
+    analysis: {
+        originalInverseSum: number;
+        adjustedInverseSum: number;
+        scalingFactor?: number;
+        specificChanges?: Array<{
+            index: number;
+            original: number;
+            suggested: number;
+            reason: string;
+        }>;
+    };
+    capitalImpact?: {
+        originalRequirement: number;
+        adjustedRequirement: number;
+        savings: number;
+    };
+    stopLossScenario?: {
+        recommended: boolean;
+        maxLoss: number;
+        minCapitalNeeded: number;
+        stopLossPercent?: number;
+        stakes?: number[];
+        outcomes?: Array<{
+            odd: number;
+            stake: number;
+            payout: number;
+            profit: number;
+            loss: number;
+            isProfit: boolean;
+        }>;
+        totalStaked?: number;
+        worstCaseLoss?: number;
+    };
 }
 
 export interface RiskInputData {

@@ -78,10 +78,20 @@ class FlexibleDutchModeController extends Controller
         $remaining = $capital - $totalStaked;
 
         if ($remaining < 0) {
+            // Calculate suggestion metadata for frontend
+            $inverseSum = array_sum(array_map(fn($odd) => 1 / $odd, $odds));
+
             return Inertia::render('DutchMode/FlexibleDutchMode', [
                 'results' => [
                     'guaranteed' => false,
                     'reason' => '❌ Not a suitable odd combination. No capital guaranteed.',
+                    'suggestions' => [
+                        'can_suggest' => true,
+                        'original_odds' => $odds,
+                        'capital' => $capital,
+                        'total_staked' => round($totalStaked, 2),
+                        'inverse_sum' => round($inverseSum, 4),
+                    ],
                 ],
                 'subscription_expiry' => $subscriptionData['expiry'],
             ]);
