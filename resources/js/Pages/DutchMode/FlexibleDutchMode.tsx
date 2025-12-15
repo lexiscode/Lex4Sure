@@ -9,7 +9,9 @@ import { toPng } from 'html-to-image';
 import { validateDutchField } from '@/Helpers/formValidators';
 import DutchModeFields from '@/Components/DutchModeFields';
 import FlexibleDutchResultBreakdown from '@/Components/FlexibleDutchResultBreakdown';
-import { DutchModeResults } from '@/types';
+import FlexibleDutchSuggestions from '@/Components/FlexibleDutchSuggestions';
+import { DutchModeResults, OddSuggestion } from '@/types';
+import { generateFlexibleDutchSuggestions } from '@/Helpers/flexibleDutchSuggestions';
 import SocialIcons from '@/Components/SocialIcons';
 import TopRightMenus from '@/Components/TopRightMenus';
 import ModesButton from '@/Components/ModesButton';
@@ -24,6 +26,8 @@ interface FlexibleDutchModeProps {
 const FlexibleDutchMode = ({ results, subscription_expiry, expected_win }: FlexibleDutchModeProps) => {
     const shareRef = useRef<HTMLDivElement>(null);
     const [showPlaceBetModal, setShowPlaceBetModal] = useState(false);
+    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [suggestions, setSuggestions] = useState<OddSuggestion[]>([]);
 
     const { data, setData, post, errors } = useForm({
         capital: '',
@@ -135,6 +139,28 @@ const FlexibleDutchMode = ({ results, subscription_expiry, expected_win }: Flexi
         }
     }, [flash]);
 
+    // Generate suggestions when calculation fails
+    useEffect(() => {
+        if (results?.suggestions?.can_suggest) {
+            const generated = generateFlexibleDutchSuggestions(
+                results.suggestions.original_odds,
+                results.suggestions.capital
+            );
+            setSuggestions(generated);
+            setShowSuggestions(true);
+        } else {
+            setShowSuggestions(false);
+            setSuggestions([]);
+        }
+    }, [results]);
+
+    // Handler to apply suggested odds
+    const handleApplySuggestion = (suggestedOdds: number[]) => {
+        setData('odds', suggestedOdds.map(String));
+        setShowSuggestions(false);
+        toast.success('✅ Odds updated! Click Calculate to see results.');
+    };
+
     return (
         <InnerLayout>
             <Head title="Flexible Dutching Mode" />
@@ -184,6 +210,15 @@ const FlexibleDutchMode = ({ results, subscription_expiry, expected_win }: Flexi
                     <div className={`alert mt-4 shadow-sm text-center ${results.guaranteed ? 'alert-success' : 'alert-warning'}`}>
                         {results.reason}
                     </div>
+                )}
+
+                {showSuggestions && suggestions.length > 0 && (
+                    <FlexibleDutchSuggestions
+                        originalOdds={results?.suggestions?.original_odds || []}
+                        capital={results?.suggestions?.capital || 0}
+                        suggestions={suggestions}
+                        onApplySuggestion={handleApplySuggestion}
+                    />
                 )}
 
                 {results?.stakes && (
